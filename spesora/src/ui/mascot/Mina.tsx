@@ -1,11 +1,13 @@
 import { memo } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { Mina2, Mina2Badge } from './mina2/Mina2';
-import type { Brows, Eyes, Mouth } from './mina2/art';
-import type { MinaAction, MinaPose } from './mina2/poses';
+import type { Brows, Eyes, Mouth } from './minaC/art';
+import { MinaC, MinaCBadge } from './minaC/MinaC';
+import type { MinaAction, MinaPose } from './minaC/poses';
 
-export type { MinaPose } from './mina2/poses';
-export { MINA_POSES, resolvePose } from './mina2/poses';
+export type { MinaPose } from './minaC/poses';
+export { MINA_POSES, resolvePose } from './minaC/poses';
+/** Altezza / larghezza del riquadro di Mina nelle pagine. */
+export { RATIO as MINA_RATIO } from './minaC/art';
 
 export type MinaMotion = 'auto' | 'none';
 
@@ -39,14 +41,15 @@ export interface MinaMascotProps {
 }
 
 /**
- * Mina 2.0, la mascotte dell’app: la borsetta della spesa (Mina Chef nelle pose di cucina e ricette).
- * Vettoriale e offline, animata a parti separate. Vedi `mina2/` e docs/MASCOT.md.
+ * Mina, la mascotte dell’app (concept C): la borsetta della spesa; Mina Chef, con il cappello, nelle pose di cucina e
+ * ricette. Vettoriale e offline, con animazioni semplici (entrata, gesti a fotogrammi, respiro, saltello al tocco).
+ * Vedi `minaC/` e docs/proposte/concept/.
  */
 export const MinaMascot = memo(function MinaMascot(props: MinaMascotProps) {
-  return <Mina2 {...props} />;
+  return <MinaC {...props} />;
 });
 
 /** Variante compatta (solo il volto) per righe, badge e richiami piccoli. */
 export const MinaBadge = memo(function MinaBadge({ size = 36, style, variant }: { size?: number; style?: StyleProp<ViewStyle>; variant?: 'classic' | 'chef' }) {
-  return <Mina2Badge size={size} style={style} variant={variant} />;
+  return <MinaCBadge size={size} style={style} variant={variant} />;
 });

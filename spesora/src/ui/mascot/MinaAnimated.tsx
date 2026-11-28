@@ -1,14 +1,14 @@
 import { memo } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { Eyes } from './mina2/art';
-import { MINA_STATE_POSE, type MinaState, type MinaVariant } from './mina2/states';
+import type { Eyes } from './minaC/art';
+import { MINA_STATE_POSE, type MinaState, type MinaVariant } from './minaC/states';
 import { MinaMascot } from './Mina';
 
-export type { MinaState, MinaVariant } from './mina2/states';
-export { MINA_STATE_POSE } from './mina2/states';
+export type { MinaState, MinaVariant } from './minaC/states';
+export { MINA_STATE_POSE } from './minaC/states';
 
 export interface MinaAnimatedProps {
-  /** `standard` = Mina 2.0; `chef` = Mina Chef (solo per ricette e cucina). */
+  /** `standard` = Mina; `chef` = Mina Chef (solo per ricette e cucina). */
   variant?: MinaVariant;
   /** Cosa sta recitando: il gesto parte quando il componente compare o quando cambia `event`. */
   state?: MinaState;

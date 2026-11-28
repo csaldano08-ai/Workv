@@ -15,9 +15,9 @@ import { Text } from '../src/ui/Text';
 
 /*
  * Benvenuto (telefoni 1 e 2 del riferimento): tre pagine brevi, una per vantaggio, grafica grande e poche parole.
- *   1 · Mina 2.0 saluta, logo, «Cucina e organizza la tua spesa.»  → «Inizia»
+ *   1 · Mina saluta, logo, «Cucina e organizza la tua spesa.»  → «Inizia»
  *   2 · Mina Chef con cucchiaio e ciotola, «Benvenuto in Mina!»     → «Continua» (le ricette)
- *   3 · Mina 2.0 con la lista, la spesa già pronta                  → «Continua» porta al questionario
+ *   3 · Mina con la lista, la spesa già pronta                  → «Continua» porta al questionario
  * Nessun account, nessun accesso con email, Google o Apple: si parte e basta.
  * Si vede solo finché il profilo non esiste (OnboardingGate); chi ha già iniziato il questionario lo riprende subito.
  */

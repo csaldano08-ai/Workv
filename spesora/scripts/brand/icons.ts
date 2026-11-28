@@ -1,7 +1,7 @@
 /**
- * Icone e splash di MINA generati dal disegno vettoriale di Mina 2.0 e dal logo.
+ * Icone e splash di MINA generati dal disegno vettoriale di Mina (concept C) e dal logo.
  *   npx tsx scripts/brand/icons.ts
- * - assets/icon.png (iOS e store, 1024): solo Mina 2.0 su fondo avorio, senza scritta (iOS applica la maschera).
+ * - assets/icon.png (iOS e store, 1024): solo Mina su fondo avorio, senza scritta (iOS applica la maschera).
  * - assets/android-icon-foreground.png (1024, trasparente): Mina dentro l'area sicura dell'icona adattiva
  *   (cerchio di 66 dp su 108: la figura sta in un cerchio di 70 dp, nessuna parte essenziale viene tagliata).
  * - assets/android-icon-background.png (1024): fondo avorio pieno.
@@ -11,16 +11,15 @@
  */
 import sharp, { type Sharp } from 'sharp';
 import { brand } from '../../src/theme/tokens';
-import { minaStaticSvg, type MinaLook } from '../../src/ui/mascot/mina2/art';
-import { ARM } from '../../src/ui/mascot/mina2/poses';
+import { minaSvg, type Look } from '../../src/ui/mascot/minaC/art';
+import { HAND } from '../../src/ui/mascot/minaC/poses';
 import { LOGO_RATIO, minaLogoSvg } from '../../src/ui/brand/logoArt';
 
-/** Mina dell'icona: come nel riferimento, saluta con la destra, sorride, borsa appena inclinata, senza gambe. */
-const ICON_LOOK: MinaLook = { variant: 'classic', eyes: 'open', mouth: 'grin', armL: ARM.restL, armR: ARM.waveR, lean: -5 };
+/** Mina dell'icona: saluta con la destra e sorride, come nel concept approvato. */
+const ICON_LOOK: Look = { L: 'rest', R: HAND.waveR, Rh: 'open', eyes: 'open', mouth: 'grin' };
 
-async function mascot(px: number, look: MinaLook, legs: boolean): Promise<Buffer> {
-  // riquadro più largo del disegno: con l'inclinazione la lattuga e il pane escono dal riquadro standard
-  const svg = minaStaticSvg(look, { shadow: false, legs, viewBox: '-30 -30 260 270' });
+async function mascot(px: number, look: Look, shadow: boolean): Promise<Buffer> {
+  const svg = minaSvg(look, { shadow });
   const raw = await sharp(Buffer.from(svg), { density: 600 }).resize(px * 2, px * 2, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
   // ritaglio stretto sulla figura, poi ridimensionata al lato richiesto
   return sharp(raw).trim({ threshold: 1 }).resize(px, px, { fit: 'inside' }).png().toBuffer();
@@ -67,8 +66,8 @@ async function main() {
   const fav = await (await place(192, brand.iconBg, await mascot(164, ICON_LOOK, false), 0.52)).png().toBuffer();
   await sharp(fav).resize(48, 48).flatten({ background: brand.iconBg }).png().toFile('assets/favicon.png');
 
-  // splash: Mina (con le gambe, come nel benvenuto) sopra il logo, fondo trasparente (il colore è in app.json)
-  const splashMina = await mascot(560, { ...ICON_LOOK, legs: 'walk', emote: 'sparkles' }, true);
+  // splash: Mina che saluta, con l'ombra a terra, sopra il logo; fondo trasparente (il colore è in app.json)
+  const splashMina = await mascot(560, { ...ICON_LOOK, spark: 'R' }, true);
   const logoW = 760;
   const logo = await sharp(Buffer.from(minaLogoSvg()), { density: 300 }).resize(logoW, Math.round(logoW / LOGO_RATIO)).png().toBuffer();
   const sm = await sharp(splashMina).metadata();

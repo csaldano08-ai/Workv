@@ -1,7 +1,13 @@
-# Mina — concept della mascotte (proposta, non nell'app)
+# Mina — concept della mascotte
 
-Tre direzioni di stile costruite sulle reference «Mina — Rig 2D» e «Mina — mascotte raffinata». La mascotte dell'app non
-è cambiata: queste immagini servono a scegliere la direzione.
+Tre direzioni di stile costruite sulle reference «Mina — Rig 2D» e «Mina — mascotte raffinata». **Scelto il concept C,
+che ora è la mascotte dell'app** (schermate, animazioni, icone): vedi [`../../MASCOT.md`](../../MASCOT.md).
+
+| File | Contenuto |
+| --- | --- |
+| `mina_c_nell_app.jpg` e `app/` | Mina C nell'app reale (demo web): benvenuto, caricamento, abbonamento, Oggi, Spesa, Ricette, Modalità Cucina |
+| `mina_animazioni_app.mp4` | Le animazioni nell'app reale (32 s): intro, saluto nel banner, saltello al tocco, Mina che diventa Mina Chef, Modalità Cucina, tutte le pose |
+| `minaC_tavola.png` | Le 27 pose dell'app |
 
 | File | Contenuto |
 | --- | --- |

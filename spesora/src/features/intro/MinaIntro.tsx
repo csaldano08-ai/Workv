@@ -16,7 +16,7 @@ const native = Platform.OS !== 'web';
  *   600–1100  dal punto d'impatto un cerchio verde si allarga fino a riempire lo schermo
  *   1100–1520 la maschera circolare si apre e rivela la nuova composizione; entra il logo: il cestino sboccia,
  *             la parola «Mina» scivola fuori, i tre trattini del cestino scattano
- *   1600–2470 Mina 2.0 esce dal basso (prima il manico, poi la borsa), apre gli occhi, sorride e saluta
+ *   1600–2470 Mina esce dal basso e saluta
  *   2250–2940 la composizione vola al posto del logo e di Mina nella schermata di Benvenuto e lascia il posto a lei
  */
 // V4: la fase iniziale (goccia su schermo vuoto) è più breve: logo e Mina arrivano circa 300 ms prima

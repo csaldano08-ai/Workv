@@ -4,7 +4,7 @@ import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { colors, radius, space } from '../src/theme/tokens';
 import { MinaMascot, type MinaPose } from '../src/ui/mascot/Mina';
 import { MinaChefTransform } from '../src/ui/mascot/MinaChefTransform';
-import { setMinaTimeScale } from '../src/ui/mascot/mina2/Mina2';
+import { setMinaTimeScale } from '../src/ui/mascot/minaC/time';
 import { Screen } from '../src/ui/Screen';
 import { Text } from '../src/ui/Text';
 import { useT } from '../src/i18n';

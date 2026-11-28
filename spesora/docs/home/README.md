@@ -12,7 +12,7 @@ La Home ora segue la composizione della reference (`riferimento/home_reference.w
    - due onde più scure in basso: un lobo a sinistra e la collina su cui appoggia Mina;
    - a sinistra la data breve, il saluto grande con i trattini arancioni e il sottotitolo sul pasto vero («Ecco il tuo pranzo di
      oggi.», «…la tua cena di domani.»), con il tratto arancione;
-   - a destra Mina 2.0 (borsetta) grande, con manico e braccia mai tagliati: è ritagliato solo il fondo, non la mascotte.
+   - a destra Mina (borsetta) grande, con manico e braccia mai tagliati: è ritagliato solo il fondo, non la mascotte.
 3. **Card del pasto:**
    - foto a tutta larghezza in alto, leggermente ingrandita perché il piatto riempia la card;
    - la superficie della card risale sulla foto con il **bordo curvo** della reference (`PhotoCurve`, misurato colonna per

@@ -108,7 +108,7 @@ function Shell() {
         <Stack.Screen name="storico" options={{ title: t('nav.history') }} />
         <Stack.Screen name="prezzi" options={{ title: t('nav.prices') }} />
         <Stack.Screen name="economica" options={{ title: t('nav.cheaper'), presentation: 'modal' }} />
-        <Stack.Screen name="mina" options={{ title: 'Mina 2.0' }} />
+        <Stack.Screen name="mina" options={{ title: 'Mina' }} />
         <Stack.Screen name="lingua" />
         <Stack.Screen name="cucina/[id]" options={{ title: t('nav.cooking') }} />
       </Stack>
