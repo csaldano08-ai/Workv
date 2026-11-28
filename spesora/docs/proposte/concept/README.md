@@ -19,13 +19,16 @@ Tre direzioni di stile costruite sulle reference «Mina — Rig 2D» e «Mina �
 | `C1_scheda.jpg` | **Concept C rifinito**: fronte, vista 3/4, scheletro, colori, pose principali (neutra, saluto, indica, felice), pose extra (pensierosa, preoccupata, Mina Chef, sorpresa), sequenza del saluto, prove in piccolo e badge |
 | `C2_nella_home.jpg` | Mina C nel banner vero della Home (saluto, felice, pensierosa) accanto alla mascotte attuale |
 | `C3_animazioni.mp4` | Le animazioni semplici previste nell'app (9 s): entrata morbida, respiro, saluto, bounce al tocco, cambio posa con dissolvenza breve |
+| `C4_mina_chef.jpg` | Mina Chef da vicino, con il cappello grande: mestolo, vista 3/4, felice, indica il passaggio, badge |
 
 Ritocchi rispetto al primo concept C:
 - gambe un po' più lunghe, così i piedi si leggono;
 - inquadratura più larga, perché mani alzate, dito e trattini non vengono più tagliati;
 - vista 3/4 con il fianco della borsa e il braccio lontano dietro il corpo;
 - pose nuove con sopracciglia e bocche dedicate;
-- badge con il solo viso, per le dimensioni sotto i 44 pt.
+- badge con il solo viso, per le dimensioni sotto i 44 pt;
+- cappello da chef più grande (richiesta), a toque: fascia svasata e sbuffo largo. Sta nell'apertura della borsa al posto
+  delle verdure, con il manico nascosto sotto.
 
 Script: `node scripts/concept/mina-c.cjs <cartella> [url della demo web]`.
 

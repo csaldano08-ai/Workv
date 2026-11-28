@@ -7,6 +7,7 @@
  *   C2_nella_home.png    Mina C nel banner vero della Home (saluto, felice, pensierosa) accanto alla mascotte attuale
  *   C3_animazioni.mp4    le animazioni semplici previste nell'app: entrata morbida, respiro, saluto, bounce al tap,
  *                        cambio posa (dissolvenza breve tra due pose disegnate)
+ *   C4_mina_chef.png     Mina Chef da vicino (cappello grande): fronte, 3/4, felice, indica, badge
  */
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -63,6 +64,7 @@ function sheet() {
       ${[96, 64, 44].map((s) => `<div class="sub" style="text-align:center">${mina(K, { size: s })}<br>${s} pt</div>`).join('')}
       <div style="width:1px;align-self:stretch;background:#E8E2D6"></div>
       ${[56, 40, 28].map(badge).join('')}
+      <div class="sub" style="text-align:center"><div style="width:56px;height:56px;border-radius:50%;background:#DCECD8;overflow:hidden;display:inline-block">${mina(K, { size: 56, badge: true, pose: 'chef' })}</div><br>Chef 56 pt</div>
       <div class="sub" style="align-self:center;max-width:300px;line-height:1.4">A destra il badge (solo viso, nel cerchio): per righe, avvisi e icone piccole.</div>
     </div>
   </div></body></html>`;
@@ -137,6 +139,19 @@ function frame(t) {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(outDir, 'C1_scheda.png'), fullPage: true });
   process.stdout.write('C1_scheda.png\n');
+  // Mina Chef da vicino: il cappello grande da fronte, in 3/4, felice e nel badge
+  await page.setViewportSize({ width: 1400, height: 400 });
+  await page.setContent(`<html><head><style>${CSS}</style></head><body><div class="wrap"><h1>Mina Chef</h1><div class="lead">Cappello da chef grande, a toque: fascia svasata e sbuffo largo. Sta nell'apertura della borsa al posto delle verdure.</div>
+    <div class="row" style="align-items:flex-start">
+      ${card(mina(K, { size: 225, pose: 'chef' }), 'Con il mestolo')}
+      ${card(mina(K, { size: 225, pose: 'chef', view: 'tq' }), 'Vista 3/4')}
+      ${card(mina(K, { size: 225, pose: { L: 'rest', R: 'rest', eyes: 'happy', mouth: 'open', chef: true } }), 'Felice')}
+      ${card(mina(K, { size: 225, pose: { L: 'rest', R: [233, 138], Rh: 'point', eyes: 'wink', mouth: 'open', chef: true } }), 'Indica il passaggio')}
+      <div class="card" style="flex:0 0 170px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px">${[88, 56, 36].map((s) => `<div style="width:${s}px;height:${s}px;border-radius:50%;background:#DCECD8;overflow:hidden">${mina(K, { size: s, badge: true, pose: 'chef' })}</div>`).join('')}<div class="label">Badge</div></div>
+    </div></div></body></html>`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: path.join(outDir, 'C4_mina_chef.png'), fullPage: true });
+  process.stdout.write('C4_mina_chef.png\n');
 
   if (appUrl) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'it-IT', reducedMotion: 'reduce' });

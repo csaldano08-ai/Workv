@@ -354,16 +354,24 @@ function mina(conceptKey, opt = {}) {
   if (pose.question) extra += `<text x="196" y="74" font-family="N" font-weight="800" font-size="46" fill="#8CC63F"${ol ? ` stroke="${P.outline}" stroke-width="2.5"` : ''}>?</text>`;
 
   const shadow = `<ellipse cx="${mx(CX) + (tq ? 6 : 0)}" cy="${ankleY + 12}" rx="${b.w1 - 4}" ry="7" fill="#3B2A10" opacity=".1"/>`;
-  // cappello da chef: sbuffo di cerchi (contorno chiaro solo all'esterno) e fascia
+  // cappello da chef grande, a toque: fascia leggermente svasata e sbuffo largo che sporge sopra la fascia.
+  // Un solo contorno esterno (sagome più grandi color crema scuro sotto), ombra morbida in basso a destra di ogni
+  // sbuffo (cerchi spostati sotto quelli bianchi), nessun id SVG.
   const t0 = b.top;
-  const puffs = [[CX - 25, t0 - 30, 18], [CX + 25, t0 - 30, 18], [CX - 12, t0 - 44, 20], [CX + 12, t0 - 44, 20], [CX, t0 - 52, 21]];
+  const LINE = '#DCD2C0';
+  const puffs = [[CX - 44, t0 - 44, 22], [CX - 19, t0 - 62, 27], [CX + 12, t0 - 67, 28], [CX + 42, t0 - 50, 24], [CX + 1, t0 - 44, 28]];
+  const bandD = `M${CX - 37},${t0 + 4} L${CX - 42},${t0 - 30} Q${CX},${t0 - 37} ${CX + 42},${t0 - 30} L${CX + 37},${t0 + 4} Q${CX},${t0 + 9} ${CX - 37},${t0 + 4} Z`;
   const chefHat =
-    puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#E2DACB" stroke-width="2.4"/>`).join('') +
-    puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r - 1.2}" fill="#fff"/>`).join('') +
-    `<ellipse cx="${CX + 14}" cy="${t0 - 36}" rx="16" ry="12" fill="#F1ECE3" opacity=".8"/>` +
-    `<rect x="${CX - 36}" y="${t0 - 24}" width="72" height="26" rx="9" fill="#fff" stroke="#E2DACB" stroke-width="2.4"/>` +
-    `<path d="M${CX - 30},${t0 - 6} L${CX + 30},${t0 - 6}" stroke="#ECE5D8" stroke-width="5" stroke-linecap="round"/>`;
-  const veg = pose.chef ? [tube(handleD, 15), chefHat] : [lettuce, tube(handleD, 15), tuftL, carrot, tomato];
+    `<path d="${bandD}" fill="#fff" stroke="${LINE}" stroke-width="4.4" stroke-linejoin="round"/>` +
+    `<path d="M${CX - 20},${t0 - 26} L${CX - 18},${t0 + 4} M${CX},${t0 - 28} L${CX},${t0 + 6} M${CX + 20},${t0 - 26} L${CX + 18},${t0 + 4}" stroke="#EFE9DE" stroke-width="3" stroke-linecap="round"/>` +
+    `<path d="M${CX - 33},${t0 - 1} Q${CX},${t0 + 4} ${CX + 33},${t0 - 1}" stroke="#ECE5D8" stroke-width="5" stroke-linecap="round" fill="none"/>` +
+    puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 2.2}" fill="${LINE}"/>`).join('') +
+    puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#EDE7DB"/>`).join('') +
+    puffs.map(([x, y, r]) => `<circle cx="${x - 2.4}" cy="${y - 3}" r="${r - 3}" fill="#fff"/>`).join('') +
+    `<ellipse cx="${CX - 22}" cy="${t0 - 70}" rx="9" ry="5.5" fill="#fff" opacity=".95"/>` +
+    `<path d="M${CX - 52},${t0 - 30} Q${CX},${t0 - 18} ${CX + 52},${t0 - 33}" stroke="#E6DFD1" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>`;
+  // Mina Chef: il cappello sta nell'apertura della borsa al posto delle verdure (manico nascosto sotto)
+  const veg = pose.chef ? [chefHat] : [lettuce, tube(handleD, 15), tuftL, carrot, tomato];
   // fianco della borsa in 3/4: tra il bordo destro della faccia anteriore (già stretta) e il retro
   const sidePanel = tq
     ? (() => {
@@ -420,7 +428,7 @@ function mina(conceptKey, opt = {}) {
   }
   const size = opt.size ?? 240;
   // inquadratura più larga della borsa: mani alzate, dito teso e trattini non vengono mai tagliati
-  const vb = opt.badge ? '28 44 184 184' : '-24 0 288 285';
+  const vb = opt.badge ? (pose.chef ? '22 8 196 196' : '28 44 184 184') : '-24 0 288 285';
   const hgt = opt.badge ? size : f((size * 285) / 288);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${hgt}" viewBox="${vb}"><defs>${defs.join('')}</defs><g opacity="${opt.rig ? 0.45 : 1}">${figure.join('')}</g>${rig}</svg>`;
 }
