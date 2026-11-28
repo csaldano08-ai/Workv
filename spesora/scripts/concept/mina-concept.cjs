@@ -170,7 +170,7 @@ function mina(conceptKey, opt = {}) {
   const shoulderY = b.top + H * 0.42;
   // vista 3/4: la faccia anteriore si stringe e scivola a sinistra, il fianco destro della borsa diventa visibile
   const tq = opt.view === 'tq';
-  const TQ = { k: 0.86, dx: -8, side: 12 };
+  const TQ = { k: 0.86, dx: -8, side: 15 };
   const mx = (x) => (tq ? CX + TQ.dx + (x - CX) * TQ.k : x);
   const sh = tq
     ? { L: [mx(2 * CX - sideX(shoulderY)) + 4, shoulderY], R: [mx(sideX(shoulderY)) + TQ.side - 5, shoulderY - 3] }
@@ -307,7 +307,7 @@ function mina(conceptKey, opt = {}) {
     `<path d="${bodyPath(b)}" fill="${bodyFill}"/>` +
     shade +
     `<path d="M${CX - b.w0 + 4},${b.top + 7} C${CX - 30},${b.top + 2} ${CX + 30},${b.top + 2} ${CX + b.w0 - 4},${b.top + 7}" stroke="${P.rim}" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="${ol ? 0.9 : 0.8}"/>` +
-    `<path d="${bodyPath(b)}" fill="none" stroke="${ol ? P.outline : P.edge}" stroke-width="${ol ? OW : 1.6}" stroke-linejoin="round"${ol ? '' : ' opacity=".7"'}/>`;
+    `<path d="${bodyPath(b)}" fill="none" stroke="${ol ? P.outline : P.edge}" stroke-width="${ol ? OW : 1.6}" stroke-linejoin="round"${ol ? '' : ` opacity="${opt.view === 'tq' ? 0.3 : 0.7}"`}/>`;
 
   // --- viso ------------------------------------------------------------------------------------------------------
   const E = C.eye;
@@ -372,14 +372,18 @@ function mina(conceptKey, opt = {}) {
     `<path d="M${CX - 52},${t0 - 30} Q${CX},${t0 - 18} ${CX + 52},${t0 - 33}" stroke="#E6DFD1" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>`;
   // Mina Chef: il cappello sta nell'apertura della borsa al posto delle verdure (manico nascosto sotto)
   const veg = pose.chef ? [chefHat] : [lettuce, tube(handleD, 15), tuftL, carrot, tomato];
-  // fianco della borsa in 3/4: tra il bordo destro della faccia anteriore (già stretta) e il retro
+  // fianco della borsa in 3/4: la stessa sagoma della borsa (stessi angoli arrotondati), spostata verso il retro e
+  // disegnata dietro la faccia anteriore. Si vede solo la striscia a destra: i bordi in alto e in basso proseguono
+  // dritti da quelli della faccia anteriore, quindi niente punte, gradini o pannelli staccati. Colore più scuro verso
+  // il retro (faccia in ombra), contorno chiaro.
   const sidePanel = tq
     ? (() => {
-        const xa = mx(CX + b.w0);
-        const xb = mx(CX + b.w1);
-        const s0 = TQ.side;
-        return `<path d="M${f(xa - 6)},${b.top} L${f(xa + s0 - 4)},${b.top - 5} Q${f(xa + s0 + 2)},${b.top - 4} ${f(xa + s0 + 3)},${b.top + 8} C${f(xb + s0 + 5)},${b.top + H * 0.5} ${f(xb + s0 + 4)},${b.bot - 24} ${f(xb + s0 - 4)},${b.bot - 9} Q${f(xb + s0 - 10)},${b.bot - 3} ${f(xb - 10)},${b.bot} Z" fill="#E8CD99"/>` +
-          `<path d="M${f(xa + s0 - 6)},${b.top + 6} C${f(xb + s0 - 2)},${b.top + H * 0.5} ${f(xb + s0 - 3)},${b.bot - 26} ${f(xb + s0 - 10)},${b.bot - 12}" stroke="#D9BC85" stroke-width="2" fill="none" opacity=".7"/>`;
+        defs.push(`<linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1DCB0"/><stop offset="0.84" stop-color="#ECD3A3"/><stop offset="1" stop-color="#DCBD86"/></linearGradient>`);
+        const tr = `translate(${TQ.side},0) translate(${CX + TQ.dx},0) scale(${TQ.k},1) translate(${-CX},0)`;
+        return (
+          `<g transform="${tr}"><path d="${bodyPath(b)}" fill="url(#${id}s)"/>` +
+          `<path d="${bodyPath(b)}" fill="none" stroke="${P.edge}" stroke-width="1.8" stroke-linejoin="round" opacity=".55"/></g>`
+        );
       })()
     : '';
   const front = `${backRim}${veg.join('')}<g transform="translate(0,${f(-breath)}) translate(${CX},${b.bot}) scale(1,${f(1 + breath / 240)}) translate(${-CX},${-b.bot})">${body}<g transform="translate(${tq ? -5 : 0},0)">${cheeks}${eyes}${mouths[pose.mouth] ?? mouths.smile}</g>${leaf}</g>`;

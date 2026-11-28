@@ -24,7 +24,8 @@ Tre direzioni di stile costruite sulle reference «Mina — Rig 2D» e «Mina �
 Ritocchi rispetto al primo concept C:
 - gambe un po' più lunghe, così i piedi si leggono;
 - inquadratura più larga, perché mani alzate, dito e trattini non vengono più tagliati;
-- vista 3/4 con il fianco della borsa e il braccio lontano dietro il corpo;
+- vista 3/4 con il fianco della borsa e il braccio lontano dietro il corpo. Il fianco è la stessa sagoma della borsa
+  spostata verso il retro: bordi e angoli arrotondati continuano senza punte né pannelli staccati;
 - pose nuove con sopracciglia e bocche dedicate;
 - badge con il solo viso, per le dimensioni sotto i 44 pt;
 - cappello da chef più grande (richiesta), a toque: fascia svasata e sbuffo largo. Sta nell'apertura della borsa al posto
