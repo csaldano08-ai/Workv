@@ -1,12 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Animated, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { useState, type ReactNode } from 'react';
+import { Animated, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { addDays, capitalize, formatLongDate, formatShortDate, minutesToHHMM, weekdayOf, weekdayShort } from '../../src/core/domain/dates';
 import { mealIngredientStatus, toStock } from '../../src/core/domain/pantry';
 import { prepAheadOf, prepAheadShort } from '../../src/core/domain/prepAhead';
-import { formatCents } from '../../src/core/domain/prices';
 import type { PlannedMeal } from '../../src/core/domain/types';
 import { catalogIndex, useApp } from '../../src/features/app/AppProvider';
 import type { AppSnapshot } from '../../src/features/app/SpesoraService';
@@ -16,13 +14,14 @@ import { useT } from '../../src/i18n';
 import { recipeName } from '../../src/i18n/content';
 import { formatLocale } from '../../src/core/domain/locale';
 import { MEAL_LABELS, mealInSentence } from '../../src/i18n/labels';
-import { colors, radius, shadow, space } from '../../src/theme/tokens';
+import { colors, mealInk, mealTone, radius, shadow, space } from '../../src/theme/tokens';
 import { Button } from '../../src/ui/Button';
 import { LOADER_TEXT, withLoader } from '../../src/ui/loader/loaderBus';
 import { MinaMascot } from '../../src/ui/mascot/Mina';
+import { RATIO as MINA_RATIO } from '../../src/ui/mascot/mina2/Mina2';
 import { emitMina } from '../../src/ui/mascot/director';
-import { LinkRow } from '../../src/ui/notebook';
 import { AppHeader, Banner, HeaderIcon, InfoNote, PhotoButton } from '../../src/ui/mina/kit';
+import { BasketLeaves, CalendarMark, CartMark, CURVE, PhotoCurve, Sparkle, TileWave, Underline, WelcomeBackdrop } from '../../src/ui/mina/HomeArt';
 import { RecipeImage } from '../../src/ui/RecipeImage';
 import { Reveal } from '../../src/ui/Reveal';
 import { Screen } from '../../src/ui/Screen';
@@ -32,8 +31,13 @@ import { Text } from '../../src/ui/Text';
 import { useReducedMotion } from '../../src/ui/useReducedMotion';
 
 /*
- * Oggi (Home V3). Un percorso solo, dall'alto in basso:
- *   saluto con Mina → il pasto di oggi (protagonista) → cosa serve per cucinarlo → la settimana e la spesa.
+ * Oggi (Home, riproduzione della reference approvata). Dall'alto in basso, sempre in quest'ordine:
+ *   1. intestazione (logo, notifiche, impostazioni)
+ *   2. banner verde ondulato di benvenuto con Mina 2.0
+ *   3. foto grande del pasto con il bordo curvo e «Cucina ora»
+ *   4. riga compatta degli ingredienti (disponibili o mancanti)
+ *   5–6. accessi rapidi alla settimana e alla lista della spesa
+ * Sotto, solo quando servono: avvisi, preparazioni per domani, pasti da confermare.
  * Stessi dati e stesse azioni di prima: cambia la composizione, non la logica.
  */
 
@@ -57,13 +61,10 @@ export default function Today() {
   const { snapshot } = useApp();
   const { t } = useT();
   const actions = useMealActions();
-  const { height, width } = useWindowDimensions();
-  // telefoni bassi (es. iPhone SE): Mina e card più compatte, così «Cucina ora» e la settimana restano visibili
-  const compact = height < 720 || width < 370;
+  const { width } = useWindowDimensions();
   if (!snapshot?.profile) return <HomeSkeleton />;
   const snap = snapshot;
   const next = pickNextMeal(snap);
-  const later = snap.meals.filter((m) => m.status === 'planned' && m.date === (next?.date ?? snap.today) && m.id !== next?.id && m.timeMinutes > (next?.timeMinutes ?? 0));
   const pending = snap.meals.filter((m) => m.status === 'planned' && (m.date < snap.today || (m.date === snap.today && m.timeMinutes + 60 < nowMinutes())) && m.id !== next?.id);
   const todayTrip = snap.shopping.trips.find((tr) => tr.date === snap.today && tr.lines.length > 0) ?? null;
   const nextTrip = snap.shopping.trips.find((tr) => tr.date > snap.today && !tr.isInitial && tr.lines.length > 0) ?? null;
@@ -78,7 +79,6 @@ export default function Today() {
   const nextRecipe = next ? catalogIndex.recipe(next.recipeId) : null;
   const cookingSoon = !!(next && nextRecipe && next.date === snap.today && next.timeMinutes - nextRecipe.totalMinutes - nowMinutes() <= 90);
   const finished = !next && snap.issues.length === 0;
-  const subtitle = t(cookingSoon ? 'home:sub.cookingSoon' : !next ? (snap.issues.length > 0 ? 'home:sub.missingRecipes' : 'home:sub.done') : next.date === snap.today ? 'home:sub.today' : 'home:sub.next');
   const recipeTitle = (id: string) => {
     const r = catalogIndex.recipe(id);
     return r ? recipeName(r) : '';
@@ -93,59 +93,54 @@ export default function Today() {
   // gli ingredienti mancanti sono già nella spesa che arriva prima del pasto
   const trip = next ? (snap.shopping.trips.find((tr) => tr.date <= next.date && tr.lines.length > 0 && tr.lines.some((l) => l.uses.some((u) => u.date === next.date))) ?? todayTrip) : todayTrip;
 
+  // larghezza reale delle card (stessi margini della pagina, massimo 640 come il contenitore)
+  const cardW = Math.min(width - 2 * PAGE_PAD, 640);
+  const subtitle = !next
+    ? t(snap.issues.length > 0 ? 'home:sub.missingRecipes' : 'home:sub.done')
+    : next.date === snap.today
+      ? t(`home:banner.today.${next.mealType}`)
+      : next.date === addDays(snap.today, 1)
+        ? t(`home:banner.tomorrow.${next.mealType}`)
+        : t('home:sub.next');
+
   return (
     <Screen contentContainerStyle={styles.content} reveal={false}>
+      {/* 1. intestazione: logo, notifiche, impostazioni (la data ora sta nel banner) */}
       <AppHeader
         right={
-          <>
-            <Text variant="small" color={colors.inkSoft} style={styles.headDate} accessibilityLabel={t('home:header.todayIs', { date: formatLongDate(snap.today) })}>
-              {shortToday(snap.today)}
-            </Text>
-            <HeaderIcon icon="notifications-outline" label={t('home:header.notifications')} onPress={() => router.push('/notifiche')} />
-            <HeaderIcon icon="settings-outline" label={t('home:header.settings')} onPress={() => router.push('/impostazioni')} />
-          </>
+          <View style={styles.headIcons}>
+            <HeaderIcon boxed icon="notifications-outline" label={t('home:header.notifications')} onPress={() => router.push('/notifiche')} />
+            <HeaderIcon boxed icon="settings-outline" label={t('home:header.settings')} onPress={() => router.push('/impostazioni')} />
+          </View>
         }
       />
-      <Greeting
-        hello={hello}
-        subtitle={subtitle}
-        pose={minaPose}
-        compact={compact}
-        missing={next && missingToday > 0 ? { key: `${next.id}|${missingToday}`, count: missingToday } : null}
-      />
-      <Reveal>{next ? <TodayHero meal={next} snap={snap} compact={compact} onMore={() => actions.openMenu(next)} /> : <EmptyHero snap={snap} />}</Reveal>
-
-      {next ? (
-        <Reveal index={1}>
-          {toBuy > 0 ? (
-            <Banner
-              icon={<BasketMark />}
-              text={t('home:missing', { count: toBuy })}
-              accessibilityLabel={`${t('home:missing', { count: toBuy })}${toCheck ? `, ${t('home:missing.check', { count: toCheck })}` : ''}. ${t('home:missing.open')}`}
-              onPress={() => router.push(trip ? `/spesa?trip=${trip.date}` : '/spesa')}
+      <View style={styles.stack}>
+        {/* 2. banner verde ondulato con Mina 2.0 */}
+        <Welcome
+          width={cardW}
+          today={snap.today}
+          hello={hello}
+          subtitle={subtitle}
+          pose={minaPose}
+          missing={next && missingToday > 0 ? { key: `${next.id}|${missingToday}`, count: missingToday } : null}
+        />
+        {/* 3. foto grande del pasto con il bordo curvo */}
+        <Reveal>{next ? <TodayHero meal={next} snap={snap} width={cardW} onMore={() => actions.openMenu(next)} /> : <EmptyHero snap={snap} />}</Reveal>
+        {/* 4. ingredienti: disponibili o mancanti (stima reale dalla dispensa) */}
+        {next && nextRecipe ? (
+          <Reveal index={1}>
+            <IngredientsRow
+              toBuy={toBuy}
+              toCheck={toCheck}
+              onPress={() => (toBuy > 0 ? router.push(trip ? `/spesa?trip=${trip.date}` : '/spesa') : router.push(`/ricetta/${nextRecipe.id}?mealId=${encodeURIComponent(next.id)}`))}
             />
-          ) : (
-            <Banner tone="green" icon={<Ionicons name="checkmark-circle" size={26} color={colors.green} />} text={toCheck ? t('home:allGood.check', { count: toCheck }) : t('home:allGood')} />
-          )}
+          </Reveal>
+        ) : null}
+        {/* 5–6. accessi rapidi: settimana e lista della spesa */}
+        <Reveal index={2}>
+          <QuickTiles todayTrip={todayTrip} nextTrip={nextTrip} width={cardW} />
         </Reveal>
-      ) : null}
-
-      <Reveal index={2}>
-        <WeekSection snap={snap} />
-      </Reveal>
-
-      {later.length > 0 ? (
-        <LinkRow label={t('home:later.a11y', { names: later.map((m) => recipeTitle(m.recipeId)).join(', ') })} onPress={() => router.push('/settimana')}>
-          <View style={styles.laterDot} />
-          <Text variant="small" color={colors.inkSoft} style={styles.flex} numberOfLines={2}>
-            <Text variant="small" style={styles.bold}>
-              {t('home:later.label', { meal: mealInSentence(later[0].mealType) })}
-            </Text>
-            {later.map((m) => recipeTitle(m.recipeId)).join(' · ')}
-          </Text>
-          <Ionicons name="chevron-forward" size={16} color={colors.inkSoft} />
-        </LinkRow>
-      ) : null}
+      </View>
 
       {issuesToday.length > 0 ? <InfoNote tone="warning" text={t('home:issues', { message: issuesToday[0].message })} /> : null}
 
@@ -178,52 +173,52 @@ export default function Today() {
           ))}
         </View>
       ) : null}
-
-      <QuickTiles snap={snap} todayTrip={todayTrip} nextTrip={nextTrip} />
-
-      {snap.economics && snap.economics.shopping.completeness === 'completa' && snap.economics.shopping.knownCents > 0 ? (
-        <Text variant="small" color={colors.inkSoft} center>
-          {snap.economics.budget.weeklyLimitCents
-            ? t('home:economics.budget', { amount: formatCents(snap.economics.shopping.knownCents), budget: formatCents(snap.economics.budget.weeklyLimitCents) })
-            : t('home:economics', { amount: formatCents(snap.economics.shopping.knownCents) })}
-        </Text>
-      ) : null}
       {actions.sheet}
     </Screen>
   );
 }
 
-/** Dimensione del nome del piatto nella card: più piccola se una parola è lunga («all'amatriciana»). */
-function dishFit(name: string, compact: boolean) {
-  const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
-  const base = compact ? 20 : 24;
-  const size = longest >= 15 ? base - 5 : longest >= 12 ? base - 3 : base;
-  return { fontSize: size, lineHeight: Math.round(size * 1.2) };
+/** Margine laterale della Home (la reference usa margini stretti: le card occupano quasi tutto lo schermo). */
+const PAGE_PAD = space.md;
+/** Larghezza stimata di «Cucina ora» (pulsante dell'app, misura compatta come nella reference) per decidere se sta accanto al titolo. */
+const COOK_W = 146;
+/** Larghezza stimata della riga «⏱ 20 min | 👥 2 porzioni» (corpo 14, ~0,5 em per carattere). */
+const metaWidth = (a: string, b: string) => 2 * (17 + 4) + 13 + (a.length + b.length) * 7;
+
+/** Righe stimate di un testo a capo per parole, con `perLine` caratteri per riga. */
+function lineCount(text: string, perLine: number) {
+  let lines = 1;
+  let used = 0;
+  for (const word of text.split(/\s+/)) {
+    const need = used === 0 ? word.length : used + 1 + word.length;
+    if (need <= perLine || used === 0) used = need;
+    else {
+      lines += 1;
+      used = word.length;
+    }
+  }
+  return lines;
 }
 
-/** Data breve per l'intestazione («lun 23 nov»). */
+/** Corpo del testo che sta in `width` con la parola più lunga intera (Nunito: ~0,5 em per carattere). */
+function fitFont(text: string, width: number, max: number, min: number, em = 0.5) {
+  const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
+  return Math.max(min, Math.min(max, Math.floor(width / (longest * em))));
+}
+
+/** Data breve del banner («Lun 23 nov»), nel formato della lingua. */
 function shortToday(iso: string): string {
   const d = new Date(`${iso}T12:00:00`);
-  return d.toLocaleDateString(formatLocale(), { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '').replace(',', '');
-}
-
-/** Cestino pesca del banner «Ti mancano…» (come nel riferimento). */
-function BasketMark() {
-  return (
-    <Svg width={30} height={28} viewBox="0 0 30 28" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Path d="M9 11 Q10 3 15 3 Q20 3 21 11" stroke={colors.peachInk} strokeWidth={2.2} fill="none" strokeLinecap="round" />
-      <Path d="M3 11 H27 L24 24 Q23.5 26 21.5 26 H8.5 Q6.5 26 6 24 Z" fill={colors.peach} stroke={colors.peachInk} strokeWidth={1.8} strokeLinejoin="round" />
-      <Path d="M11 15 V21 M15 15 V21 M19 15 V21" stroke={colors.white} strokeWidth={2} strokeLinecap="round" />
-    </Svg>
-  );
+  return capitalize(d.toLocaleDateString(formatLocale(), { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '').replace(',', ''));
 }
 
 /**
- * Saluto: data piccola, «Buongiorno! 👋» grande e la domanda del giorno, con Mina piccola a destra (nel riferimento
- * lo spazio è vuoto: il brief chiede Mina 2.0 in Home). Mina saluta una volta all'apertura; se al pasto di oggi manca
- * qualcosa, dopo il saluto guarda la card preoccupata e la indica (una volta: la regia ignora le ripetizioni).
+ * 2. Banner di benvenuto (reference): fondo salvia con bordo superiore ondulato e onde in basso, a sinistra data,
+ * saluto grande con i trattini arancioni e il sottotitolo sul pasto vero con il tratto arancione; a destra Mina 2.0
+ * (borsetta) grande, appoggiata alla collina. Mina saluta una volta; se al pasto di oggi manca qualcosa, dopo il saluto
+ * guarda la card preoccupata (una volta: la regia ignora le ripetizioni).
  */
-function Greeting({ hello, subtitle, pose, compact, missing }: { hello: string; subtitle: string; pose: string; compact: boolean; missing: { key: string; count: number } | null }) {
+function Welcome({ width, today, hello, subtitle, pose, missing }: { width: number; today: string; hello: string; subtitle: string; pose: string; missing: { key: string; count: number } | null }) {
   const { t } = useT();
   const [peek, setPeek] = useState(0);
   const [worry, setWorry] = useState<number | null>(null);
@@ -233,16 +228,34 @@ function Greeting({ hello, subtitle, pose, compact, missing }: { hello: string; 
     if (r) setWorry(r.id);
     else setPeek(1);
   };
-  const mina = compact ? 80 : 92;
+  // misure della reference: banner 900×312 unità, Mina ~300 unità di larghezza, testo da 50 unità dal bordo
+  const k = width / 900;
+  // Mina grande come nella reference (figura ~300×290 unità): il riquadro della mascotte ha margini vuoti propri, quindi
+  // può sporgere dal banner senza che la figura esca (il banner non la ritaglia: solo il fondo è arrotondato)
+  const mina = Math.round(Math.max(92, Math.min(150, 306 * k)));
+  const minaH = mina * MINA_RATIO;
+  const minHeight = Math.round(Math.max(312 * k, minaH * 0.84));
+  const textW = width - 50 * k - mina - 26 * k;
+  const helloSize = fitFont(hello, textW - 30, 40, 26, 0.6);
   return (
-    <View style={styles.greeting}>
-      <View style={styles.flex} accessible accessibilityRole="header" accessibilityLabel={`${hello} ${subtitle}`}>
-        <Text variant="display" style={compact ? styles.helloCompact : styles.hello}>
-          {`${hello} 👋`}
+    <View style={[styles.welcome, { minHeight, paddingLeft: 50 * k, paddingRight: mina + 26 * k }]}>
+      <WelcomeBackdrop />
+      <View accessible accessibilityRole="header" accessibilityLabel={`${t('home:header.todayIs', { date: formatLongDate(today) })}. ${hello} ${subtitle}`}>
+        <Text variant="small" color={colors.inkSoft} style={styles.wDate}>
+          {shortToday(today)}
         </Text>
-        <Text variant="body" color={colors.inkSoft} style={styles.subtitle}>
-          {subtitle}
-        </Text>
+        <View style={styles.helloRow}>
+          <Text variant="display" color={colors.greenDark} style={[styles.hello, { fontSize: helloSize, lineHeight: Math.round(helloSize * 1.08) }]}>
+            {hello}
+          </Text>
+          <Sparkle size={Math.round(helloSize * 0.62)} style={styles.helloSpark} />
+        </View>
+        <View style={styles.subWrap}>
+          <Text variant="body" color={colors.greenDark} style={styles.wSub}>
+            {subtitle}
+          </Text>
+          <Underline style={styles.wLine} />
+        </View>
       </View>
       <MinaMascot
         pose={worried ? 'concerned' : pose}
@@ -252,18 +265,20 @@ function Greeting({ hello, subtitle, pose, compact, missing }: { hello: string; 
         interactive
         glance={peek}
         onDone={worried ? undefined : afterGreeting}
-        style={styles.greetMina}
+        style={[styles.wMina, { right: 26 * k, bottom: Math.round(22 * k - 0.09 * minaH) }]}
         accessibilityLabel={worried ? t('home:mina.worried', { count: missing!.count }) : t('home:mina.label')}
       />
+      <Sparkle size={Math.round(64 * k)} style={[styles.wMinaSpark, { right: 6 * k, top: 30 * k }]} />
     </View>
   );
 }
 
 /**
- * Il pasto protagonista (card orizzontale del riferimento): foto a sinistra con il cuore, a destra pasto e ora,
- * nome, tempi e persone, «Cucina ora». Le altre azioni (cambia, sposta, cucinato) dal pulsante «…» sulla foto.
+ * 3. Il pasto protagonista (reference): foto a tutta larghezza in alto, poi la superficie della card che risale sulla
+ * foto con un bordo curvo (alto a sinistra, più basso a destra). Sotto: etichetta del pasto, nome, tempo e porzioni,
+ * «Cucina ora» a destra quando c'è spazio (altrimenti sotto il titolo). Preferita e altre azioni restano sulla foto.
  */
-function TodayHero({ meal, snap, compact, onMore }: { meal: PlannedMeal; snap: AppSnapshot; compact: boolean; onMore: () => void }) {
+function TodayHero({ meal, snap, width, onMore }: { meal: PlannedMeal; snap: AppSnapshot; width: number; onMore: () => void }) {
   const { run } = useApp();
   const { t } = useT();
   const recipe = catalogIndex.recipe(meal.recipeId);
@@ -275,49 +290,79 @@ function TodayHero({ meal, snap, compact, onMore }: { meal: PlannedMeal; snap: A
   const cook = () => router.push(`/cucina/${recipe.id}?mealId=${encodeURIComponent(meal.id)}`);
   const favorite = snap.favorites.has(recipe.id);
   const startAt = minutesToHHMM(Math.max(0, meal.timeMinutes - recipe.totalMinutes));
-  return (
-    <View style={[styles.hero, compact && styles.heroCompact]}>
-      {/* foto protagonista: alta quanto la card (che segue il contenuto), mai sotto il minimo e senza tagli inutili */}
-      <View style={[styles.photoCol, compact && styles.photoColCompact]}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('home:hero.open', { name })} onPress={open} style={styles.photoPress}>
-          <RecipeImage recipe={recipe} rounded={0} aspectRatio={null} style={styles.photo} />
-        </Pressable>
-        <View style={styles.heartSpot}>
-          <FavoriteButton on={favorite} name={name} onToggle={() => void run((s) => s.toggleFavorite(recipe.id, !favorite))} />
-        </View>
-        <PhotoButton icon="ellipsis-horizontal" label={t('home:hero.more')} onPress={onMore} color={colors.green} style={styles.moreSpot} />
+  const k = width / 900;
+  const pad = Math.round(Math.max(16, 44 * k));
+  const minutes = `${recipe.totalMinutes} min`;
+  const servings = t('home:hero.servings', { count: meal.servings });
+  // titolo, tempo e porzioni a sinistra e «Cucina ora» a destra (come nella reference) se il titolo sta in 3 righe e la
+  // riga dei tempi ci sta intera; altrimenti titolo a tutta larghezza e sotto tempi + pulsante
+  const sideW = width - 2 * pad - COOK_W - space.md;
+  const sideSize = fitFont(name, sideW, 23, 18);
+  const side = sideW >= 140 && lineCount(name, Math.floor(sideW / (sideSize * 0.5))) <= 3 && metaWidth(minutes, servings) <= sideW;
+  const fullSize = fitFont(name, width - 2 * pad, 23, 18);
+  const size = side ? sideSize : fullSize;
+  const chip = when ? `${MEAL_LABELS[meal.mealType]} · ${when}` : MEAL_LABELS[meal.mealType];
+  const meta = (
+    <View style={styles.meta} accessible accessibilityLabel={t('home:hero.meta', { minutes: recipe.totalMinutes, count: meal.servings, time: startAt })}>
+      <View style={styles.metaItem}>
+        <Ionicons name="time-outline" size={17} color={colors.ink} />
+        <Text variant="small" style={styles.metaText}>
+          {minutes}
+        </Text>
       </View>
-      {/* contenuto compatto: in alto pasto, ora e nome; in basso tempi, persone e «Cucina ora». Nessuno spazio fisso:
-          lo spazio tra i due gruppi c'è solo se la foto è più alta del testo (minimo della card) */}
-      <View style={styles.heroBody}>
-        <View style={styles.heroHead}>
-          <View style={styles.heroTop}>
-            <View style={styles.mealChip}>
-              <Text variant="small" color={colors.greenDark} style={styles.bold} numberOfLines={1}>
-                {MEAL_LABELS[meal.mealType]}
-              </Text>
+      <View style={styles.metaSep} />
+      <View style={styles.metaItem}>
+        <Ionicons name="people-outline" size={17} color={colors.ink} />
+        <Text variant="small" style={styles.metaText}>
+          {servings}
+        </Text>
+      </View>
+    </View>
+  );
+  const title = (
+    <Pressable accessibilityRole="button" accessibilityLabel={t('home:hero.open', { name })} onPress={open}>
+      <Text variant="title" color={colors.greenDark} style={[styles.dish, { fontSize: size, lineHeight: Math.round(size * 1.18) }]} numberOfLines={4}>
+        {name}
+      </Text>
+    </Pressable>
+  );
+  const button = <Button compact label={t('home:hero.cook')} iconRight="arrow-forward" onPress={cook} />;
+  return (
+    <View style={[styles.hero, { width }]}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('home:hero.open', { name })} onPress={open} style={[styles.photoBox, { height: CURVE.photo * k }]}>
+        {/* ritaglio che valorizza il piatto: leggermente ingrandito, così il piatto riempie la larghezza come nella reference */}
+        <RecipeImage recipe={recipe} rounded={0} aspectRatio={null} style={styles.photo} />
+      </Pressable>
+      <Sparkle size={Math.round(70 * k)} flip style={[styles.abs, { left: 108 * k, top: 26 * k }]} />
+      <View style={styles.photoActions}>
+        <FavoriteButton on={favorite} name={name} onToggle={() => void run((s) => s.toggleFavorite(recipe.id, !favorite))} />
+        <PhotoButton icon="ellipsis-horizontal" label={t('home:hero.more')} onPress={onMore} color={colors.green} />
+      </View>
+      {/* superficie della card che risale sulla foto con il bordo curvo della reference */}
+      <PhotoCurve width={width} />
+      <View style={[styles.heroBody, { marginTop: -(CURVE.photo - CURVE.content) * k, paddingHorizontal: pad }]}>
+        <View style={[styles.mealChip, { backgroundColor: mealTone[meal.mealType] }]}>
+          <Text variant="small" color={mealInk[meal.mealType]} style={styles.chipText} numberOfLines={1}>
+            {chip}
+          </Text>
+        </View>
+        {side ? (
+          <View style={styles.heroRow}>
+            <View style={styles.heroText}>
+              {title}
+              {meta}
             </View>
-            <Text variant="heading" style={styles.time} numberOfLines={1}>
-              {when ? `${when} ${minutesToHHMM(meal.timeMinutes)}` : minutesToHHMM(meal.timeMinutes)}
-            </Text>
+            {button}
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('home:hero.open', { name })} onPress={open}>
-            {/* il titolo si adatta alla parola più lunga (mai una parola spezzata a metà) */}
-            <Text variant="title" style={[styles.dish, compact && styles.dishCompact, dishFit(name, compact)]} numberOfLines={4}>
-              {name}
-            </Text>
-          </Pressable>
-        </View>
-        <View style={styles.heroFoot}>
-          <View style={styles.meta} accessible accessibilityLabel={t('home:hero.meta', { minutes: recipe.totalMinutes, count: meal.servings, time: startAt })}>
-            <Ionicons name="time-outline" size={17} color={colors.ink} />
-            <Text variant="small" style={styles.bold}>{`${recipe.totalMinutes} min`}</Text>
-            <View style={styles.metaSep} />
-            <Ionicons name="people-outline" size={17} color={colors.ink} />
-            <Text variant="small" style={styles.bold}>{String(meal.servings)}</Text>
-          </View>
-          <Button label={t('home:hero.cook')} iconRight="arrow-forward" onPress={cook} />
-        </View>
+        ) : (
+          <>
+            {title}
+            <View style={styles.heroRowWrap}>
+              {meta}
+              {button}
+            </View>
+          </>
+        )}
       </View>
     </View>
   );
@@ -370,59 +415,42 @@ function EmptyHero({ snap }: { snap: AppSnapshot }) {
 }
 
 /**
- * «La tua settimana»: un chip per giorno (giorno breve e numero), oggi in verde. Dati veri: spunta sui giorni
- * completati, cestino pesca nei giorni di spesa. Toccando un giorno si apre il calendario.
+ * 4. Riga compatta degli ingredienti del pasto: cestino, «Ingredienti», stato vero (mancanti o tutto in casa, stima
+ * dalla dispensa), spunta o numero dei mancanti. Apre la spesa se manca qualcosa, altrimenti gli ingredienti della ricetta.
  */
-function WeekSection({ snap }: { snap: AppSnapshot }) {
+function IngredientsRow({ toBuy, toCheck, onPress }: { toBuy: number; toCheck: number; onPress: () => void }) {
   const { t } = useT();
-  const start = snap.plan?.startDate ?? snap.today;
-  const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
-  const tripDates = new Set(snap.shopping.trips.filter((tr) => tr.lines.length > 0).map((tr) => tr.date));
+  const sub = toBuy > 0 ? t('home:missing', { count: toBuy }) : toCheck ? t('home:allGood.check', { count: toCheck }) : t('home:allGood');
+  const a11y = `${t('home:ingredients.title')}: ${sub}${toBuy > 0 && toCheck ? `, ${t('home:missing.check', { count: toCheck })}` : ''}. ${toBuy > 0 ? t('home:missing.open') : t('home:ingredients.openRecipe')}`;
   return (
-    <View style={styles.section}>
-      <Text variant="title" accessibilityRole="header" style={styles.sectionTitle}>
-        {t('home:week.title')}
-      </Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.week} style={styles.weekScroll}>
-        {days.map((d) => {
-          const meals = snap.meals.filter((m) => m.date === d);
-          const today = d === snap.today;
-          const past = d < snap.today;
-          const allDone = meals.length > 0 && meals.every((m) => m.status !== 'planned');
-          return (
-            <Squish
-              key={d}
-              accessibilityRole="button"
-              accessibilityLabel={[`${formatLongDate(d)}${today ? `, ${t('home:week.today')}` : ''}: ${t('home:week.meals', { count: meals.length })}`, tripDates.has(d) ? t('home:week.shop') : null, allDone ? t('home:week.done') : null].filter(Boolean).join(', ')}
-              accessibilityHint={t('home:week.hint')}
-              onPress={() => router.push('/settimana')}
-              style={[styles.day, today ? styles.dayToday : styles.dayOther, past && !today && styles.dayPast]}
-            >
-              <Text variant="small" color={today ? colors.white : colors.ink} style={styles.dayWeek}>
-                {capitalize(weekdayShort(weekdayOf(d)))}
-              </Text>
-              <Text variant="heading" color={today ? colors.white : colors.ink} style={styles.dayNum}>
-                {String(Number(d.slice(8)))}
-              </Text>
-              {allDone ? (
-                <View style={[styles.dayMark, styles.dayMarkDone]}>
-                  <Ionicons name="checkmark" size={11} color={colors.white} />
-                </View>
-              ) : tripDates.has(d) ? (
-                <View style={[styles.dayMark, styles.dayMarkShop]}>
-                  <Ionicons name="basket" size={10} color={colors.ink} />
-                </View>
-              ) : null}
-            </Squish>
-          );
-        })}
-      </ScrollView>
-    </View>
+    <Squish accessibilityRole="button" accessibilityLabel={a11y} onPress={onPress} style={styles.ingr}>
+      <BasketLeaves size={40} />
+      <View style={styles.flex}>
+        <Text variant="heading" color={colors.greenDark} style={styles.ingrTitle} numberOfLines={1}>
+          {t('home:ingredients.title')}
+        </Text>
+        <Text variant="small" color={toBuy > 0 ? colors.peachInk : colors.inkSoft} style={styles.ingrSub} numberOfLines={2}>
+          {sub}
+        </Text>
+      </View>
+      {toBuy > 0 ? (
+        <View style={[styles.ingrMark, styles.ingrMissing]}>
+          <Text variant="heading" color={colors.peachInk} style={styles.bold}>
+            {String(toBuy)}
+          </Text>
+        </View>
+      ) : (
+        <View style={styles.ingrMark}>
+          <Ionicons name="checkmark" size={22} color={colors.green} />
+        </View>
+      )}
+      <Ionicons name="chevron-forward" size={20} color={colors.greenDark} />
+    </Squish>
   );
 }
 
-/** Spesa e dispensa: due accessi piccoli, sotto la settimana (non competono con il pasto). */
-function QuickTiles({ snap, todayTrip, nextTrip }: { snap: AppSnapshot; todayTrip: Trip | null; nextTrip: Trip | null }) {
+/** 5–6. Accessi rapidi della reference: «La tua settimana» (pesca) e «Lista della spesa» (salvia), con l'onda in basso. */
+function QuickTiles({ todayTrip, nextTrip, width }: { todayTrip: Trip | null; nextTrip: Trip | null; width: number }) {
   const { t } = useT();
   const trip = todayTrip ?? nextTrip;
   const shopSub = todayTrip
@@ -430,31 +458,39 @@ function QuickTiles({ snap, todayTrip, nextTrip }: { snap: AppSnapshot; todayTri
     : nextTrip
       ? t('home:tiles.shopNext', { count: nextTrip.lines.length, day: `${weekdayShort(weekdayOf(nextTrip.date))} ${Number(nextTrip.date.slice(8))}` })
       : t('home:tiles.nothing');
-  const inStock = [...snap.pantry.values()].filter((e) => e.qty > 0).length;
-  const short = snap.outlook.filter((o) => o.insufficient).length;
-  const pantrySub = short > 0 ? t('home:tiles.short', { count: short }) : inStock > 0 ? t('home:tiles.inStock', { count: inStock }) : t('home:tiles.empty');
+  // spazio per il testo: metà larghezza meno icona, freccia e margini
+  const textW = (width - space.sm) / 2 - 2 * space.md - 36 - 2 * space.sm - 18;
+  const week = t('home:week.title');
+  const list = t('home:tiles.shopList');
+  // stesso corpo nei due riquadri: il più grande con cui entrambi i titoli stanno in 2 righe
+  const size = Math.min(tileFont(week, textW), tileFont(list, textW));
   return (
     <View style={styles.tiles}>
-      <Tile icon="basket-outline" title={t('tabs.shopping')} sub={shopSub} onPress={() => router.push(trip ? `/spesa?trip=${trip.date}` : '/spesa')} />
-      <Tile icon="file-tray-stacked-outline" title={t('tabs.pantry')} sub={pantrySub} onPress={() => router.push('/dispensa')} />
+      <Tile tone="peach" icon={<CalendarMark />} title={week} size={size} a11y={t('home:tiles.weekA11y')} onPress={() => router.push('/settimana')} />
+      <Tile tone="sage" icon={<CartMark />} title={list} size={size} a11y={`${list}: ${shopSub}`} onPress={() => router.push(trip ? `/spesa?trip=${trip.date}` : '/spesa')} />
     </View>
   );
 }
 
-function Tile({ icon, title, sub, onPress }: { icon: keyof typeof Ionicons.glyphMap; title: string; sub: string; onPress: () => void }) {
+/** Corpo più grande (17 → 13) con cui il titolo di un riquadro sta in 2 righe senza spezzare parole. */
+function tileFont(title: string, textW: number) {
+  let size = 17;
+  while (size > 13 && (lineCount(title, Math.floor(textW / (size * 0.5))) > 2 || fitFont(title, textW, 17, 13, 0.5) < size)) size -= 1;
+  return size;
+}
+
+function Tile({ tone, icon, title, size, a11y, onPress }: { tone: 'peach' | 'sage'; icon: ReactNode; title: string; size: number; a11y: string; onPress: () => void }) {
   return (
-    <Squish accessibilityRole="button" accessibilityLabel={`${title}: ${sub}`} onPress={onPress} outerStyle={styles.flex} style={styles.tile}>
-      <View style={styles.tileIcon}>
-        <Ionicons name={icon} size={20} color={colors.green} />
+    <Squish accessibilityRole="button" accessibilityLabel={a11y} onPress={onPress} outerStyle={styles.flex} style={[styles.tile, { backgroundColor: tone === 'peach' ? colors.peachWash : colors.sageTile }]}>
+      <TileWave color={tone === 'peach' ? colors.peachWave : colors.sageWave} />
+      <View>
+        {icon}
+        <Sparkle size={16} style={styles.tileSpark} />
       </View>
-      <View style={styles.flex}>
-        <Text variant="heading" numberOfLines={1} style={styles.bold}>
-          {title}
-        </Text>
-        <Text variant="small" color={colors.inkSoft} numberOfLines={2}>
-          {sub}
-        </Text>
-      </View>
+      <Text variant="heading" color={colors.greenDark} style={[styles.tileTitle, { fontSize: size, lineHeight: Math.round(size * 1.25) }]} numberOfLines={2}>
+        {title}
+      </Text>
+      <Ionicons name="chevron-forward" size={18} color={colors.greenDark} />
     </Squish>
   );
 }
@@ -467,69 +503,69 @@ function HomeSkeleton() {
         <View style={styles.header}>
           <View style={[styles.skel, { width: 120, height: 34, borderRadius: 10 }]} />
         </View>
-        <View style={[styles.skel, { width: 220, height: 34, marginTop: space.md }]} />
-        <View style={[styles.skel, { width: '100%', height: 250, borderRadius: radius.xl }]} />
-        <View style={[styles.skel, { width: '100%', height: 56, borderRadius: radius.lg }]} />
-        <View style={[styles.skel, { width: '100%', height: 80, borderRadius: radius.lg }]} />
+        <View style={[styles.skel, { width: '100%', height: 128, borderRadius: 24 }]} />
+        <View style={[styles.skel, { width: '100%', height: 270, borderRadius: 24 }]} />
+        <View style={[styles.skel, { width: '100%', height: 56, borderRadius: 20 }]} />
+        <View style={[styles.skel, { width: '100%', height: 74, borderRadius: 20 }]} />
       </Pulse>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingTop: space.xs },
-  skelStack: { gap: space.lg },
+  content: { paddingTop: space.xs, paddingHorizontal: PAGE_PAD },
+  stack: { gap: space.md },
+  skelStack: { gap: space.md },
   flex: { flex: 1 },
   bold: { fontWeight: '800' },
+  abs: { position: 'absolute' },
   row: { flexDirection: 'row', gap: space.sm, alignItems: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  greeting: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: 0, marginBottom: space.xs },
-  headDate: { fontWeight: '700', marginRight: space.xs },
-  hello: { fontSize: 33, lineHeight: 40, letterSpacing: -0.6 },
-  helloCompact: { fontSize: 28, lineHeight: 34, letterSpacing: -0.5 },
-  subtitle: { fontSize: 18, lineHeight: 24, marginTop: 2 },
-  greetMina: { marginBottom: -space.sm },
-  // altezza dal contenuto, con un minimo perché la foto resti protagonista (prima: 286 fissi e un vuoto sotto il titolo)
-  hero: { flexDirection: 'row', backgroundColor: colors.card, borderRadius: radius.xl, overflow: 'hidden', minHeight: 214, ...shadow.float },
-  heroCompact: { minHeight: 190 },
+  headIcons: { flexDirection: 'row', gap: space.md, marginRight: space.md },
+  // banner di benvenuto
+  welcome: { justifyContent: 'center', paddingTop: space.lg, paddingBottom: space.lg + 4 },
+  wDate: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
+  helloRow: { flexDirection: 'row', alignItems: 'flex-start' },
+  hello: { letterSpacing: -0.8, fontWeight: '800', flexShrink: 1 },
+  helloSpark: { marginLeft: 4, marginTop: 2 },
+  subWrap: { alignSelf: 'flex-start' },
+  wSub: { fontSize: 16, lineHeight: 22, fontWeight: '600' },
+  wLine: { position: 'absolute', left: '40%', width: '40%', bottom: -9 },
+  wMina: { position: 'absolute' },
+  wMinaSpark: { position: 'absolute' },
+  // card del pasto
+  hero: { alignSelf: 'center', backgroundColor: colors.card, borderRadius: 24, overflow: 'hidden', ...shadow.card },
   heroCard: { backgroundColor: colors.card, borderRadius: radius.xl, ...shadow.card },
-  photoCol: { width: '44%' },
-  photoColCompact: { width: '40%' },
-  photoPress: { flex: 1 },
-  photo: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
-  heartSpot: { position: 'absolute', left: space.md, bottom: space.md },
-  moreSpot: { position: 'absolute', right: space.sm, top: space.sm },
+  photoBox: { overflow: 'hidden' },
+  photo: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, transform: [{ scale: 1.16 }, { translateY: 4 }] },
+  photoActions: { position: 'absolute', top: space.sm, right: space.sm, flexDirection: 'row', gap: space.sm },
   heart: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', ...shadow.card },
-  heroBody: { flex: 1, padding: space.md, paddingLeft: space.md + 2, gap: space.md, justifyContent: 'space-between' },
-  heroHead: { gap: space.sm },
-  heroFoot: { gap: space.sm },
-  heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.xs },
-  mealChip: { backgroundColor: colors.sage, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 4 },
-  time: { fontWeight: '700', fontSize: 16, flexShrink: 1 },
-  dish: { fontSize: 24, lineHeight: 29 },
-  dishCompact: { fontSize: 20, lineHeight: 24 },
-  meta: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  metaSep: { width: 1, height: 16, backgroundColor: colors.lineStrong, marginHorizontal: 6 },
+  heroBody: { gap: space.sm, paddingBottom: space.lg },
+  mealChip: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: 11, paddingVertical: 2 },
+  chipText: { fontWeight: '800', fontSize: 14, lineHeight: 19 },
+  heroRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md },
+  heroText: { flex: 1, gap: space.sm },
+  heroRowWrap: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  dish: { fontWeight: '800', letterSpacing: -0.3 },
+  // mai troncata: se non ci sta va a capo tra tempo e porzioni
+  meta: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 2, flexShrink: 1 },
+  metaItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  metaText: { fontSize: 14, lineHeight: 19 },
+  metaSep: { width: 1, height: 17, backgroundColor: colors.lineStrong, marginHorizontal: 6 },
   emptyHero: { alignItems: 'center', gap: space.md, padding: space.xl },
   emptyIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.greenSoft, alignItems: 'center', justifyContent: 'center' },
-  laterDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.greenBright, marginLeft: space.xs },
+  // ingredienti
+  ingrTitle: { fontWeight: '800', fontSize: 16, lineHeight: 21 },
+  ingrSub: { fontSize: 14, lineHeight: 18 },
+  ingr: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 52, paddingVertical: 6, paddingLeft: space.lg, paddingRight: space.md, borderRadius: 20, backgroundColor: colors.sageWash },
+  ingrMark: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.sageWave },
+  ingrMissing: { backgroundColor: colors.peachWave },
+  // accessi rapidi
+  tiles: { flexDirection: 'row', gap: space.sm },
+  tile: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 74, paddingHorizontal: space.md, paddingVertical: space.md, borderRadius: 20, overflow: 'hidden' },
+  tileTitle: { flex: 1, fontWeight: '800' },
+  tileSpark: { position: 'absolute', right: -9, top: -15 },
   pending: { gap: space.xs, padding: space.lg, borderRadius: radius.xl, backgroundColor: colors.card, ...shadow.card },
   pendingRow: { gap: space.sm, paddingVertical: space.xs },
-  section: { gap: space.md, marginTop: space.md },
-  sectionTitle: { fontSize: 24, lineHeight: 30 },
-  weekScroll: { marginHorizontal: -space.lg },
-  week: { flexDirection: 'row', gap: space.sm + 2, paddingHorizontal: space.lg, paddingVertical: space.sm },
-  day: { width: 66, minHeight: 84, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: radius.lg },
-  dayOther: { backgroundColor: colors.card, ...shadow.card },
-  dayToday: { backgroundColor: colors.green, ...shadow.float },
-  dayPast: { opacity: 0.55 },
-  dayWeek: { fontWeight: '700', fontSize: 16, lineHeight: 20 },
-  dayNum: { fontSize: 24, lineHeight: 29, fontWeight: '800' },
-  dayMark: { position: 'absolute', top: -5, right: -4, width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.desk },
-  dayMarkDone: { backgroundColor: colors.green },
-  dayMarkShop: { backgroundColor: colors.peach },
-  tiles: { flexDirection: 'row', gap: space.md },
-  tile: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.card, minHeight: 76, ...shadow.card },
-  tileIcon: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.greenSoft, alignItems: 'center', justifyContent: 'center' },
   skel: { backgroundColor: colors.greenMist, borderRadius: 8 },
 });

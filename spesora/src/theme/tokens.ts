@@ -24,6 +24,12 @@ export const colors = {
   tab: '#EEF4EA', // controlli segmentati non attivi
   shadowPaper: '#EEE8DE',
   sage: '#DCECD8',
+  // Home (misurati sulla reference approvata della Home): banner e riga ingredienti, onde, riquadri rapidi
+  sageWash: '#ECF0DC',
+  sageWave: '#D7E5BC',
+  sageTile: '#F3F4E4',
+  peachWash: '#FFF2DF',
+  peachWave: '#FCE5C1',
   lavender: '#ECE9F7',
   tape: 'transparent',
   peach: '#FFA56B',

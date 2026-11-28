@@ -22,6 +22,10 @@ e stile dei pulsanti invariati.
 - **Pulsante.** «Cucina ora» resta nello stile originale.
 - **Testi.** Tutti nel namespace `home`. Data dell'intestazione e numeri seguono il formato regionale.
 
+> **Aggiornamento (stesso giorno):** la Home è stata ricomposta sulla reference approvata. Ora ha il banner verde ondulato
+> con Mina, la foto a tutta larghezza con il bordo curvo, la riga «Ingredienti» e i due riquadri rapidi. Il layout a due
+> colonne descritto sopra non c'è più. Dettagli e confronto misurato in [../home/README.md](../home/README.md).
+
 ## 2. Lista della spesa
 
 `app/(tabs)/spesa.tsx`, `src/ui/illustrations/*`, `src/data/ingredientSymbols.ts`

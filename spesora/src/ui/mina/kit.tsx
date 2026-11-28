@@ -32,10 +32,10 @@ export function AppHeader({ right, style }: { right?: ReactNode; style?: StylePr
 }
 
 /** Icona toccabile dell'intestazione (44 pt di area di tocco). */
-export function HeaderIcon({ icon, label, onPress, badge }: { icon: IconName; label: string; onPress: () => void; badge?: boolean }) {
+export function HeaderIcon({ icon, label, onPress, badge, boxed }: { icon: IconName; label: string; onPress: () => void; badge?: boolean; boxed?: boolean }) {
   return (
-    <Squish accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={styles.headerIcon} hitSlop={4}>
-      <Ionicons name={icon} size={26} color={colors.ink} />
+    <Squish accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={[styles.headerIcon, boxed && styles.headerBoxed]} hitSlop={boxed ? 6 : 4}>
+      <Ionicons name={icon} size={boxed ? 22 : 26} color={boxed ? colors.greenDark : colors.ink} />
       {badge ? <View style={styles.headerBadge} /> : null}
     </Squish>
   );
@@ -253,6 +253,8 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', minHeight: 48, marginTop: -space.xs },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginRight: -space.sm },
   headerIcon: { width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
+  // riquadro salvia arrotondato (Home, come nella reference): stessa area di tocco
+  headerBoxed: { width: 40, height: 40, borderRadius: radius.md, backgroundColor: colors.sageWash },
   headerBadge: { position: 'absolute', top: 9, right: 10, width: 9, height: 9, borderRadius: 5, backgroundColor: colors.peach, borderWidth: 1.5, borderColor: colors.desk },
   titleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: space.md, marginTop: space.sm },
   titleRoom: { paddingRight: 70 },
