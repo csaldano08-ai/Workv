@@ -54,7 +54,7 @@ const CONCEPTS = {
     name: 'C · Tonda e compatta', short: 'Tonda e compatta',
     note: 'Più tenera: borsa a sacchetto più tonda in basso, occhi più grandi, gambe più corte. Volumi morbidi.',
     body: { top: 104, bot: 226, w0: 58, w1: 77, r0: 22, r1: 36, bulge: 6 },
-    outline: false, shading: 'soft', eye: { y: 155, dx: 23, rx: 9, ry: 13.5 }, leg: 15, limb: 17,
+    outline: false, shading: 'soft', eye: { y: 155, dx: 23, rx: 9, ry: 13.5 }, leg: 18, limb: 17,
   },
 };
 
@@ -142,6 +142,10 @@ const POSES = {
   felice: { L: [26, 102], Lh: 'open', R: [214, 102], Rh: 'open', eyes: 'happy', mouth: 'open', spark: 'LR' },
   pensierosa: { L: REST_L, R: [137, 190], Rh: 'chin', eyes: 'up', mouth: 'smile', question: true },
   indica: { L: REST_L, R: [233, 138], Rh: 'point', eyes: 'wink', mouth: 'open' },
+  // pose extra: preoccupata (mani giunte davanti, sopracciglia in su, goccia) e Mina Chef (cappello e mestolo)
+  preoccupata: { L: [106, 208], R: [134, 208], eyes: 'open', brows: 'worried', mouth: 'wavy', sweat: true },
+  chef: { L: REST_L, R: [212, 116], prop: 'spoon', eyes: 'open', mouth: 'open', chef: true },
+  sorpresa: { L: [40, 168], Lh: 'open', R: [200, 168], Rh: 'open', eyes: 'open', brows: 'raised', mouth: 'o' },
   // sequenza del saluto (fotogrammi chiave)
   alza: { L: REST_L, R: [228, 140], Rh: 'open', eyes: 'open', mouth: 'open' },
   abbassa: { L: REST_L, R: [224, 118], Rh: 'open', handTilt: 22, eyes: 'open', mouth: 'smile', spark: 'R' },
@@ -164,7 +168,13 @@ function mina(conceptKey, opt = {}) {
   const H = b.bot - b.top;
   const sideX = (y) => CX + b.w0 + ((b.w1 - b.w0) * (y - b.top)) / H + b.bulge * 0.6;
   const shoulderY = b.top + H * 0.42;
-  const sh = { L: [2 * CX - sideX(shoulderY) + 4, shoulderY], R: [sideX(shoulderY) - 4, shoulderY] };
+  // vista 3/4: la faccia anteriore si stringe e scivola a sinistra, il fianco destro della borsa diventa visibile
+  const tq = opt.view === 'tq';
+  const TQ = { k: 0.86, dx: -8, side: 12 };
+  const mx = (x) => (tq ? CX + TQ.dx + (x - CX) * TQ.k : x);
+  const sh = tq
+    ? { L: [mx(2 * CX - sideX(shoulderY)) + 4, shoulderY], R: [mx(sideX(shoulderY)) + TQ.side - 5, shoulderY - 3] }
+    : { L: [2 * CX - sideX(shoulderY) + 4, shoulderY], R: [sideX(shoulderY) - 4, shoulderY] };
   const l1 = 27;
   const l2 = 25;
   const breath = pose.breath ?? 0;
@@ -173,11 +183,11 @@ function mina(conceptKey, opt = {}) {
     L: ik(sh.L, target(pose.L, sh.L, -1), l1, l2, -1),
     R: ik(sh.R, target(pose.R, sh.R, 1), l1, l2, 1),
   };
-  const hip = { L: [CX - 21, b.bot - 4], R: [CX + 21, b.bot - 4] };
+  const hip = { L: [mx(CX - 21), b.bot - 4], R: [mx(CX + 21) + (tq ? 6 : 0), b.bot - 4] };
   const ankleY = b.bot + C.leg;
   const legs = {
-    L: ik(hip.L, [CX - 23, ankleY], C.leg * 0.56, C.leg * 0.56, -1),
-    R: ik(hip.R, [CX + 23, ankleY], C.leg * 0.56, C.leg * 0.56, 1),
+    L: ik(hip.L, [mx(CX - 23), ankleY], C.leg * 0.56, C.leg * 0.56, -1),
+    R: ik(hip.R, [mx(CX + 23) + (tq ? 6 : 0), ankleY - (tq ? 2 : 0)], C.leg * 0.56, C.leg * 0.56, 1),
   };
   const W = C.limb;
 
@@ -237,6 +247,15 @@ function mina(conceptKey, opt = {}) {
       const t = add(c, pol(8.5, up));
       g.push(`<circle cx="${f(t[0])}" cy="${f(t[1])}" r="4.6"${sk} fill="${P.green}"/>`);
     } else {
+      if (pose.prop === 'spoon' && limb === arms.R) {
+        // mestolo di legno stretto nel pugno, verso l'alto
+        const up = deg(-96);
+        const a0 = add(h, pol(-6, up));
+        const a1 = add(h, pol(28, up));
+        const bowl = add(h, pol(36, up));
+        g.push(`<path d="M${f(a0[0])},${f(a0[1])} L${f(a1[0])},${f(a1[1])}" stroke="#B9783F" stroke-width="5.4" stroke-linecap="round"/>`);
+        g.push(`<ellipse cx="${f(bowl[0])}" cy="${f(bowl[1])}" rx="7" ry="10" transform="rotate(-6 ${f(bowl[0])} ${f(bowl[1])})" fill="#D99A58"/><ellipse cx="${f(bowl[0] - 1.5)}" cy="${f(bowl[1] - 2)}" rx="3.6" ry="5.4" fill="#E9B97F"/>`);
+      }
       // muffola: palmo ovale lungo l'avambraccio, pollice verso l'interno
       const c = add(h, pol(2.5, th));
       g.push(`<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="11.5" ry="9.6" transform="rotate(${f((th * 180) / Math.PI)} ${f(c[0])} ${f(c[1])})"${sk} fill="${P.green}"/>`);
@@ -302,10 +321,17 @@ function mina(conceptKey, opt = {}) {
   else if (pose.eyes === 'up') eyes = openEye(ex[0], -1.5, 1.5) + openEye(ex[1], -1.5, 1.5);
   else eyes = openEye(ex[0]) + openEye(ex[1]);
   const my = E.y + E.ry + 6;
+  const by = E.y - E.ry - 7;
+  if (pose.brows === 'worried')
+    eyes += [-1, 1].map((sd) => { const x = CX + sd * E.dx; return `<path d="M${x - sd * 9},${by - 6} Q${x},${by - 2} ${x + sd * 8},${by + 1}" stroke="${P.eye}" stroke-width="3.4" stroke-linecap="round" fill="none"/>`; }).join('');
+  if (pose.brows === 'raised')
+    eyes += [-1, 1].map((sd) => { const x = CX + sd * E.dx; return `<path d="M${x - 8},${by - 2} Q${x},${by - 8} ${x + 8},${by - 2}" stroke="${P.eye}" stroke-width="3.4" stroke-linecap="round" fill="none"/>`; }).join('');
   const mouths = {
     smile: `<path d="M${CX - 10},${my} Q${CX},${my + 9} ${CX + 10},${my}" stroke="${P.mouth}" stroke-width="3.6" stroke-linecap="round" fill="none"/>`,
     open: `<path d="M${CX - 12},${my - 1} Q${CX},${my + 3} ${CX + 12},${my - 1} Q${CX + 11},${my + 17} ${CX},${my + 17} Q${CX - 11},${my + 17} ${CX - 12},${my - 1} Z" fill="${P.mouth}"/><path d="M${CX - 6.5},${my + 13} Q${CX},${my + 6.5} ${CX + 6.5},${my + 13} Q${CX},${my + 17.5} ${CX - 6.5},${my + 13} Z" fill="${P.tongue}"/>`,
     hmm: `<path d="M${CX - 7},${my + 4} Q${CX + 1},${my + 1} ${CX + 8},${my + 5}" stroke="${P.mouth}" stroke-width="3.6" stroke-linecap="round" fill="none"/>`,
+    wavy: `<path d="M${CX - 10},${my + 5} q2.5,-3.5 5,0 t5,0 t5,0 t5,0" stroke="${P.mouth}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    o: `<ellipse cx="${CX}" cy="${my + 6}" rx="6" ry="7.5" fill="${P.mouth}"/><ellipse cx="${CX}" cy="${my + 9.5}" rx="3.6" ry="2.6" fill="${P.tongue}"/>`,
   };
   const cheeks = `<ellipse cx="${CX - E.dx - 16}" cy="${E.y + E.ry + 5}" rx="10.5" ry="6.6" fill="${P.cheek}" opacity=".72"/><ellipse cx="${CX + E.dx + 16}" cy="${E.y + E.ry + 5}" rx="10.5" ry="6.6" fill="${P.cheek}" opacity=".72"/>`;
   const leaf = `<g transform="translate(${CX + b.w1 * 0.42},${b.bot - 25}) rotate(38)"><path d="M0,-16 Q13,0 0,16 Q-13,0 0,-16 Z" fill="${P.leaf}"${ol ? ` stroke="${P.outline}" stroke-width="2.4" stroke-linejoin="round"` : ''}/><path d="M0,-11 L0,12" stroke="${P.leafVein}" stroke-width="2.2" stroke-linecap="round"/></g>`;
@@ -324,22 +350,39 @@ function mina(conceptKey, opt = {}) {
   let extra = '';
   if (pose.spark?.includes('R')) extra += spark(arms.R.h[0] + 10, arms.R.h[1] - 14);
   if (pose.spark?.includes('L')) extra += spark(arms.L.h[0] - 10, arms.L.h[1] - 14, true);
+  if (pose.sweat) extra += `<path d="M${mx(CX + b.w0 + 4)},${b.top + 14} q-7,11 0,15 q7,-4 0,-15 Z" fill="#8FD0F2"/><ellipse cx="${mx(CX + b.w0 + 2)}" cy="${b.top + 24}" rx="1.6" ry="2.6" fill="#fff" opacity=".8"/>`;
   if (pose.question) extra += `<text x="196" y="74" font-family="N" font-weight="800" font-size="46" fill="#8CC63F"${ol ? ` stroke="${P.outline}" stroke-width="2.5"` : ''}>?</text>`;
 
-  const shadow = `<ellipse cx="${CX}" cy="${ankleY + 12}" rx="${b.w1 - 4}" ry="7" fill="#3B2A10" opacity=".1"/>`;
+  const shadow = `<ellipse cx="${mx(CX) + (tq ? 6 : 0)}" cy="${ankleY + 12}" rx="${b.w1 - 4}" ry="7" fill="#3B2A10" opacity=".1"/>`;
+  // cappello da chef: sbuffo di cerchi (contorno chiaro solo all'esterno) e fascia
+  const t0 = b.top;
+  const puffs = [[CX - 25, t0 - 30, 18], [CX + 25, t0 - 30, 18], [CX - 12, t0 - 44, 20], [CX + 12, t0 - 44, 20], [CX, t0 - 52, 21]];
+  const chefHat =
+    puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#E2DACB" stroke-width="2.4"/>`).join('') +
+    puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r - 1.2}" fill="#fff"/>`).join('') +
+    `<ellipse cx="${CX + 14}" cy="${t0 - 36}" rx="16" ry="12" fill="#F1ECE3" opacity=".8"/>` +
+    `<rect x="${CX - 36}" y="${t0 - 24}" width="72" height="26" rx="9" fill="#fff" stroke="#E2DACB" stroke-width="2.4"/>` +
+    `<path d="M${CX - 30},${t0 - 6} L${CX + 30},${t0 - 6}" stroke="#ECE5D8" stroke-width="5" stroke-linecap="round"/>`;
+  const veg = pose.chef ? [tube(handleD, 15), chefHat] : [lettuce, tube(handleD, 15), tuftL, carrot, tomato];
+  // fianco della borsa in 3/4: tra il bordo destro della faccia anteriore (già stretta) e il retro
+  const sidePanel = tq
+    ? (() => {
+        const xa = mx(CX + b.w0);
+        const xb = mx(CX + b.w1);
+        const s0 = TQ.side;
+        return `<path d="M${f(xa - 6)},${b.top} L${f(xa + s0 - 4)},${b.top - 5} Q${f(xa + s0 + 2)},${b.top - 4} ${f(xa + s0 + 3)},${b.top + 8} C${f(xb + s0 + 5)},${b.top + H * 0.5} ${f(xb + s0 + 4)},${b.bot - 24} ${f(xb + s0 - 4)},${b.bot - 9} Q${f(xb + s0 - 10)},${b.bot - 3} ${f(xb - 10)},${b.bot} Z" fill="#E8CD99"/>` +
+          `<path d="M${f(xa + s0 - 6)},${b.top + 6} C${f(xb + s0 - 2)},${b.top + H * 0.5} ${f(xb + s0 - 3)},${b.bot - 26} ${f(xb + s0 - 10)},${b.bot - 12}" stroke="#D9BC85" stroke-width="2" fill="none" opacity=".7"/>`;
+      })()
+    : '';
+  const front = `${backRim}${veg.join('')}<g transform="translate(0,${f(-breath)}) translate(${CX},${b.bot}) scale(1,${f(1 + breath / 240)}) translate(${-CX},${-b.bot})">${body}<g transform="translate(${tq ? -5 : 0},0)">${cheeks}${eyes}${mouths[pose.mouth] ?? mouths.smile}</g>${leaf}</g>`;
   const figure = [
     shadow,
-    tube(limbPath(legs.L), W + 1, P.green, false),
     tube(limbPath(legs.R), W + 1, P.green, false),
-    foot(legs.L, -1),
     foot(legs.R, 1),
-    backRim,
-    lettuce,
-    tube(handleD, 15),
-    tuftL,
-    carrot,
-    tomato,
-    `<g transform="translate(0,${f(-breath)}) translate(${CX},${b.bot}) scale(1,${f(1 + breath / 240)}) translate(${-CX},${-b.bot})">${body}${cheeks}${eyes}${mouths[pose.mouth] ?? mouths.smile}${leaf}</g>`,
+    tube(limbPath(legs.L), W + 1, P.green, false),
+    foot(legs.L, -1),
+    sidePanel,
+    tq ? `<g transform="translate(${CX + TQ.dx},0) scale(${TQ.k},1) translate(${-CX},0)">${front}</g>` : front,
   ];
   // braccia: tubo + mano (la mano dopo il contorno, il tubo pieno sopra la giunzione del polso)
   for (const k of ['L', 'R']) {
@@ -347,10 +390,14 @@ function mina(conceptKey, opt = {}) {
     const kind = pose[`${k}h`] ?? 'mitten';
     const tilt = k === 'R' ? (pose.handTilt ?? 0) : -(pose.handTiltL ?? 0);
     const d = limbPath(limb);
-    if (ol) figure.push(`<path d="${d}" stroke="${P.outline}" stroke-width="${W + 2 * OW}" stroke-linecap="round" fill="none"/>`);
-    figure.push(hand(limb, kind === 'chin' ? 'mitten' : kind, tilt));
-    figure.push(`<path d="${d}" stroke="${P.green}" stroke-width="${W}" stroke-linecap="round" fill="none"/>`);
-    figure.push(`<path d="${d}" stroke="${P.greenLight}" stroke-width="${f(W * 0.28)}" stroke-linecap="round" fill="none" opacity="${ol ? 0.5 : 0.65}" transform="translate(-1.6,-1.8)"/>`);
+    const parts = [];
+    if (ol) parts.push(`<path d="${d}" stroke="${P.outline}" stroke-width="${W + 2 * OW}" stroke-linecap="round" fill="none"/>`);
+    parts.push(hand(limb, kind === 'chin' ? 'mitten' : kind, tilt));
+    parts.push(`<path d="${d}" stroke="${P.green}" stroke-width="${W}" stroke-linecap="round" fill="none"/>`);
+    parts.push(`<path d="${d}" stroke="${P.greenLight}" stroke-width="${f(W * 0.28)}" stroke-linecap="round" fill="none" opacity="${ol ? 0.5 : 0.65}" transform="translate(-1.6,-1.8)"/>`);
+    // in 3/4 il braccio lontano (destro) passa dietro la borsa, un po' più scuro
+    if (tq && k === 'R') figure.splice(figure.indexOf(sidePanel), 0, `<g opacity=".92">${parts.join('')}</g>`);
+    else figure.push(...parts);
   }
   figure.push(extra);
 
@@ -360,8 +407,8 @@ function mina(conceptKey, opt = {}) {
     const J = { spalla: '#9B6BD3', gomito: '#3C8CE7', mano: '#2FC0CE', anca: '#F06AA0', ginocchio: '#F08A3C', piede: '#F2C230' };
     const bone = (a, z) => `<path d="M${f(a[0])},${f(a[1])} L${f(z[0])},${f(z[1])}" stroke="#7A5BC7" stroke-width="2" stroke-linecap="round" opacity=".85"/>`;
     const dot = (p, c) => `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5.6" fill="${c}" stroke="#fff" stroke-width="2"/>`;
-    const neck = [CX, b.top + 16];
-    const pelvis = [CX, b.bot - 4];
+    const neck = [mx(CX), b.top + 16];
+    const pelvis = [mx(CX), b.bot - 4];
     for (const k of ['L', 'R']) {
       rig += bone(arms[k].s, arms[k].e) + bone(arms[k].e, arms[k].h) + bone(legs[k].s, legs[k].e) + bone(legs[k].e, legs[k].h);
       rig += bone(neck, arms[k].s) + bone(pelvis, legs[k].s);
@@ -373,8 +420,9 @@ function mina(conceptKey, opt = {}) {
   }
   const size = opt.size ?? 240;
   // inquadratura più larga della borsa: mani alzate, dito teso e trattini non vengono mai tagliati
-  const vb = '-24 0 288 285';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${f((size * 285) / 288)}" viewBox="${vb}"><defs>${defs.join('')}</defs><g opacity="${opt.rig ? 0.45 : 1}">${figure.join('')}</g>${rig}</svg>`;
+  const vb = opt.badge ? '28 44 184 184' : '-24 0 288 285';
+  const hgt = opt.badge ? size : f((size * 285) / 288);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${hgt}" viewBox="${vb}"><defs>${defs.join('')}</defs><g opacity="${opt.rig ? 0.45 : 1}">${figure.join('')}</g>${rig}</svg>`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -473,7 +521,9 @@ function wavePose(t) {
   return { L: REST_L, R, Rh, handTilt: tilt, eyes: 'open', mouth, spark, breath };
 }
 
-(async () => {
+module.exports = { mina, CONCEPTS, POSES, CSS, wavePose, ease, lerp };
+
+if (require.main === module) (async () => {
   const [outDir, appUrl] = process.argv.slice(2);
   if (!outDir) throw new Error('uso: node scripts/concept/mina-concept.cjs <cartella> [url-base]');
   fs.mkdirSync(outDir, { recursive: true });

@@ -12,6 +12,23 @@ Tre direzioni di stile costruite sulle reference «Mina — Rig 2D» e «Mina �
 | `05_concept_nella_home.jpg` | La mascotte attuale e i tre concept nel banner vero della Home (390 pt) |
 | `06_saluto_concept.mp4` | Il saluto animato dal rig: scheletro visibile e i tre concept (6 s) |
 
+## Scelta: concept C (rifinito)
+
+| File | Contenuto |
+| --- | --- |
+| `C1_scheda.jpg` | **Concept C rifinito**: fronte, vista 3/4, scheletro, colori, pose principali (neutra, saluto, indica, felice), pose extra (pensierosa, preoccupata, Mina Chef, sorpresa), sequenza del saluto, prove in piccolo e badge |
+| `C2_nella_home.jpg` | Mina C nel banner vero della Home (saluto, felice, pensierosa) accanto alla mascotte attuale |
+| `C3_animazioni.mp4` | Le animazioni semplici previste nell'app (9 s): entrata morbida, respiro, saluto, bounce al tocco, cambio posa con dissolvenza breve |
+
+Ritocchi rispetto al primo concept C:
+- gambe un po' più lunghe, così i piedi si leggono;
+- inquadratura più larga, perché mani alzate, dito e trattini non vengono più tagliati;
+- vista 3/4 con il fianco della borsa e il braccio lontano dietro il corpo;
+- pose nuove con sopracciglia e bocche dedicate;
+- badge con il solo viso, per le dimensioni sotto i 44 pt.
+
+Script: `node scripts/concept/mina-c.cjs <cartella> [url della demo web]`.
+
 ## Rig
 
 Tutti e tre i concept usano lo stesso scheletro 2D:
