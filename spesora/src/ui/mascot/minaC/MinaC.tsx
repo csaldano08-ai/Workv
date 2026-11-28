@@ -10,7 +10,7 @@ import { EASE, T, useScreenFocused } from './time';
 /*
  * Mina C animata, con animazioni semplici:
  *  - entrata morbida (dissolvenza, piccolo spostamento e scala);
- *  - gesti a fotogrammi chiave calcolati dal rig, che si dissolvono l'uno nell'altro (saluto, felice, pensierosa…);
+ *  - gesti a fotogrammi chiave calcolati dal rig, mostrati uno alla volta, netti (saluto, felice, pensierosa…);
  *  - cambio posa con una dissolvenza breve dalla posa precedente;
  *  - respiro e battito di ciglia quando resta in scena (`idle`);
  *  - saltello felice al tocco (`interactive`).
@@ -189,7 +189,7 @@ function AnimatedMinaC({
   const layers = useMemo(() => [...g.looks, ...extra], [g, extra]);
   const [vals] = useState(() => ({
     f: new Animated.Value(g.steps.length ? 0 : K),
-    enter: new Animated.Value(entrance || g.fx.emerge ? 0 : 1),
+    enter: new Animated.Value(entrance && !g.fx.emerge ? 0 : 1),
     hop: new Animated.Value(0),
     squash: new Animated.Value(1),
     breath: new Animated.Value(1),
@@ -219,7 +219,8 @@ function AnimatedMinaC({
     const loop = Animated.loop(
       Animated.parallel([
         Animated.sequence([tw(vals.breath, 1.016, 1500, EASE.inOut), tw(vals.breath, 1, 1500, EASE.inOut)]),
-        Animated.sequence([Animated.delay(T(2400)), tw(vals.f, K + 1, 70, EASE.linear), tw(vals.f, K, 120, EASE.linear)]),
+        // battito di ciglia netto: occhi chiusi per un attimo, senza dissolvenza
+        Animated.sequence([Animated.delay(T(2400)), tw(vals.f, K + 1, 1, EASE.linear), Animated.delay(T(110)), tw(vals.f, K, 1, EASE.linear)]),
       ]),
     );
     running.current = loop;
@@ -249,7 +250,8 @@ function AnimatedMinaC({
     if (started.current) startIdle();
     else {
       started.current = true;
-      const intro = entrance || g.fx.emerge ? tw(vals.enter, 1, g.fx.emerge ? 620 : 320) : Animated.delay(0);
+      // nell'intro l'uscita dal basso la fa l'intro stessa: qui si aspetta solo che Mina sia salita, poi saluta
+      const intro = g.fx.emerge ? Animated.delay(T(280)) : entrance ? tw(vals.enter, 1, 320) : Animated.delay(0);
       const steps = g.steps.map((s) => tw(vals.f, s.to, s.ms, EASE[s.ease ?? 'out']));
       const hops = Array.from({ length: g.fx.hops ?? 0 }, () => hopAnim(size * 0.09));
       const seq = Animated.sequence([intro, ...steps, ...hops]);
@@ -307,7 +309,8 @@ function AnimatedMinaC({
   const feet = (FEET_Y - LAYOUT.y) * k - H / 2;
   const around = (inner: object[]) => [{ translateY: feet }, ...inner, { translateY: -feet }] as never;
   const fill: ViewStyle = { position: 'absolute', left: 0, top: 0, width: W, height: H };
-  const op = (i: number) => vals.f.interpolate({ inputRange: [i - 1, i, i + 1], outputRange: [0, 1, 0], extrapolate: 'clamp' });
+  // un fotogramma alla volta, netto: il fotogramma i è visibile quando f è tra i − ½ e i + ½
+  const op = (i: number) => vals.f.interpolate({ inputRange: [i - 0.5 - 1e-3, i - 0.5, i + 0.5 - 1e-3, i + 0.5], outputRange: [0, 1, 1, 0], extrapolate: 'clamp' });
   // da Mina a Mina Chef (o viceversa) anche il livello di base si dissolve durante il cambio
   const baseFrom = g.looks[0].chef !== look.chef ? !!g.looks[0].chef : null;
   const baseFade = baseFrom === null ? null : vals.f.interpolate({ inputRange: [0, Math.max(1, K)], outputRange: [0, 1], extrapolate: 'clamp' });
@@ -319,8 +322,8 @@ function AnimatedMinaC({
         height: H,
         opacity: vals.enter,
         transform: [
-          { translateY: vals.enter.interpolate({ inputRange: [0, 1], outputRange: [g.fx.emerge ? H * 0.55 : 12, 0] }) },
-          { scale: vals.enter.interpolate({ inputRange: [0, 1], outputRange: [g.fx.emerge ? 1 : 0.9, 1] }) },
+          { translateY: vals.enter.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) },
+          { scale: vals.enter.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
         ],
       }}
     >

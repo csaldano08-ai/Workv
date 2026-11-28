@@ -4,6 +4,7 @@ import Svg, { Path, SvgXml } from 'react-native-svg';
 import { colors } from '../../theme/tokens';
 import { LOGO_BOX, LOGO_RATIO, minaLogoPartsSvg } from '../../ui/brand/logoArt';
 import { MinaMascot } from '../../ui/mascot/Mina';
+import { FEET_Y, LAYOUT, RATIO } from '../../ui/mascot/minaC/art';
 import { useT } from '../../i18n';
 import { measureIntroAnchor } from './introBus';
 
@@ -42,9 +43,9 @@ const T = {
 
 /** La stessa Mina (e la stessa misura) della schermata di Benvenuto: alla fine prende il suo posto. */
 const MINA = 220;
-const MINA_H = MINA * (232 / 200);
-/** Linea da cui Mina esce: appena sotto la sua ombra (coordinate del disegno: y 213 su un riquadro da −12 a 220). */
-const FEET_LINE = ((213 + 12) / 232) * MINA_H;
+const MINA_H = MINA * RATIO;
+/** Linea da cui Mina esce: appena sotto la sua ombra (coordinate del disegno di Mina C). */
+const FEET_LINE = ((FEET_Y + 12 - LAYOUT.y) / LAYOUT.h) * MINA_H;
 const DROP = { w: 20, h: 28 } as const;
 const DOT = 18;
 const LOGO_SCALE = 1.5;

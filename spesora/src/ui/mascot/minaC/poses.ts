@@ -181,15 +181,16 @@ export function restOfLook(look: Look): Look {
 const path = (a: Look, b: Look, n = 3) => Array.from({ length: n }, (_, i) => between(a, b, (i + 1) / (n + 1)));
 
 /**
- * Fotogrammi e passi di un gesto, dalla posa `from` (o da Mina a riposo) alla posa finale. I fotogrammi vicini si
- * dissolvono l'uno nell'altro: con tre intermedi calcolati dal rig il movimento resta fluido.
+ * Fotogrammi e passi di un gesto, dalla posa `from` (o da Mina a riposo) alla posa finale. I fotogrammi si alternano
+ * netti, uno alla volta (nessuna dissolvenza: niente bordi doppi né viso semitrasparente); il rig calcola abbastanza
+ * intermedi perché il movimento resti fluido.
  */
 export function gestureOf(action: MinaAction, final: Look, from: Look | null): Gesture {
   const start = from ?? restOfLook(final);
   if (action === 'none' || action === 'jump') {
     if (!from) return { looks: [final], steps: [], final: 0, fx: { hops: action === 'jump' ? 2 : 0 } };
-    const looks = [start, ...path(start, final, 2), final];
-    return { looks, steps: [{ to: looks.length - 1, ms: 300, ease: 'out' }], final: looks.length - 1, fx: { hops: action === 'jump' ? 2 : 0 } };
+    const looks = [start, ...path(start, final, 4), final];
+    return { looks, steps: [{ to: looks.length - 1, ms: 320, ease: 'out' }], final: looks.length - 1, fx: { hops: action === 'jump' ? 2 : 0 } };
   }
   if (action === 'greet' || action === 'greetL' || action === 'emerge') {
     const side: Side = action === 'greetL' ? 'L' : 'R';
@@ -205,25 +206,28 @@ export function gestureOf(action: MinaAction, final: Look, from: Look | null): G
     });
     const a = up(-16);
     const b = up(16);
-    const looks = [start, ...path(start, a), a, b, ...path(b, final, 2), final];
-    const ia = 4;
-    const ib = 5;
-    const steps: Step[] = [{ to: ia, ms: 420, ease: 'out' }];
-    for (let i = 0; i < 2; i++) steps.push({ to: ib, ms: 170, ease: 'inOut' }, { to: ia, ms: 170, ease: 'inOut' });
-    steps.push({ to: ib, ms: 170, ease: 'inOut' }, { to: looks.length - 1, ms: 460, ease: 'inOut' });
-    return { looks, steps, final: looks.length - 1, fx: { emerge: action === 'emerge' } };
+    const looks = [start, ...path(start, a, 5), a, ...path(a, b, 2), b, ...path(b, final, 4), final];
+    const ia = 6;
+    const ib = 9;
+    // nell'intro il saluto è più breve: finisce prima che Mina prenda il suo posto nel Benvenuto
+    const short = action === 'emerge';
+    const steps: Step[] = [{ to: ia, ms: short ? 300 : 420, ease: 'out' }];
+    for (let i = 0; i < (short ? 1 : 2); i++) steps.push({ to: ib, ms: short ? 150 : 180, ease: 'inOut' }, { to: ia, ms: short ? 150 : 180, ease: 'inOut' });
+    steps.push({ to: ib, ms: short ? 150 : 180, ease: 'inOut' }, { to: looks.length - 1, ms: short ? 340 : 460, ease: 'inOut' });
+    return { looks, steps, final: looks.length - 1, fx: { emerge: short } };
   }
   if (action === 'stir') {
     // mescola: la frusta va avanti e indietro tra due fotogrammi vicini (la posa finale è sempre l'ultimo)
     const other: Look = { ...final, R: [HAND.stirR[0] - 10, HAND.stirR[1] + 4], tiltR: -10 };
-    const looks = [start, ...path(start, other), other, final];
+    const looks = [start, ...path(start, other, 5), other, ...path(other, final, 2), final];
     const fi = looks.length - 1;
+    const oi = fi - 3;
     const steps: Step[] = [{ to: fi, ms: 420, ease: 'out' }];
-    for (let i = 0; i < 3; i++) steps.push({ to: fi - 1, ms: 200, ease: 'inOut' }, { to: fi, ms: 200, ease: 'inOut' });
+    for (let i = 0; i < 3; i++) steps.push({ to: oi, ms: 220, ease: 'inOut' }, { to: fi, ms: 220, ease: 'inOut' });
     return { looks, steps, final: fi, fx: {} };
   }
   // tutti gli altri: la mano va nella posa con tre intermedi; i gesti felici finiscono con un saltello
-  const looks = [start, ...path(start, final), final];
+  const looks = [start, ...path(start, final, 5), final];
   const hops = action === 'happy' || action === 'done' || action === 'pump' ? 1 : 0;
   return { looks, steps: [{ to: looks.length - 1, ms: action === 'think' || action === 'concern' || action === 'worry' ? 520 : 420, ease: 'out' }], final: looks.length - 1, fx: { hops } };
 }

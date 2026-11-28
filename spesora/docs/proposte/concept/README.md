@@ -8,6 +8,8 @@ che ora è la mascotte dell'app** (schermate, animazioni, icone): vedi [`../../M
 | `mina_c_nell_app.jpg` e `app/` | Mina C nell'app reale (demo web): benvenuto, caricamento, abbonamento, Oggi, Spesa, Ricette, Modalità Cucina |
 | `mina_animazioni_app.mp4` | Le animazioni nell'app reale (32 s): intro, saluto nel banner, saltello al tocco, Mina che diventa Mina Chef, Modalità Cucina, tutte le pose |
 | `minaC_tavola.png` | Le 27 pose dell'app |
+| `opaca_confronto.jpg` | Finitura: prima lucida, ora opaca (scelta dopo la prova nell'app) |
+| `intro_mina.mp4` | L'intro al primo avvio con Mina C, senza sfarfallio |
 
 | File | Contenuto |
 | --- | --- |

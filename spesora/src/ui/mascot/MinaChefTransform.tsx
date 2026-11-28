@@ -12,7 +12,8 @@ const native = Platform.OS !== 'web';
 const START: Look = POSES.neutral.look;
 const LOOK_UP: Look = { ...START, eyes: 'up' };
 const FINAL: Look = POSES.cooking.look;
-const FRONTS = [START, LOOK_UP, between(LOOK_UP, FINAL, 0.5), FINAL];
+const FRONTS = [START, LOOK_UP, ...[1, 2, 3, 4, 5].map((i) => between(LOOK_UP, FINAL, i / 6)), FINAL];
+const LAST = FRONTS.length - 1;
 
 const XML = {
   base: svg(basePart(false, { crown: false })),
@@ -66,7 +67,7 @@ export function MinaChefTransform({ size = 120, play = true, onDone, accessibili
     const a = Animated.sequence([
       tw(v.f, 1, 240),
       Animated.parallel([tw(v.puff, 1, 520, EASE.out), Animated.sequence([Animated.delay(T(120)), tw(v.crown, 1, 260, EASE.inOut)]), Animated.sequence([Animated.delay(T(200)), tw(v.hat, 1, 420, EASE.back)])]),
-      tw(v.f, 3, 380, EASE.inOut),
+      tw(v.f, LAST, 420, EASE.inOut),
       tw(v.squash, 0.92, 90),
       Animated.parallel([tw(v.hop, -size * 0.09, 200), tw(v.squash, 1.05, 200)]),
       Animated.parallel([tw(v.hop, 0, 180, EASE.in), tw(v.squash, 1, 180)]),
@@ -90,7 +91,8 @@ export function MinaChefTransform({ size = 120, play = true, onDone, accessibili
     );
   }
   const feet = (FEET_Y - LAYOUT.y) * k - H / 2;
-  const op = (i: number) => v.f.interpolate({ inputRange: [i - 1, i, i + 1], outputRange: [0, 1, 0], extrapolate: 'clamp' });
+  // un fotogramma alla volta, netto (nessuna dissolvenza tra pose)
+  const op = (i: number) => v.f.interpolate({ inputRange: [i - 0.5 - 1e-3, i - 0.5, i + 0.5 - 1e-3, i + 0.5], outputRange: [0, 1, 1, 0], extrapolate: 'clamp' });
   // sbuffo di vapore: cerchi bianchi attorno alla cima della borsa che si allargano e svaniscono
   const top = (BODY.top - 30 - LAYOUT.y) * k;
   const cx = (CX - LAYOUT.x) * k;

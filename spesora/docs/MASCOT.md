@@ -6,8 +6,8 @@ animazioni, icone e splash.
 
 ## Com'è fatta
 
-- **Borsa a sacchetto**, tonda e un po' svasata in basso, color crema. Volumi morbidi: luce in alto a sinistra e
-  ombra in basso a destra. Nessun contorno scuro.
+- **Borsa a sacchetto**, tonda e un po' svasata in basso, color crema. **Finitura opaca:** colori pieni e una sola
+  ombra morbida in basso a destra per il volume. Niente riflessi lucidi, strisce chiare o contorni scuri.
 - **Manico verde** e, sopra, carota, pomodoro e insalata. Foglia del marchio in basso a destra sul corpo.
 - **Viso:** occhi grandi con due riflessi, guance rosa, bocca sorridente.
 - **Arti:** braccia e gambe verdi a tubo, mani a muffola con il pollice, scarpe verde scuro. Gambe corte.
@@ -62,12 +62,14 @@ Note:
 ## Animazioni
 
 Restano semplici, come deciso:
-- **Entrata morbida:** dissolvenza con un piccolo spostamento e un po' di scala. Nell'intro (`emerge`) Mina sale dal
-  basso.
-- **Gesti a fotogrammi chiave:** saluto, felice, pensierosa, indica, mescola… Per ogni gesto il rig calcola le pose
-  intermedie, che si dissolvono l'una nell'altra in pochi decimi di secondo.
+- **Entrata morbida:** dissolvenza con un piccolo spostamento e un po' di scala.
+- **Intro (`emerge`):** Mina sale dal basso con l'intro e saluta con un gesto più breve, che finisce prima che lei
+  prenda il suo posto nel Benvenuto: le due Mine coincidono e non si vede uno sdoppiamento.
+- **Gesti a fotogrammi chiave:** saluto, felice, pensierosa, indica, mescola… Per ogni gesto il rig calcola 5–6 pose
+  intermedie, mostrate una alla volta e nette, senza dissolvenze. Le dissolvenze tra fotogrammi rendevano viso e
+  braccia semitrasparenti a metà passaggio e facevano sfarfallare Mina.
 - **Cambio posa:** dissolvenza breve dalla posa precedente.
-- **Respiro e battito di ciglia:** solo per la Mina principale di una schermata (`idle`).
+- **Respiro e battito di ciglia:** solo per la Mina principale di una schermata (`idle`). Il battito è netto.
 - **Saltello al tocco** (`interactive`): alza le braccia felice, salta e torna in posa.
 - **Mina Chef:** guarda in alto, sbuffo di vapore, le verdure spariscono e il cappello scende con un piccolo rimbalzo,
   poi mestolo, occhiolino e saltello (circa 1,4 s).

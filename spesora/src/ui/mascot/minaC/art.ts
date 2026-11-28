@@ -11,8 +11,9 @@
  * Scheletro 2D: spalla → gomito → polso, anca → ginocchio → caviglia. Una posa dice solo dove va la mano; il gomito lo
  * calcola la cinematica inversa a due segmenti, sempre verso l'esterno: il braccio non si piega mai al contrario.
  *
- * Nessun id SVG (gradienti, clipPath): sul web un id ripetuto in pagina rende la figura trasparente. Luci e ombre sono
- * copie rimpicciolite della stessa sagoma, quindi restano sempre dentro il contorno.
+ * Finitura opaca: colori pieni e una sola ombra morbida per il volume (nessun riflesso lucido, nessuna striscia chiara).
+ * Nessun id SVG (gradienti, clipPath): sul web un id ripetuto in pagina rende la figura trasparente. L'ombra è una copia
+ * rimpicciolita della stessa sagoma, quindi resta sempre dentro il contorno.
  */
 
 export type Pt = readonly [number, number];
@@ -72,13 +73,10 @@ const FORE = 25;
 export const C = {
   green: '#2E8B47',
   greenDark: '#1F6B35',
-  greenLight: '#5DB36A',
-  creamHi: '#FFFBF1',
   cream: '#FBEBCB',
   creamLo: '#EFD5A3',
   rim: '#E6CB97',
   edge: '#E0C287',
-  carrotHi: '#FFC36E',
   carrot: '#F59321',
   carrotLine: '#E07812',
   tomatoHi: '#FF8A6E',
@@ -207,16 +205,14 @@ const shrink = (px: number, py: number, k: number) => `translate(${f(px)},${f(py
 
 // ─────────────────────────────────────────── livello base ───────────────────────────────────────────
 
-const tube = (d: string, w: number, hi = true) =>
-  `<path d="${d}" stroke="${C.green}" stroke-width="${w}" stroke-linecap="round" fill="none"/>` +
-  (hi ? `<path d="${d}" stroke="${C.greenLight}" stroke-width="${f(w * 0.28)}" stroke-linecap="round" fill="none" opacity=".65" transform="translate(-1.6,-1.8)"/>` : '');
+/** Tubo verde pieno (braccia, gambe, manico): finitura opaca, nessun riflesso. */
+const tube = (d: string, w: number) => `<path d="${d}" stroke="${C.green}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
 
 function foot(lg: Limb, side: 1 | -1) {
   const cx = lg.h[0] + side * 4;
   const cy = lg.h[1] + 4;
   return (
-    `<path d="M${f(cx - 15)},${f(cy + 5)} Q${f(cx - 16)},${f(cy - 9)} ${f(cx)},${f(cy - 9)} Q${f(cx + 16)},${f(cy - 9)} ${f(cx + 15)},${f(cy + 5)} Q${f(cx)},${f(cy + 9)} ${f(cx - 15)},${f(cy + 5)} Z" fill="${C.greenDark}"/>` +
-    `<ellipse cx="${f(cx - 4)}" cy="${f(cy - 4)}" rx="5" ry="2.4" fill="${C.greenLight}" opacity=".5"/>`
+    `<path d="M${f(cx - 15)},${f(cy + 5)} Q${f(cx - 16)},${f(cy - 9)} ${f(cx)},${f(cy - 9)} Q${f(cx + 16)},${f(cy - 9)} ${f(cx + 15)},${f(cy + 5)} Q${f(cx)},${f(cy + 9)} ${f(cx - 15)},${f(cy + 5)} Z" fill="${C.greenDark}"/>`
   );
 }
 
@@ -230,14 +226,12 @@ function vegetables() {
     `<g transform="translate(84,110) rotate(-25) scale(1.06)">` +
     `<path d="M-5,-74 Q-12,-90 -4,-96 Q0,-86 0,-76 Q2,-92 12,-94 Q10,-82 4,-74 Z" fill="${C.leaf}"/>` +
     `<path d="M-9,0 C-12,-24 -17,-46 -16,-60 C-15,-78 15,-78 16,-60 C17,-46 12,-24 9,0 Z" fill="${C.carrot}"/>` +
-    `<path d="M-10,-62 C-11,-46 -10,-32 -7,-18" stroke="${C.carrotHi}" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/>` +
     `${ridge(-58, 7)}${ridge(-44, 8)}${ridge(-30, 6)}</g>`;
   const tomato =
     `<g transform="translate(120,82) scale(1.06) translate(-120,-82)">` +
     `<circle cx="120" cy="84" r="24" fill="${C.tomatoLo}"/>` +
     `<circle cx="118.5" cy="82.5" r="22" fill="${C.tomato}"/>` +
-    `<circle cx="113" cy="77" r="12" fill="${C.tomatoHi}" opacity=".5"/>` +
-    `<ellipse cx="110" cy="74" rx="7.5" ry="4.6" fill="#FFB09C" opacity=".8" transform="rotate(-28 110 74)"/>` +
+    `<ellipse cx="111" cy="75" rx="6" ry="3.6" fill="${C.tomatoHi}" opacity=".55" transform="rotate(-28 111 75)"/>` +
     `<path d="M120,63 l5,-7 l2.6,7.6 l8.6,-1.6 l-6,6.4 l-10.2,2.4 l-10.2,-2.4 l-6,-6.4 l8.6,1.6 l2.6,-7.6 z" fill="${C.green}"/>` +
     `<path d="M120,62 Q121,56 124,53" stroke="${C.greenDark}" stroke-width="3" stroke-linecap="round" fill="none"/></g>`;
   const handle = tube(`M${CX - 37},${BODY.top + 12} C${CX - 44},20 ${CX + 44},20 ${CX + 37},${BODY.top + 12}`, 15);
@@ -262,7 +256,6 @@ function chefHat() {
     puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${f(r + 2.2)}" fill="${C.hatLine}"/>`).join('') +
     puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.hatShade}"/>`).join('') +
     puffs.map(([x, y, r]) => `<circle cx="${f(x - 2.4)}" cy="${y - 3}" r="${r - 3}" fill="${C.hat}"/>`).join('') +
-    `<ellipse cx="${CX - 22}" cy="${t0 - 70}" rx="9" ry="5.5" fill="${C.hat}" opacity=".95"/>` +
     `<path d="M${CX - 52},${t0 - 30} Q${CX},${t0 - 18} ${CX + 52},${t0 - 33}" stroke="#E6DFD1" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>`
   );
 }
@@ -271,10 +264,9 @@ function body() {
   const d = bodyPath();
   const t = BODY.top;
   return (
+    // opaca: ombra morbida in basso a destra (la sagoma piena sotto, una copia appena più piccola sopra), nessun lucido
     `<path d="${d}" fill="${C.creamLo}"/>` +
     `<path d="${d}" fill="${C.cream}" transform="${shrink(CX - 22, t + 30, 0.955)}"/>` +
-    `<path d="${d}" fill="${C.creamHi}" opacity=".7" transform="${shrink(CX - 34, t + 24, 0.74)}"/>` +
-    `<path d="M${CX - BODY.w0 + 12},${t + 9} C${CX - 20},${t + 4} ${CX + 20},${t + 4} ${CX + BODY.w0 - 12},${t + 9}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>` +
     `<path d="M${CX - BODY.w0 + 4},${t + 7} C${CX - 30},${t + 2} ${CX + 30},${t + 2} ${CX + BODY.w0 - 4},${t + 7}" stroke="${C.rim}" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".8"/>` +
     `<path d="${d}" fill="none" stroke="${C.edge}" stroke-width="1.6" stroke-linejoin="round" opacity=".7"/>` +
     // foglia del marchio, in basso a destra
@@ -294,9 +286,9 @@ export function basePart(chef = false, { shadow = true, crown = true } = {}) {
   const backRim = `<path d="M${CX - BODY.w0 + 7},${BODY.top + 6} C${CX - BODY.w0 + 9},${BODY.top - 9} ${CX + BODY.w0 - 9},${BODY.top - 9} ${CX + BODY.w0 - 7},${BODY.top + 6} Z" fill="${C.rim}"/>`;
   return [
     shadow ? `<ellipse cx="${CX}" cy="${ANKLE_Y + 12}" rx="${BODY.w1 - 4}" ry="7" fill="#3B2A10" opacity=".1"/>` : '',
-    tube(limbPath(legs.R), LIMB + 1, false),
+    tube(limbPath(legs.R), LIMB + 1),
     foot(legs.R, 1),
-    tube(limbPath(legs.L), LIMB + 1, false),
+    tube(limbPath(legs.L), LIMB + 1),
     foot(legs.L, -1),
     backRim,
     crown ? crownPart(chef) : '',
@@ -479,8 +471,7 @@ function handPart(limb: Limb, kind: Hand, tilt: number) {
   const t = add(h, pol(8, inner + (inner > th ? -rad(25) : rad(25))));
   return (
     `<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="11.5" ry="9.6" transform="rotate(${degOf(th)} ${f(c[0])} ${f(c[1])})" fill="${C.green}"/>` +
-    `<circle cx="${f(t[0])}" cy="${f(t[1])}" r="4.8" fill="${C.green}"/>` +
-    `<ellipse cx="${f(c[0] - 2)}" cy="${f(c[1] - 3)}" rx="4" ry="2.6" fill="${C.greenLight}" opacity=".55"/>`
+    `<circle cx="${f(t[0])}" cy="${f(t[1])}" r="4.8" fill="${C.green}"/>`
   );
 }
 
