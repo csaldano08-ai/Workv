@@ -16,6 +16,11 @@ export interface ScreenProps extends ScrollViewProps {
    * I figli che sono già un `Reveal` tengono la loro comparsa.
    */
   reveal?: boolean;
+  /**
+   * Il contenuto occupa almeno tutta l'altezza visibile: un blocco con `flexGrow` (es. la foto della Home) si prende lo
+   * spazio che avanza sugli schermi alti, invece di lasciarlo vuoto in fondo. Sugli schermi bassi si scorre come prima.
+   */
+  fill?: boolean;
 }
 
 /**
@@ -36,16 +41,16 @@ function cascade(children: React.ReactNode) {
 }
 
 /** Contenitore standard: fondo chiaro, area sicura, larghezza massima leggibile, comparsa a cascata. */
-export function Screen({ children, edges = ['top'], footer, scroll = true, reveal = true, contentContainerStyle, ...rest }: ScreenProps) {
+export function Screen({ children, edges = ['top'], footer, scroll = true, reveal = true, fill, contentContainerStyle, ...rest }: ScreenProps) {
   return (
     <SafeAreaView style={styles.safe} edges={edges}>
       {scroll ? (
         <ScrollView
-          contentContainerStyle={[styles.content, contentContainerStyle]}
+          contentContainerStyle={[styles.content, fill && styles.grow, contentContainerStyle]}
           keyboardShouldPersistTaps="handled"
           {...rest}
         >
-          <View style={styles.inner}>{reveal ? cascade(children) : children}</View>
+          <View style={[styles.inner, fill && styles.grow]}>{reveal ? cascade(children) : children}</View>
         </ScrollView>
       ) : (
         <View style={[styles.content, styles.fill]}>
@@ -65,6 +70,7 @@ const styles = StyleSheet.create({
   // un blocco può essere un frammento con più elementi: dentro tiene la stessa spaziatura della pagina
   block: { gap: space.lg },
   fill: { flex: 1 },
+  grow: { flexGrow: 1 },
   footer: {
     paddingHorizontal: space.lg,
     paddingTop: space.md,

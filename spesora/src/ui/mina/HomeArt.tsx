@@ -52,14 +52,15 @@ export function WelcomeBackdrop() {
 /**
  * Bordo curvo tra la foto del piatto e la parte bianca della card: alto a sinistra (dove stanno etichetta e titolo),
  * scende con una S fino al punto più basso a circa due terzi, poi risale appena verso destra. Misurato colonna per
- * colonna sulla reference. Disegnato dal bordo fino in fondo con il colore della card, sopra la foto.
+ * colonna sulla reference. Disegnato dal bordo fino in fondo con il colore della card, sopra la foto. È ancorato al
+ * fondo della foto (va messo dentro il suo contenitore): la foto può crescere in altezza senza spostare la curva.
  */
 export const CURVE = { top: 340, bottom: 480, photo: 468, content: 386 } as const;
 export function PhotoCurve({ width }: { width: number }) {
   const k = width / 900;
   const d = 'M0,358 C110,344 196,346 282,392 C382,446 482,462 572,459 C682,456 762,432 900,437 L900,480 L0,480 Z';
   return (
-    <View style={[styles.curve, { top: CURVE.top * k, height: (CURVE.bottom - CURVE.top) * k }]} {...hidden}>
+    <View style={[styles.curve, { bottom: -(CURVE.bottom - CURVE.photo) * k, height: (CURVE.bottom - CURVE.top) * k }]} {...hidden}>
       <Svg width={width} height={(CURVE.bottom - CURVE.top) * k} viewBox={`0 ${CURVE.top} 900 ${CURVE.bottom - CURVE.top}`}>
         <Path d={d} fill={colors.card} />
       </Svg>

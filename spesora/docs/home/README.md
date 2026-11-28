@@ -39,6 +39,16 @@ Tolti perché descrittivi o doppi:
 Invariati: funzioni, navigazione, dati delle ricette, mascotte ufficiale, stile dei pulsanti. «Cucina ora» usa la misura
 compatta già esistente del pulsante dell'app: 146 × 44 pt, quella della reference.
 
+## Spazio vuoto in fondo alla Home (corretto)
+
+- **Era reale**, non un effetto dell'anteprima: a 390×844 restavano circa 120 pt vuoti tra i riquadri e la barra in basso.
+- **Causa:** tutti i blocchi avevano un'altezza fissa (somma dei contenuti) e la pagina non distribuiva l'altezza che
+  avanza sugli schermi alti; in più c'erano 56 pt di margine in fondo. Aree sicure e barra in basso erano corrette.
+- **Correzione:** la pagina occupa almeno tutta l'altezza visibile (`Screen fill`) e la foto del piatto cresce per
+  prendere lo spazio libero (dal minimo della reference fino al doppio); il margine in fondo è 16 pt. Il bordo curvo è
+  ancorato al fondo della foto, quindi non si deforma. Sugli schermi bassi nulla cambia: si scorre.
+- Prova su tre schermi: `home_tre_schermi.jpg` (375×667, 390×844, 430×932).
+
 ## Forme senza deformazioni
 
 Tutte le misure sono prese dalla reference (941 px di larghezza, circa 2,41 px per punto) in uno spazio di 900 unità per la
