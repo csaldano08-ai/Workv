@@ -19,7 +19,6 @@ import { Button } from '../../src/ui/Button';
 import { LOADER_TEXT, withLoader } from '../../src/ui/loader/loaderBus';
 import { MinaMascot } from '../../src/ui/mascot/Mina';
 import { RATIO as MINA_RATIO } from '../../src/ui/mascot/mina2/Mina2';
-import { emitMina } from '../../src/ui/mascot/director';
 import { AppHeader, Banner, HeaderIcon, InfoNote, PhotoButton } from '../../src/ui/mina/kit';
 import { BasketLeaves, CalendarMark, CartMark, CURVE, PhotoCurve, Sparkle, TileWave, Underline, WelcomeBackdrop } from '../../src/ui/mina/HomeArt';
 import { RecipeImage } from '../../src/ui/RecipeImage';
@@ -77,19 +76,19 @@ export default function Today() {
   const hour = new Date().getHours();
   const hello = t(hour < 12 ? 'home:hello.morning' : hour < 18 ? 'home:hello.day' : 'home:hello.evening');
   const nextRecipe = next ? catalogIndex.recipe(next.recipeId) : null;
-  const cookingSoon = !!(next && nextRecipe && next.date === snap.today && next.timeMinutes - nextRecipe.totalMinutes - nowMinutes() <= 90);
   const finished = !next && snap.issues.length === 0;
   const recipeTitle = (id: string) => {
     const r = catalogIndex.recipe(id);
     return r ? recipeName(r) : '';
   };
   // reazione contestuale di Mina: un solo gesto all'apertura, poi resta ferma (toccandola fa un saltello)
-  const minaPose = finished ? 'success' : !next ? 'thinking' : cookingSoon ? 'reminder' : 'welcome';
+  // sul banner Mina resta sempre allegra: «successo» a fine giornata, altrimenti il saluto. Gli ingredienti mancanti
+  // li dice la riga «Ingredienti», non la faccia della mascotte.
+  const minaPose = finished ? 'success' : 'welcome';
   // stato degli ingredienti del pasto protagonista (stima dalla dispensa)
   const statuses = next ? mealIngredientStatus(next, catalogIndex, toStock(snap.pantry), snap.staples, snap.profile?.portions) : [];
   const toBuy = statuses.filter((x) => x.status === 'da_comprare' || x.status === 'parziale').length;
   const toCheck = statuses.filter((x) => x.status === 'qb_mancante').length;
-  const missingToday = next && next.date === snap.today ? toBuy : 0;
   // gli ingredienti mancanti sono già nella spesa che arriva prima del pasto
   const trip = next ? (snap.shopping.trips.find((tr) => tr.date <= next.date && tr.lines.length > 0 && tr.lines.some((l) => l.uses.some((u) => u.date === next.date))) ?? todayTrip) : todayTrip;
 
@@ -122,7 +121,6 @@ export default function Today() {
           hello={hello}
           subtitle={subtitle}
           pose={minaPose}
-          missing={next && missingToday > 0 ? { key: `${next.id}|${missingToday}`, count: missingToday } : null}
         />
         {/* 3. foto grande del pasto con il bordo curvo */}
         <Reveal>{next ? <TodayHero meal={next} snap={snap} width={cardW} onMore={() => actions.openMenu(next)} /> : <EmptyHero snap={snap} />}</Reveal>
@@ -215,19 +213,12 @@ function shortToday(iso: string): string {
 /**
  * 2. Banner di benvenuto (reference): fondo salvia con bordo superiore ondulato e onde in basso, a sinistra data,
  * saluto grande con i trattini arancioni e il sottotitolo sul pasto vero con il tratto arancione; a destra Mina 2.0
- * (borsetta) grande, appoggiata alla collina. Mina saluta una volta; se al pasto di oggi manca qualcosa, dopo il saluto
- * guarda la card preoccupata (una volta: la regia ignora le ripetizioni).
+ * (borsetta) grande, appoggiata alla collina. Mina saluta una volta e resta sorridente: gli ingredienti mancanti li dice
+ * la riga «Ingredienti» sotto la card, non la faccia della mascotte.
  */
-function Welcome({ width, today, hello, subtitle, pose, missing }: { width: number; today: string; hello: string; subtitle: string; pose: string; missing: { key: string; count: number } | null }) {
+function Welcome({ width, today, hello, subtitle, pose }: { width: number; today: string; hello: string; subtitle: string; pose: string }) {
   const { t } = useT();
   const [peek, setPeek] = useState(0);
-  const [worry, setWorry] = useState<number | null>(null);
-  const worried = worry !== null && !!missing;
-  const afterGreeting = () => {
-    const r = missing ? emitMina({ scope: 'home', kind: 'missingIngredients', key: missing.key }) : null;
-    if (r) setWorry(r.id);
-    else setPeek(1);
-  };
   // misure della reference: banner 900×312 unità, Mina ~300 unità di larghezza, testo da 50 unità dal bordo
   const k = width / 900;
   // Mina grande come nella reference (figura ~300×290 unità): il riquadro della mascotte ha margini vuoti propri, quindi
@@ -258,15 +249,14 @@ function Welcome({ width, today, hello, subtitle, pose, missing }: { width: numb
         </View>
       </View>
       <MinaMascot
-        pose={worried ? 'concerned' : pose}
-        gesture={worried ? 'worry' : undefined}
+        pose={pose}
         size={mina}
         animated
         interactive
         glance={peek}
-        onDone={worried ? undefined : afterGreeting}
+        onDone={() => setPeek(1)}
         style={[styles.wMina, { right: 26 * k, bottom: Math.round(22 * k - 0.09 * minaH) }]}
-        accessibilityLabel={worried ? t('home:mina.worried', { count: missing!.count }) : t('home:mina.label')}
+        accessibilityLabel={t('home:mina.label')}
       />
       <Sparkle size={Math.round(64 * k)} style={[styles.wMinaSpark, { right: 6 * k, top: 30 * k }]} />
     </View>
