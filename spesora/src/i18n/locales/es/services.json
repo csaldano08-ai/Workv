@@ -38,6 +38,10 @@
   "reason.movedByYou": "Movida por ti",
   "reason.repeated": "Propuesta de nuevo tras una comida saltada",
   "reason.budget": "Elegida para contener el gasto",
+  "reason.balance": "Alterna con la otra comida del día",
+  "reason.easy": "Fácil de preparar",
+  "reason.protein": "Con carne, pescado, huevos, legumbres o tofu",
+  "reason.carbs": "Con pasta, arroz, cereales o pan",
   "issue.noTime": "Ninguna receta compatible se prepara en {max} minutos (la más rápida necesita {fastest}). Puedes aumentar el tiempo disponible para este día.",
   "issue.noCompatible": "El catálogo no tiene recetas compatibles para esta comida. Motivos principales: {detail}. Puedes revisar las preferencias o los utensilios: las exclusiones alimentarias nunca se ignoran.",
   "issue.noneForMeal": "ninguna receta para este tipo de comida",
@@ -47,6 +51,9 @@
   "issue.reason.non_gradito": "ingredientes que no te gustan",
   "issue.reason.dieta": "preferencia alimentaria",
   "issue.reason.attrezzatura": "utensilios de cocina no disponibles",
+  "issue.noCuisine": "Ninguna de las cocinas que elegiste tiene una receta adecuada para esta comida. Puedes añadir más cocinas en tus preferencias.",
+  "issue.noSkill": "Las recetas adecuadas para esta comida son todas exigentes. Puedes cambiar tu nivel en la cocina en tus preferencias.",
+  "issue.noCuisineInTime": "Ninguna receta de las cocinas que elegiste se prepara en {max} minutos (la más rápida necesita {fastest}). Puedes añadir más cocinas o más tiempo para este día.",
   "shopping.beforeFirst": "Hace falta antes de la próxima compra programada.",
   "shopping.mayNotKeep": "Puede que no se conserve hasta el {date}: plantéate comprarlo más cerca del día en que lo uses."
 }

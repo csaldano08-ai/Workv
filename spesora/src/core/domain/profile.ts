@@ -3,6 +3,7 @@ import {
   ALLERGENS,
   APPETITES,
   BUDGET_MODES,
+  CUISINE_FAMILIES,
   DIETS,
   EQUIPMENT,
   GENDERS,
@@ -10,10 +11,17 @@ import {
   LIKES,
   MEAL_GOALS,
   MEAL_TYPES,
+  PRIORITIES,
   PROTEIN_SIZES,
+  SHOPPING_RHYTHMS,
+  SKILLS,
   WEEK_STYLES,
   type DaySchedule,
+  type Priorities,
+  type Priority,
+  type ShoppingRhythm,
   type UserProfile,
+  type WeekStyle,
   type Weekday,
 } from './types';
 import { DEFAULT_PORTIONS } from './portions';
@@ -64,6 +72,13 @@ export const profileSchema = z.object({
       store: z.enum(['discount', 'supermercato', 'mercato', 'ovunque', 'non_indicato']).default('non_indicato'),
     })
     .optional(),
+  // V2 della personalizzazione: i profili salvati prima ricevono valori che non cambiano il loro piano
+  cuisines: z.array(z.enum(CUISINE_FAMILIES)).default([]),
+  priorities: z
+    .object({ primary: z.enum(PRIORITIES).nullable().default(null), secondary: z.enum(PRIORITIES).nullable().default(null) })
+    .default({ primary: null, secondary: null }),
+  skill: z.enum(SKILLS).default('intermedio'),
+  shoppingRhythm: z.enum(SHOPPING_RHYTHMS).nullable().default(null),
 });
 
 export const notificationSettingsSchema = z.object({
@@ -107,6 +122,10 @@ export function draftProfile(): UserProfile {
     portions: { ...DEFAULT_PORTIONS },
     tastes: { likes: [], weekStyles: [] },
     budget: { ...DEFAULT_BUDGET },
+    cuisines: [],
+    priorities: { primary: null, secondary: null },
+    skill: 'intermedio',
+    shoppingRhythm: 'due_tre',
   };
 }
 
@@ -123,7 +142,47 @@ export function parseProfile(raw: unknown): UserProfile {
   // Profili precedenti: il vecchio budget "promemoria" diventa un limite settimanale esplicito.
   const budget = p.budget ?? (p.weeklyBudgetCents !== null ? { ...DEFAULT_BUDGET, mode: 'limite' as const, amountCents: p.weeklyBudgetCents } : { ...DEFAULT_BUDGET });
   const profile = { ...p, budget, shoppingDays: [...new Set(p.shoppingDays)].sort() as Weekday[] };
-  return { ...profile, weeklyBudgetCents: weeklyBudgetCents(budget) };
+  // un importo indicato con il budget spento (questionario V2: solo l'importo) vale come limite settimanale
+  const priced = profile.budget.amountCents !== null && profile.budget.mode === 'off' ? { ...profile.budget, mode: 'limite' as const } : profile.budget;
+  return { ...profile, budget: priced, weeklyBudgetCents: weeklyBudgetCents(priced) };
+}
+
+/** Giorni di spesa proposti per un ritmo (sempre modificabili). «Variabile»: due spese indicative. */
+export function rhythmDays(rhythm: ShoppingRhythm): Weekday[] {
+  if (rhythm === 'settimanale') return suggestShoppingDays(1);
+  if (rhythm === 'quasi_ogni_giorno') return suggestShoppingDays(6);
+  return suggestShoppingDays(2);
+}
+
+const STYLE_PRIORITY: Partial<Record<WeekStyle, Priority>> = { economica: 'risparmio', veloce: 'velocita', pratica: 'velocita', varia: 'varieta', proteica: 'proteine' };
+
+/**
+ * Priorità dedotte dalle risposte dei profili precedenti (stile della settimana, obiettivo dei pasti): servono a
+ * precompilare la nuova domanda. Finché l'utente non la conferma il motore usa le regole di prima, così il piano di chi
+ * aggiorna l'app non cambia da solo.
+ */
+export function legacyPriorities(profile: Pick<UserProfile, 'tastes' | 'portions'>): Priorities {
+  const out: Priority[] = [];
+  for (const s of profile.tastes?.weekStyles ?? []) {
+    const p = STYLE_PRIORITY[s];
+    if (p && !out.includes(p)) out.push(p);
+  }
+  const goal = profile.portions?.goal;
+  const fromGoal: Priority | null = goal === 'proteici' ? 'proteine' : goal === 'sostanziosi' ? 'carboidrati' : goal === 'leggeri' ? 'equilibrio' : null;
+  if (fromGoal && !out.includes(fromGoal)) out.push(fromGoal);
+  return { primary: out[0] ?? null, secondary: out[1] ?? null };
+}
+
+/** Priorità da mostrare nel questionario e nel Profilo: quelle salvate, altrimenti quelle dedotte. */
+export function prioritiesOf(profile: UserProfile): Priorities {
+  return profile.priorities?.primary ? profile.priorities : legacyPriorities(profile);
+}
+
+/** Ritmo deducibile dai giorni di spesa (profili precedenti, senza ritmo salvato). */
+export function rhythmOf(profile: Pick<UserProfile, 'shoppingRhythm' | 'shoppingDays'>): ShoppingRhythm {
+  if (profile.shoppingRhythm) return profile.shoppingRhythm;
+  const n = profile.shoppingDays.length;
+  return n <= 1 ? 'settimanale' : n <= 3 ? 'due_tre' : 'quasi_ogni_giorno';
 }
 
 export function parseNotificationSettings(raw: unknown): NotificationSettings {

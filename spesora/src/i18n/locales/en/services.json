@@ -38,6 +38,10 @@
   "reason.movedByYou": "Moved by you",
   "reason.repeated": "Suggested again after a skipped meal",
   "reason.budget": "Chosen to keep costs down",
+  "reason.balance": "Alternates with the day's other meal",
+  "reason.easy": "Easy to make",
+  "reason.protein": "With meat, fish, eggs, legumes or tofu",
+  "reason.carbs": "With pasta, rice, grains or bread",
   "issue.noTime": "No compatible recipe can be made in {max} minutes (the quickest takes {fastest}). You can increase the time available for this day.",
   "issue.noCompatible": "The catalogue has no compatible recipes for this meal. Main reasons: {detail}. You can review your preferences or equipment: food exclusions are never ignored.",
   "issue.noneForMeal": "no recipes for this type of meal",
@@ -47,6 +51,9 @@
   "issue.reason.non_gradito": "ingredients you don’t like",
   "issue.reason.dieta": "dietary preference",
   "issue.reason.attrezzatura": "kitchen equipment not available",
+  "issue.noCuisine": "None of the cuisines you chose has a suitable recipe for this meal. You can add more cuisines in your preferences.",
+  "issue.noSkill": "The recipes that fit this meal are all demanding. You can change your cooking level in your preferences.",
+  "issue.noCuisineInTime": "No recipe from the cuisines you chose can be made in {max} minutes (the quickest takes {fastest}). You can add more cuisines or more time for this day.",
   "shopping.beforeFirst": "Needed before the next planned shopping trip.",
   "shopping.mayNotKeep": "It may not keep until {date}: consider buying it closer to when you’ll use it."
 }

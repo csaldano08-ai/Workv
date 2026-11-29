@@ -38,6 +38,10 @@
   "reason.movedByYou": "Spostata da te",
   "reason.repeated": "Riproposta dopo un pasto saltato",
   "reason.budget": "Scelta per contenere la spesa",
+  "reason.balance": "Alterna con l'altro pasto del giorno",
+  "reason.easy": "Facile da preparare",
+  "reason.protein": "Con carne, pesce, uova, legumi o tofu",
+  "reason.carbs": "Con pasta, riso, cereali o pane",
   "issue.noTime": "Nessuna ricetta compatibile si prepara in {max} minuti (la più rapida ne richiede {fastest}). Puoi aumentare il tempo disponibile per questo giorno.",
   "issue.noCompatible": "Il catalogo non contiene ricette compatibili per questo pasto. Motivi principali: {detail}. Puoi rivedere preferenze o strumenti: le esclusioni alimentari non vengono mai ignorate.",
   "issue.noneForMeal": "nessuna ricetta per questo tipo di pasto",
@@ -47,6 +51,9 @@
   "issue.reason.non_gradito": "ingredienti non graditi",
   "issue.reason.dieta": "preferenza alimentare",
   "issue.reason.attrezzatura": "strumenti di cucina non disponibili",
+  "issue.noCuisine": "Nessuna ricetta delle cucine che hai scelto è adatta a questo pasto. Puoi aggiungere altre cucine nelle preferenze.",
+  "issue.noSkill": "Le ricette adatte a questo pasto sono tutte impegnative. Puoi cambiare il tuo livello in cucina nelle preferenze.",
+  "issue.noCuisineInTime": "Nessuna ricetta delle cucine che hai scelto si prepara in {max} minuti (la più rapida ne richiede {fastest}). Puoi aggiungere altre cucine o più tempo per questo giorno.",
   "shopping.beforeFirst": "Serve prima della prossima spesa programmata.",
   "shopping.mayNotKeep": "Potrebbe non conservarsi fino a {date}: valuta di acquistarlo più vicino al giorno d'uso."
 }

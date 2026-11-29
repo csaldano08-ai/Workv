@@ -1,6 +1,7 @@
 import type { CatalogIndex } from './catalog';
-import type { CookingMethod, Recipe, RecipeMeta, Season } from './types';
+import type { CookingMethod, CuisineFamily, MealType, Recipe, RecipeMeta, Season } from './types';
 import { LEGACY_META } from '../../data/recipeMeta_legacy';
+import { RECIPE_ORIGINS } from '../../data/recipeOrigins';
 
 /** Metadati della ricetta: inline (nuove ricette), mappa legacy (prime 156) o derivati prudenti. */
 export function metaOf(recipe: Recipe): RecipeMeta {
@@ -36,6 +37,15 @@ export function mainIngredientOf(recipe: Recipe, catalog: CatalogIndex): string 
   }
   return best?.id ?? null;
 }
+
+/** Cucina della ricetta per la scelta dell'utente: italiana, oppure l'origine dei piatti internazionali. */
+export function cuisineFamilyOf(recipe: Recipe): CuisineFamily {
+  if (metaOf(recipe).cuisine !== 'internazionale') return 'italiana';
+  return RECIPE_ORIGINS[recipe.id] ?? 'internazionale';
+}
+
+/** Le cucine scelte valgono per pranzi e cene: colazioni e spuntini sono quasi sempre senza una cucina precisa. */
+export const CUISINE_MEALS: MealType[] = ['pranzo', 'cena'];
 
 export function isItalian(recipe: Recipe): boolean {
   return metaOf(recipe).cuisine !== 'internazionale';

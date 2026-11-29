@@ -38,6 +38,10 @@
   "reason.movedByYou": "Von dir verschoben",
   "reason.repeated": "Erneut vorgeschlagen nach einer ausgelassenen Mahlzeit",
   "reason.budget": "Gewählt, um Kosten zu sparen",
+  "reason.balance": "Abwechslung zur anderen Mahlzeit des Tages",
+  "reason.easy": "Einfach zuzubereiten",
+  "reason.protein": "Mit Fleisch, Fisch, Eiern, Hülsenfrüchten oder Tofu",
+  "reason.carbs": "Mit Nudeln, Reis, Getreide oder Brot",
   "issue.noTime": "Kein passendes Rezept ist in {max} Minuten fertig (das schnellste braucht {fastest}). Du kannst die verfügbare Zeit für diesen Tag erhöhen.",
   "issue.noCompatible": "Der Katalog enthält keine passenden Rezepte für diese Mahlzeit. Hauptgründe: {detail}. Du kannst Vorlieben oder Küchengeräte anpassen: Lebensmittelausschlüsse werden nie ignoriert.",
   "issue.noneForMeal": "keine Rezepte für diese Art von Mahlzeit",
@@ -47,6 +51,9 @@
   "issue.reason.non_gradito": "Zutaten, die du nicht magst",
   "issue.reason.dieta": "Ernährungsweise",
   "issue.reason.attrezzatura": "Küchengeräte nicht vorhanden",
+  "issue.noCuisine": "Keine der gewählten Küchen hat ein passendes Rezept für diese Mahlzeit. Du kannst in deinen Einstellungen weitere Küchen hinzufügen.",
+  "issue.noSkill": "Die passenden Rezepte für diese Mahlzeit sind alle anspruchsvoll. Du kannst dein Kochniveau in den Einstellungen ändern.",
+  "issue.noCuisineInTime": "Kein Rezept der gewählten Küchen ist in {max} Minuten fertig (das schnellste braucht {fastest}). Du kannst weitere Küchen oder mehr Zeit für diesen Tag hinzufügen.",
   "shopping.beforeFirst": "Wird vor dem nächsten geplanten Einkauf gebraucht.",
   "shopping.mayNotKeep": "Hält sich eventuell nicht bis {date}: Kauf es lieber näher am Tag, an dem du es brauchst."
 }

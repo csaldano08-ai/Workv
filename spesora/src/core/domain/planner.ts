@@ -3,18 +3,22 @@ import { ingredientName } from '../../i18n/content';
 import { CatalogIndex } from './catalog';
 import { addDays, diffDays, rangeDays, weekdayOf } from './dates';
 import { ingredientNeed } from './portions';
-import { mainIngredientOf, metaOf, seasonOfMonth } from './meta';
+import { CUISINE_MEALS, cuisineFamilyOf, mainIngredientOf, metaOf, seasonOfMonth } from './meta';
 import type { IngredientPriceEngine } from './prices';
 import { isProteinDish, LIKE_LABELS, matchesLike } from './classify';
 import { createRng } from './random';
 import {
+  CUISINE_FAMILIES,
   PERISHABILITY_MAX_DAYS,
+  type CuisineFamily,
+  type DishCategory,
   type HistoryEntry,
   type IsoDate,
   type MealType,
   type PantryStock,
   type PlanIssue,
   type PlannedMeal,
+  type Priority,
   type Recipe,
   type UserProfile,
 } from './types';
@@ -22,6 +26,14 @@ import {
 /**
  * MealPlannerEngine — pianificazione deterministica basata su vincoli e punteggi.
  * Nessuna AI: stessa entrata + stesso seed ⇒ stesso piano.
+ *
+ * Quattro fasi, in quest'ordine:
+ * 1. vincoli obbligatori (dieta, allergeni, esclusioni, non graditi, strumenti): mai rilassati;
+ * 2. scelte pratiche (pasto, tempo del giorno, cucine per pranzi e cene, esperienza): filtrano i candidati e, se
+ *    lasciano uno slot vuoto, lo slot resta vuoto con una spiegazione (mai una cucina non scelta);
+ * 3. preferenze (priorità, budget, gusti, preferiti, varietà, stagione, dispensa): spostano solo il punteggio;
+ * 4. organizzazione della settimana (ingredienti condivisi, freschi vicino alla spesa, scadenze): punteggio sullo
+ *    stato del piano già costruito, così la lista della spesa resta coerente.
  */
 
 export const MEAL_ORDER: Record<MealType, number> = { colazione: 0, pranzo: 1, spuntino: 2, cena: 3 };
@@ -95,6 +107,41 @@ export function mealTimeFor(profile: UserProfile, date: IsoDate, mealType: MealT
   return profile.days[weekdayOf(date)].mealTimes[mealType];
 }
 
+/** Fase 2: la ricetta è di una cucina scelta (solo pranzi e cene; nessuna scelta = tutte). */
+export function fitsCuisines(recipe: Recipe, profile: UserProfile, mealType: MealType): boolean {
+  const cuisines = profile.cuisines ?? [];
+  return cuisines.length === 0 || !CUISINE_MEALS.includes(mealType) || cuisines.includes(cuisineFamilyOf(recipe));
+}
+
+/** Fase 2: chi inizia non riceve ricette difficili. */
+export function fitsSkill(recipe: Recipe, profile: UserProfile): boolean {
+  return profile.skill !== 'principiante' || metaOf(recipe).difficulty < 3;
+}
+
+export function fitsChoices(recipe: Recipe, profile: UserProfile, mealType: MealType): boolean {
+  return fitsCuisines(recipe, profile, mealType) && fitsSkill(recipe, profile);
+}
+
+/** Candidati di uno slot: ricette già compatibili (fase 1) filtrate per pasto, scelte pratiche e tempo (fase 2). */
+export function slotCandidates(compatible: Recipe[], profile: UserProfile, mealType: MealType, maxMinutes: number): Recipe[] {
+  return compatible.filter((r) => r.mealTypes.includes(mealType) && r.totalMinutes <= maxMinutes && fitsChoices(r, profile, mealType));
+}
+
+/**
+ * Ricette per pranzo e cena di ogni cucina: nel catalogo e compatibili con i vincoli obbligatori del profilo.
+ * Il questionario e il Profilo mostrano solo le cucine con ricette e avvisano quando la scelta è stretta.
+ */
+export function cuisineCoverage(profile: UserProfile, catalog: CatalogIndex): Record<CuisineFamily, { total: number; compatible: number }> {
+  const out = Object.fromEntries(CUISINE_FAMILIES.map((c) => [c, { total: 0, compatible: 0 }])) as Record<CuisineFamily, { total: number; compatible: number }>;
+  for (const r of catalog.catalog.recipes) {
+    if (!r.mealTypes.some((m) => CUISINE_MEALS.includes(m))) continue;
+    const row = out[cuisineFamilyOf(r)];
+    row.total++;
+    if (checkHardConstraints(r, profile, catalog).length === 0 && fitsSkill(r, profile)) row.compatible++;
+  }
+  return out;
+}
+
 /** Spiega perché uno slot non ha ricette, senza mai suggerire di ignorare le esclusioni. */
 export function explainNoCandidates(
   profile: UserProfile,
@@ -105,7 +152,14 @@ export function explainNoCandidates(
   const forMeal = catalog.catalog.recipes.filter((r) => r.mealTypes.includes(mealType));
   const compatible = forMeal.filter((r) => checkHardConstraints(r, profile, catalog).length === 0);
   if (compatible.length > 0) {
-    const fastest = Math.min(...compatible.map((r) => r.totalMinutes));
+    const inCuisines = compatible.filter((r) => fitsCuisines(r, profile, mealType));
+    if (inCuisines.length === 0) return { code: 'no_recipes_for_choices', message: t('services:issue.noCuisine') };
+    const chosen = inCuisines.filter((r) => fitsSkill(r, profile));
+    if (chosen.length === 0) return { code: 'no_recipes_for_choices', message: t('services:issue.noSkill') };
+    const fastest = Math.min(...chosen.map((r) => r.totalMinutes));
+    if (inCuisines.length < compatible.length && compatible.some((r) => r.totalMinutes <= maxMinutes && fitsSkill(r, profile))) {
+      return { code: 'no_recipes_for_choices', message: t('services:issue.noCuisineInTime', { max: maxMinutes, fastest }) };
+    }
     return {
       code: 'no_recipes_in_time',
       message: t('services:issue.noTime', { max: maxMinutes, fastest }),
@@ -188,10 +242,13 @@ function scoreCandidate(
     reasons.push(t('services:reason.favorite'));
   }
 
-  const weekStyles = profile.tastes?.weekStyles ?? [];
+  // Priorità della versione 2; senza priorità valgono lo stile della settimana e l'obiettivo dei profili precedenti.
+  const weights = priorityWeights(profile);
+  const weekStyles = weights ? [] : (profile.tastes?.weekStyles ?? []);
+  const wSave = weights?.risparmio ?? (weekStyles.includes('economica') ? 1 : 0);
   if (!isBreakfastLike) {
     const catCount = state.categoryCount.get(recipe.dishCategory) ?? 0;
-    score -= catCount * (weekStyles.includes('varia') ? 15 : 10);
+    score -= catCount * (weights ? 10 + 8 * (weights.varieta ?? 0) : weekStyles.includes('varia') ? 15 : 10);
     const recent = [
       ...(state.lastCategoryByDate.get(slot.date) ?? []),
       ...(state.lastCategoryByDate.get(addDays(slot.date, -1)) ?? []),
@@ -223,6 +280,22 @@ function scoreCandidate(
   const taste = tasteScore(recipe, slot, profile, catalog);
   score += taste.score;
   reasons.push(...taste.reasons);
+
+  // Equilibrio: nello stesso giorno alterna un piatto di pasta, riso, cereali o pane con uno diverso.
+  const wBalance = weights?.equilibrio ?? 0;
+  const today = state.lastCategoryByDate.get(slot.date) ?? [];
+  if (wBalance > 0 && !isBreakfastLike && today.length > 0 && today.some((c) => isCarbCategory(c as DishCategory)) !== isCarbCategory(recipe.dishCategory)) {
+    score += 8 * wBalance;
+    reasons.push(t('services:reason.balance'));
+  }
+
+  // Esperienza: chi inizia parte dalle ricette facili; chi è esperto trova anche quelle più elaborate.
+  if (profile.skill === 'principiante') {
+    if (meta.difficulty === 1) {
+      score += 4;
+      if (!isBreakfastLike) reasons.push(t('services:reason.easy'));
+    } else score -= 14;
+  } else if (profile.skill === 'esperto' && meta.difficulty >= 2 && !isBreakfastLike) score += 4;
 
   let shared = 0;
   let newItems = 0;
@@ -258,7 +331,8 @@ function scoreCandidate(
   }
   fromPantry = fromPantry.slice(0, 3);
   score += Math.min(fromPantry.length * 6, 18);
-  score += Math.min(shared * (weekStyles.includes('economica') ? 8 : 4), weekStyles.includes('economica') ? 24 : 12);
+  score += Math.min(shared * (4 + 4 * wSave), 12 + 12 * wSave);
+  if (weights) score -= newItems * 2 * wSave;
   score -= Math.min(perishablePenalty, 60);
   score += Math.min(expiring.length * 14, 28);
   if (expiring.length > 0) reasons.push(t('services:reason.expiring', { items: expiring.slice(0, 2).join(', ') }));
@@ -275,8 +349,8 @@ function scoreCandidate(
       const perServing = marginalCents / Math.max(1, profile.servings);
       score -= (perServing / 100) * w.perEuro;
     }
-    if (newItems === 0 && !isBreakfastLike) reasons.push(t('services:reason.noNewItems'));
   }
+  if ((budget !== 'off' || (weights?.risparmio ?? 0) > 0) && newItems === 0 && !isBreakfastLike) reasons.push(t('services:reason.noNewItems'));
 
   const maxMinutes = maxMinutesFor(profile, slot.date);
   reasons.unshift(t('services:reason.time', { minutes: recipe.totalMinutes, max: maxMinutes }));
@@ -290,6 +364,23 @@ export const BUDGET_WEIGHTS = {
   equilibrato: { perNewItem: 3, perEuro: 3 },
   limite: { perNewItem: 4, perEuro: 5 },
 } as const;
+
+/** Pesi delle priorità scelte: la principale conta il doppio della secondaria. Null nei profili senza priorità. */
+export function priorityWeights(profile: UserProfile): Partial<Record<Priority, number>> | null {
+  const p = profile.priorities;
+  if (!p?.primary) return null;
+  const weights: Partial<Record<Priority, number>> = { [p.primary]: 1 };
+  if (p.secondary && p.secondary !== p.primary) weights[p.secondary] = 0.5;
+  return weights;
+}
+
+const CARB_CATEGORIES = new Set<DishCategory>(['pasta', 'riso', 'cereali', 'pane']);
+const LIGHT_CATEGORIES = new Set<DishCategory>(['verdure', 'zuppa', 'pesce', 'legumi']);
+
+/** Piatto a base di pasta, riso, cereali o pane (dalla categoria, non da valori nutrizionali). */
+export function isCarbCategory(category: DishCategory): boolean {
+  return CARB_CATEGORIES.has(category);
+}
 
 /**
  * Gusti e stile della settimana: spostano il punteggio, non escludono mai ricette
@@ -308,6 +399,22 @@ export function tasteScore(recipe: Recipe, slot: { mealType: MealType }, profile
     reasons.push(t('services:reason.tastes', { items: matched.map((m) => lower(LIKE_LABELS[m])).join(', ') }));
   }
   const main = slot.mealType === 'pranzo' || slot.mealType === 'cena';
+  const weights = priorityWeights(profile);
+  if (weights) {
+    const quick = Math.max(0, (30 - recipe.totalMinutes) / 2);
+    if (weights.velocita) score += quick * weights.velocita;
+    if (weights.proteine && main && isProteinDish(recipe)) {
+      score += 12 * weights.proteine;
+      reasons.push(t('services:reason.protein'));
+    }
+    if (weights.carboidrati && main && isCarbCategory(recipe.dishCategory)) {
+      score += 12 * weights.carboidrati;
+      reasons.push(t('services:reason.carbs'));
+    }
+    if (weights.risparmio && main && (recipe.dishCategory === 'legumi' || recipe.dishCategory === 'pasta')) score += 5 * weights.risparmio;
+    if (weights.equilibrio && main && LIGHT_CATEGORIES.has(recipe.dishCategory)) score += 6 * weights.equilibrio;
+    return { score, reasons };
+  }
   if (styles.includes('veloce')) score += Math.max(0, (30 - recipe.totalMinutes) / 2);
   if (styles.includes('pratica')) {
     const items = recipe.ingredients.filter((i) => !i.toTaste).length;
@@ -404,7 +511,7 @@ export function generatePlan(input: PlannerInput): PlannerOutput {
       continue;
     }
     const maxMinutes = maxMinutesFor(profile, slot.date);
-    const candidates = compatible.filter((r) => r.mealTypes.includes(slot.mealType) && r.totalMinutes <= maxMinutes);
+    const candidates = slotCandidates(compatible, profile, slot.mealType, maxMinutes);
     if (candidates.length === 0) {
       const { code, message } = explainNoCandidates(profile, catalog, slot.mealType, maxMinutes);
       issues.push({ date: slot.date, mealType: slot.mealType, code, message });
@@ -455,7 +562,7 @@ export function suggestAlternatives(
   const maxMinutes = maxMinutesFor(profile, target.date);
   const history = historyIndex(input.history);
   return compatibleRecipes(profile, catalog)
-    .filter((r) => r.mealTypes.includes(target.mealType) && r.id !== target.recipeId)
+    .filter((r) => r.mealTypes.includes(target.mealType) && r.id !== target.recipeId && fitsChoices(r, profile, target.mealType))
     .map((r) => {
       const scored = scoreCandidate(r, target, input, state, history, 0);
       if (r.totalMinutes > maxMinutes) {

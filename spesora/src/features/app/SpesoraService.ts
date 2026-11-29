@@ -10,11 +10,14 @@ import {
   type PantryOutlookItem,
 } from '../../core/domain/pantry';
 import {
+  checkHardConstraints,
   compatibleRecipes,
   explainNoCandidates,
   generatePlan,
   maxMinutesFor,
   MEAL_ORDER,
+  mealTimeFor,
+  slotCandidates,
   suggestAlternatives,
   type PlannerInput,
   type ScoredCandidate,
@@ -249,34 +252,53 @@ export class SpesoraService {
    * Rigenera i pasti futuri ancora da cucinare. Conserva pasti completati, saltati,
    * quelli passati, le scelte manuali (se richiesto) e tutti gli acquisti/consumi effettivi.
    */
-  async regenerate(today: IsoDate, options: { keepManual?: boolean } = {}): Promise<void> {
+  async regenerate(today: IsoDate, options: RegenerateOptions = {}): Promise<number> {
     const profile = await this.repo.getProfile();
     if (!profile) throw new Error(t('services:error.profileMissing'));
     const plan = await this.repo.getPlanCovering(today);
     if (!plan) {
       await this.createPlan(profile, today);
-      return;
+      return 0;
     }
     const keepManual = options.keepManual ?? true;
-    const seed = (plan.seed + 7919) >>> 0;
+    const seed = options.keepAuto ? plan.seed : (plan.seed + 7919) >>> 0;
     const days = diffDays(today, plan.endDate) + 1;
     const input = await this.plannerInput(profile, today, days, seed);
     const existing = await this.repo.getMealsBetween(today, plan.endDate);
-    input.keep = existing.filter((m) => m.status !== 'planned' || (keepManual && m.source !== 'auto'));
+    const stillFits = (m: PlannedMeal) => {
+      if (!options.dropIncompatible) return true;
+      const r = this.catalog.recipe(m.recipeId);
+      return !!r && profile.mealTypes.includes(m.mealType) && checkHardConstraints(r, profile, this.catalog).length === 0;
+    };
+    input.keep = existing
+      .filter((m) => m.status !== 'planned' || ((m.source === 'auto' ? !!options.keepAuto : keepManual) && stillFits(m)))
+      // pasti tenuti dalla scelta automatica: persone e orario seguono il profilo aggiornato
+      .map((m) => (m.status === 'planned' && m.source === 'auto' ? { ...m, servings: profile.servings, timeMinutes: mealTimeFor(profile, m.date, m.mealType) } : m));
     const keptIds = new Set(input.keep.map((m) => m.id));
     const { meals } = generatePlan(input);
+    const refreshed = input.keep.filter((m) => {
+      const old = existing.find((e) => e.id === m.id);
+      return !!old && (old.servings !== m.servings || old.timeMinutes !== m.timeMinutes);
+    });
+    const added = meals.filter((m) => !keptIds.has(m.id));
     await this.db.transaction(async (tx) => {
       await this.repo.updatePlanSeed(plan.id, seed, tx);
       await this.repo.deletePlannedMeals(existing.filter((m) => !keptIds.has(m.id)).map((m) => m.id), tx);
-      for (const m of meals) if (!keptIds.has(m.id)) await this.repo.upsertMeal(plan.id, m, tx);
+      for (const m of [...added, ...refreshed]) await this.repo.upsertMeal(plan.id, m, tx);
     });
+    return existing.filter((m) => !keptIds.has(m.id)).length;
   }
 
-  async updateProfile(profileRaw: unknown, today: IsoDate): Promise<void> {
+  /**
+   * Salva le preferenze modificate. «all»: ricalcola i prossimi pasti, tenendo le ricette scelte a mano ancora
+   * compatibili. «incompatible»: tiene la settimana e sostituisce solo i pasti che non rispettano più i vincoli
+   * (dieta, allergie, ingredienti, strumenti, pasti). Pasti cucinati, saltati e acquisti non cambiano mai.
+   * Restituisce quanti pasti sono stati sostituiti o tolti.
+   */
+  async updateProfile(profileRaw: unknown, today: IsoDate, mode: ReplanMode = 'all'): Promise<number> {
     const profile = parseProfile(profileRaw);
     await this.repo.saveOnboardingDraft(profile, 99, true);
-    // I vincoli possono essere cambiati: si rigenerano i pasti futuri non ancora cucinati.
-    await this.regenerate(today, { keepManual: false });
+    return this.regenerate(today, { keepManual: true, keepAuto: mode === 'incompatible', dropIncompatible: true });
   }
 
   async updateNotificationSettings(settings: NotificationSettings, permissionRequested: boolean): Promise<void> {
@@ -519,11 +541,22 @@ export class SpesoraService {
   }
 }
 
+export interface RegenerateOptions {
+  /** Tiene le ricette scelte o spostate a mano (predefinito: sì). */
+  keepManual?: boolean;
+  /** Tiene anche le ricette scelte in automatico: riempie solo gli slot vuoti. */
+  keepAuto?: boolean;
+  /** Scarta i pasti tenuti che non rispettano più i vincoli obbligatori o i pasti scelti. */
+  dropIncompatible?: boolean;
+}
+
+export type ReplanMode = 'all' | 'incompatible';
+
 export function compareMeals(a: PlannedMeal, b: PlannedMeal): number {
   if (a.date !== b.date) return a.date < b.date ? -1 : 1;
   return MEAL_ORDER[a.mealType] - MEAL_ORDER[b.mealType];
 }
 
 function hasCandidates(profile: UserProfile, catalog: CatalogIndex, mealType: PlannedMeal['mealType'], maxMinutes: number): boolean {
-  return compatibleRecipes(profile, catalog).some((r) => r.mealTypes.includes(mealType) && r.totalMinutes <= maxMinutes);
+  return slotCandidates(compatibleRecipes(profile, catalog), profile, mealType, maxMinutes).length > 0;
 }

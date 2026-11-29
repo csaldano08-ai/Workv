@@ -33,6 +33,8 @@ export interface PriceEntry {
   /** Nome della fonte o "Inserito da te". */
   sourceName: string;
   observedAt: IsoDate;
+  /** Paese del prezzo (ISO 3166, es. "IT", "DE"): i prezzi cambiano da paese a paese. Assente = non indicato. */
+  country?: string;
   area?: string;
   storeType?: StoreType;
   reliability: PriceReliability;
@@ -74,9 +76,13 @@ export class IngredientPriceEngine {
     reference: PriceEntry[],
     user: PriceEntry[],
     private readonly today: IsoDate,
+    /** Paese dell'utente: i prezzi di riferimento di altri paesi non vengono usati. */
+    private readonly country?: string,
   ) {
     for (const e of [...reference, ...user]) {
       if (validatePriceEntry(e)) continue;
+      // un prezzo di riferimento di un altro paese non vale qui (quelli inseriti dall'utente valgono sempre)
+      if (e.source === 'riferimento' && this.country && e.country && e.country !== this.country) continue;
       const list = this.byIngredient.get(e.ingredientId) ?? [];
       list.push(e);
       this.byIngredient.set(e.ingredientId, list);

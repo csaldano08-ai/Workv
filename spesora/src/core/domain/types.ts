@@ -158,6 +158,13 @@ export interface RecipeSubstitution {
 
 export const CUISINES = ['italiana_tradizionale', 'italiana_regionale', 'italiana_quotidiana', 'internazionale'] as const;
 export type Cuisine = (typeof CUISINES)[number];
+/**
+ * Cucine proposte all'utente, per origine del piatto. Le tre «italiane» del catalogo sono una sola cucina; le
+ * «internazionali» sono classificate per origine (src/data/recipeOrigins.ts). Una cucina compare nel questionario solo
+ * se il catalogo ha ricette per lei (la tedesca è predisposta, oggi senza ricette).
+ */
+export const CUISINE_FAMILIES = ['italiana', 'francese', 'spagnola', 'tedesca', 'messicana', 'asiatica', 'mediorientale', 'internazionale'] as const;
+export type CuisineFamily = (typeof CUISINE_FAMILIES)[number];
 export const SEASONS = ['primavera', 'estate', 'autunno', 'inverno'] as const;
 export type Season = (typeof SEASONS)[number];
 export const COOKING_METHODS = ['nessuna_cottura', 'padella', 'bollitura', 'forno', 'friggitrice_aria', 'vapore', 'stufato', 'microonde', 'griglia', 'tostatura'] as const;
@@ -291,8 +298,23 @@ export interface BudgetProfile {
 
 export interface TastePreferences {
   likes: Like[];
+  /** Stile della settimana (versioni precedenti): usato solo se non ci sono priorità. */
   weekStyles: WeekStyle[];
 }
+
+/** Cosa conta di più: sposta il punteggio delle ricette, non ne esclude nessuna. Nessuna indicazione clinica. */
+export const PRIORITIES = ['risparmio', 'velocita', 'varieta', 'proteine', 'carboidrati', 'equilibrio'] as const;
+export type Priority = (typeof PRIORITIES)[number];
+export interface Priorities {
+  primary: Priority | null;
+  secondary: Priority | null;
+}
+
+export const SKILLS = ['principiante', 'intermedio', 'esperto'] as const;
+export type Skill = (typeof SKILLS)[number];
+
+export const SHOPPING_RHYTHMS = ['settimanale', 'due_tre', 'quasi_ogni_giorno', 'variabile'] as const;
+export type ShoppingRhythm = (typeof SHOPPING_RHYTHMS)[number];
 
 export interface UserProfile {
   servings: number;
@@ -312,6 +334,12 @@ export interface UserProfile {
   portions: PortionProfile;
   tastes: TastePreferences;
   budget: BudgetProfile;
+  /** Cucine preferite per pranzi e cene; vuoto = tutte. */
+  cuisines: CuisineFamily[];
+  priorities: Priorities;
+  skill: Skill;
+  /** Come fai la spesa; i giorni restano in `shoppingDays`. Null nei profili precedenti. */
+  shoppingRhythm: ShoppingRhythm | null;
 }
 
 /* ---------------------------------------------------------------------- */
@@ -342,7 +370,7 @@ export interface HistoryEntry {
 export interface PlanIssue {
   date: IsoDate;
   mealType: MealType;
-  code: 'no_compatible_recipes' | 'no_recipes_in_time';
+  code: 'no_compatible_recipes' | 'no_recipes_in_time' | 'no_recipes_for_choices';
   message: string;
 }
 
