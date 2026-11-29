@@ -478,6 +478,8 @@ export function buildScene(p: Params): SceneNode[] {
 /** Riquadro del disegno: abbastanza largo per mani alzate, cappello e segni. */
 export const VIEW = { x: -6, y: -14, w: 212, h: 218 } as const;
 export const VIEWBOX = `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`;
+/** Linea dei piedi (fondo delle scarpe) nel disegno, per chi appoggia Mina su una linea (intro). */
+export const FEET_Y = 190;
 /** Riquadro della figura a riposo (larghezza = `size` nelle pagine). */
 export const LAYOUT = { x: 18, y: 8, w: 166, h: 194 } as const;
 export const RATIO = LAYOUT.h / LAYOUT.w;

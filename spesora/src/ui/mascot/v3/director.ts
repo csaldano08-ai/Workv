@@ -65,6 +65,10 @@ export class MinaDirector {
   private chefAt = -Infinity;
   private variant: MinaV3Variant;
   private reduced: boolean;
+  /** Forma degli occhi imposta da chi usa Mina (es. occhi felici fissi): sostituisce quella dello stato. */
+  private eyes: 'happy' | 'wink' | null = null;
+  private glanceAt = -Infinity;
+  private doneFired = false;
   private readonly blinks: number[] = [];
   private readonly glances: { t: number; d: number; x: number; y: number }[] = [];
 
@@ -98,6 +102,34 @@ export class MinaDirector {
 
   setReduced(r: boolean) {
     this.reduced = r;
+  }
+
+  /** Occhi fissi (felici o occhiolino) al posto di quelli dello stato; `null` li ripristina. */
+  setEyes(shape: 'happy' | 'wink' | null) {
+    this.eyes = shape;
+  }
+
+  /** Occhiata breve di lato (1,2 s), per dare un'occhiata al contenuto accanto. */
+  glance(now: number) {
+    this.glanceAt = now;
+  }
+
+  /** Vero mentre l'occhiata breve è in corso. */
+  glancing(now: number): boolean {
+    return now - this.glanceAt >= 0 && now - this.glanceAt <= 1.2;
+  }
+
+  /**
+   * Vero una sola volta, quando il gesto dello stato corrente è finito (per gli stati senza gesto, dopo 0,3 s).
+   * Non scatta durante un'uscita sicura.
+   */
+  gestureDone(now: number): boolean {
+    if (this.doneFired || this.exit) return false;
+    const a = this.active;
+    const end = a.start + a.delay + (a.clip.intro > 0 ? a.clip.intro : 0.3);
+    if (now < end) return false;
+    this.doneFired = true;
+    return true;
   }
 
   /** Cambia stato. Lo stesso stato non riparte (usa `replay`). */
@@ -141,6 +173,7 @@ export class MinaDirector {
       const from = this.rawAt(now);
       const next = this.exit.next;
       this.exit = null;
+      this.doneFired = false;
       this.active = this.activate(CLIPS[next], now, from);
       return;
     }
@@ -177,13 +210,24 @@ export class MinaDirector {
     const tl = now - this.tapAt;
     if (tl >= 0 && tl <= TAP_DURATION) p = tapOverlay(p, tl, this.active.clip.armsFree && !this.exit);
     const withChef = Math.max(chef, p.chef);
-    return { ...p, chef: withChef, face: this.blink(p, now) };
+    let face = this.blink(p, now);
+    if (this.eyes) {
+      const e = { shape: this.eyes, open: 1, scale: 1 } as const;
+      face = { ...face, eyeL: e, eyeR: e };
+    }
+    const g = now - this.glanceAt;
+    if (g >= 0 && g <= 1.2) {
+      const w = Math.sin((g / 1.2) * Math.PI) ** 0.5;
+      face = { ...face, gaze: [face.gaze[0] - 0.9 * w, face.gaze[1] + 0.25 * w] };
+    }
+    return { ...p, chef: withChef, face };
   }
 
   // ─────────────────────────────── interni ───────────────────────────────
 
   private go(next: MinaV3State, now: number) {
     const from = this.rawAt(now);
+    this.doneFired = false;
     const cur = this.active.clip;
     const frontArm = from.arms.L.front >= 0.5 || from.arms.R.front >= 0.5;
     if (this.exit) {

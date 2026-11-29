@@ -1,82 +1,181 @@
-import { Redirect, Stack } from 'expo-router';
-import { useState } from 'react';
+import { Stack } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { colors, radius, space } from '../src/theme/tokens';
-import { MinaMascot, type MinaPose } from '../src/ui/mascot/Mina';
-import { MinaChefTransform } from '../src/ui/mascot/MinaChefTransform';
-import { setMinaTimeScale } from '../src/ui/mascot/minaC/time';
 import { Screen } from '../src/ui/Screen';
 import { Text } from '../src/ui/Text';
-import { useT } from '../src/i18n';
+import { MINA_V3_STATES, type MinaV3State } from '../src/ui/mascot/v3/clips';
+import { MinaV3, MinaV3Pose } from '../src/ui/mascot/v3/MinaV3';
+import { EXPRESSIONS, EXPRESSION_NAMES, POSES } from '../src/ui/mascot/v3/poses';
+import { neutralParams } from '../src/ui/mascot/v3/rig';
 
 /**
- * Vetrina delle animazioni di Mina, solo nella demo web (controllo qualità e video di presentazione).
- * Non è collegata da nessuna schermata; su iPhone/Android rimanda all'app.
- *   /mina                     tutti i gesti
- *   /mina?gruppo=braccia      gli 8 gesti di prova del rig delle braccia
- *   /mina?posa=welcome        un solo gesto in grande
- *   /mina?posa=trasformazione la trasformazione in Mina Chef
- *   &lento=4                  rallentatore (4 volte più lento)
+ * Laboratorio di Mina (V3): pagina di prova, non collegata da nessuna schermata. Mostra tutti gli stati, le pose e le
+ * espressioni; serve al controllo qualità e ai video.
+ *   /mina                      palco interattivo, pose, espressioni
+ *   /mina?stato=greeting       un solo stato sul palco
+ *   &chef=1                       variante Mina Chef
+ *   &lento=3                      rallentatore
+ *   &regia=1                      tutte le animazioni in sequenza (per il video)
+ *   &seq=greeting,thinking         solo alcune, in quest'ordine (con &regia=1)
+ *   &solo=1                       solo il palco, senza comandi
  */
-/** Etichette: chiavi `profile:mina.pose.<posa>`. */
-const SHOWCASE: { pose: MinaPose | 'trasformazione'; group?: 'braccia' }[] = [
-  { pose: 'welcome', group: 'braccia' },
-  { pose: 'waveLeft', group: 'braccia' },
-  { pose: 'pointing', group: 'braccia' },
-  { pose: 'lifting', group: 'braccia' },
-  { pose: 'satisfied', group: 'braccia' },
-  { pose: 'mixing', group: 'braccia' },
-  { pose: 'jumping', group: 'braccia' },
-  { pose: 'thinking', group: 'braccia' },
-  { pose: 'neutral' },
-  { pose: 'happy' },
-  { pose: 'success' },
-  { pose: 'concerned' },
-  { pose: 'reminder' },
-  { pose: 'cooking' },
-  { pose: 'serving' },
-  { pose: 'checklist' },
-  { pose: 'trasformazione' },
+const LABELS: Record<MinaV3State, string> = {
+  idle: 'Riposo',
+  greeting: 'Saluto destro',
+  greetingLeft: 'Saluto sinistro',
+  pointingLeft: 'Indica a sinistra',
+  pointingRight: 'Indica a destra',
+  happy: 'Felice',
+  thinking: 'Pensierosa',
+  worried: 'Preoccupata',
+  loading: 'Caricamento',
+  success: 'Successo',
+  tapReaction: 'Reazione al tocco',
+  chef: 'Mina Chef',
+};
+
+/** Sequenza del video dimostrativo: stato e durata (s). */
+const REEL: [MinaV3State, number][] = [
+  ['idle', 3],
+  ['greeting', 2.4],
+  ['greetingLeft', 2.4],
+  ['pointingRight', 2],
+  ['pointingLeft', 2],
+  ['happy', 2.2],
+  ['thinking', 3],
+  ['worried', 2.4],
+  ['loading', 5],
+  ['success', 2.2],
+  ['tapReaction', 1.4],
+  ['chef', 3.6],
+  ['idle', 2],
 ];
 
-export default function MinaShowcase() {
-  const [run, setRun] = useState(0);
-  const { t } = useT();
-  if (Platform.OS !== 'web') return <Redirect href="/" />;
-  const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-  const only = params?.get('posa') ?? null;
-  const group = params?.get('gruppo') ?? null;
-  setMinaTimeScale(Number(params?.get('lento') ?? 1) || 1);
-  const size = only ? 300 : 150;
-  const items = only ? SHOWCASE.filter((s) => s.pose === only) : group ? SHOWCASE.filter((s) => s.group === group) : SHOWCASE;
+const GALLERY: { label: string; params: ReturnType<typeof neutralParams> }[] = [
+  { label: 'Neutra', params: POSES.neutra },
+  { label: 'Saluto sinistro', params: POSES.salutoSinistra },
+  { label: 'Saluto destro', params: POSES.salutoDestra },
+  { label: 'Indica', params: POSES.indicaDestra },
+  { label: 'Felice', params: POSES.felice },
+  { label: 'Pensierosa', params: POSES.pensierosa },
+  { label: 'Mina Chef', params: POSES.chef },
+];
+
+function query() {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return new URLSearchParams();
+  return new URLSearchParams(window.location.search);
+}
+
+export default function MinaV3Lab() {
+  const q = query();
+  const startState = (MINA_V3_STATES as string[]).includes(q.get('stato') ?? '') ? (q.get('stato') as MinaV3State) : 'idle';
+  const reel = q.get('regia') === '1';
+  const seq = (q.get('seq') ?? '').split(',').filter((x): x is MinaV3State => (MINA_V3_STATES as string[]).includes(x));
+  const reelList: [MinaV3State, number][] = seq.length ? [...seq.map((st) => REEL.find((r) => r[0] === st) ?? ([st, 2.4] as [MinaV3State, number])), ['idle', 1.5]] : REEL;
+  const solo = q.get('solo') === '1' || reel;
+  const [state, setState] = useState<MinaV3State>(startState);
+  const [chef, setChef] = useState(q.get('chef') === '1');
+  const [slow, setSlow] = useState(Number(q.get('lento') ?? 1) || 1);
+  const [still, setStill] = useState(false);
+  const [replay, setReplay] = useState(0);
+
+  // Sequenza automatica per il video (solo in questa pagina di prova).
+  useEffect(() => {
+    if (!reel) return;
+    let i = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      const [st, sec] = reelList[i % reelList.length];
+      setState(st);
+      setReplay((n) => n + 1);
+      i += 1;
+      if (i < reelList.length) timer = setTimeout(next, sec * 1000 * slow);
+    };
+    timer = setTimeout(next, 600);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- la sequenza si legge una volta dall'indirizzo
+  }, [reel, slow]);
+
+  const choose = (s: MinaV3State) => {
+    setState(s);
+    setReplay((n) => n + 1);
+  };
+
   return (
     <Screen edges={['bottom']} reveal={false}>
       <Stack.Screen options={{ title: 'Mina' }} />
-      <Pressable accessibilityRole="button" onPress={() => setRun((n) => n + 1)} style={styles.replay}>
-        <Text variant="heading" color={colors.white}>
-          {t('profile:mina.replay')}
+      <View style={[styles.stage, solo && styles.stageSolo]}>
+        <MinaV3 state={state} variant={chef ? 'chef' : 'standard'} size={solo ? 300 : 240} replayKey={replay} timeScale={slow} reducedMotion={still} accessibilityLabel="Mina" />
+        <Text variant="heading" color={colors.ink} style={styles.caption} testID="mina-v3-stato">
+          {LABELS[state]}
+          {chef && state !== 'chef' ? ' · Chef' : ''}
         </Text>
-      </Pressable>
-      <View style={styles.grid}>
-        {items.map((s) => (
-          <View key={`${s.pose}-${run}`} style={styles.cell}>
-            {s.pose === 'trasformazione' ? (
-              <MinaChefTransform size={size} play />
-            ) : (
-              <MinaMascot pose={s.pose} size={size} animated idle interactive accessibilityLabel={t('profile:mina.a11y', { label: t(`profile:mina.pose.${s.pose}`) })} />
-            )}
-            <Text variant="small" color={colors.inkSoft} style={{ fontWeight: '700' }}>
-              {t(`profile:mina.pose.${s.pose}`)}
-            </Text>
-          </View>
-        ))}
       </View>
+      {!solo && (
+        <>
+          <View style={styles.row}>
+            {MINA_V3_STATES.map((s) => (
+              <Chip key={s} label={LABELS[s]} active={s === state} onPress={() => choose(s)} />
+            ))}
+          </View>
+          <View style={styles.row}>
+            <Chip label="Variante Chef" active={chef} onPress={() => setChef((c) => !c)} />
+            <Chip label="Rallenta ×3" active={slow > 1} onPress={() => setSlow((v) => (v > 1 ? 1 : 3))} />
+            <Chip label="Riduci movimento" active={still} onPress={() => setStill((v) => !v)} />
+            <Chip label="Ripeti" active={false} onPress={() => setReplay((n) => n + 1)} />
+          </View>
+          <Text variant="heading" color={colors.ink} style={styles.section}>
+            Pose
+          </Text>
+          <View style={styles.grid}>
+            {GALLERY.map((g) => (
+              <View key={g.label} style={styles.cell}>
+                <MinaV3Pose params={g.params} size={120} />
+                <Text variant="small" color={colors.inkSoft} style={styles.label}>
+                  {g.label}
+                </Text>
+              </View>
+            ))}
+          </View>
+          <Text variant="heading" color={colors.ink} style={styles.section}>
+            Espressioni
+          </Text>
+          <View style={styles.grid}>
+            {EXPRESSION_NAMES.map((e) => (
+              <View key={e} style={styles.cell}>
+                <MinaV3Pose params={{ ...neutralParams(), face: EXPRESSIONS[e] }} size={96} />
+                <Text variant="small" color={colors.inkSoft} style={styles.label}>
+                  {e}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </>
+      )}
     </Screen>
   );
 }
 
+function Chip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityState={{ selected: active }} onPress={onPress} style={[styles.chip, active && styles.chipOn]}>
+      <Text variant="small" color={active ? colors.white : colors.ink} style={styles.label}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
-  replay: { alignSelf: 'center', backgroundColor: colors.green, paddingHorizontal: space.xl, paddingVertical: space.md, borderRadius: radius.pill },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.lg },
-  cell: { alignItems: 'center', gap: space.xs, padding: space.sm, backgroundColor: colors.white, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line },
+  stage: { alignItems: 'center', paddingTop: space.xl, paddingBottom: space.md, gap: space.md },
+  stageSolo: { paddingTop: 70, paddingBottom: 40 },
+  caption: { marginTop: space.lg },
+  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.sm, paddingHorizontal: space.md, marginTop: space.sm },
+  chip: { paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: radius.pill, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line },
+  chipOn: { backgroundColor: colors.green, borderColor: colors.green },
+  section: { marginTop: space.xl, marginBottom: space.sm, textAlign: 'center' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.md, paddingHorizontal: space.md },
+  cell: { alignItems: 'center', gap: space.xs, paddingVertical: space.md, paddingHorizontal: space.sm, backgroundColor: colors.white, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line },
+  label: { fontWeight: '700' },
 });

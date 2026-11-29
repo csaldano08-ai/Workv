@@ -1,11 +1,12 @@
 import { memo } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { Eyes } from './minaC/art';
-import { MINA_STATE_POSE, type MinaState, type MinaVariant } from './minaC/states';
-import { MinaMascot } from './Mina';
+import { MinaMascot, type Eyes } from './Mina';
+import { MINA_STATE_POSE, type MinaState, type MinaVariant } from './poseMap';
 
-export type { MinaState, MinaVariant } from './minaC/states';
-export { MINA_STATE_POSE } from './minaC/states';
+export type { MinaState, MinaVariant } from './poseMap';
+export { MINA_STATE_POSE } from './poseMap';
+
+export type { Eyes } from './Mina';
 
 export interface MinaAnimatedProps {
   /** `standard` = Mina; `chef` = Mina Chef (solo per ricette e cucina). */
@@ -22,7 +23,7 @@ export interface MinaAnimatedProps {
   onDone?: () => void;
   /** Quando cambia, Mina dà un'occhiata breve al contenuto accanto (es. una spunta nella lista). */
   glance?: string | number;
-  /** Toccandola fa un saltello felice. */
+  /** Toccandola reagisce con un saltello. */
   interactive?: boolean;
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;

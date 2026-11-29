@@ -1,10 +1,10 @@
-# Mina V3 — mascotte 2D animabile (prototipo da approvare)
+# Mina V3 — mascotte 2D animabile
 
-Prototipo isolato della nuova Mina, ricostruita sulla scheda «Mascotte 2D – Reference Ufficiale». **L'app usa ancora
-Mina C ovunque**: nessuna schermata è cambiata. La V3 sostituirà gli asset attuali solo dopo l'approvazione estetica e
-tecnica.
+Mina V3 è la mascotte dell'app: approvata il 29 novembre 2026, ha sostituito Mina C in tutte le schermate, nelle
+animazioni, nelle icone e nello splash. Le schermate non sono cambiate: chiedono ancora le pose per nome e
+`src/ui/mascot/poseMap.ts` le traduce negli stati V3 (tabella in [`../MASCOT.md`](../MASCOT.md)).
 
-- **Dove si vede:** pagina `/mina-v3`, non collegata da nessuna schermata. Funziona nella demo web e nell'app (Expo).
+- **Pagina di prova:** `/mina`, non collegata da nessuna schermata. Funziona nella demo web e nell'app (Expo).
   - `?stato=greeting`: un solo stato;
   - `&chef=1`: variante Chef;
   - `&lento=3`: rallentatore;
@@ -12,12 +12,14 @@ tecnica.
   - `&seq=…`: solo alcune animazioni.
 - **Nessuna nuova dipendenza:** react-native-svg (già presente) e `requestAnimationFrame`. Niente motore 3D, niente
   servizi a pagamento.
+- **Nell'app reale:** `app/mina_v3_nell_app.mp4` (46 s, demo web): intro, benvenuto, caricamento del piano, Home, tocco,
+  Mina Chef in Ricette, Modalità Cucina, pagina di prova.
 
 ## Consegna
 
 | Richiesta | Dove |
 | --- | --- |
-| 1. Prototipo | `/mina-v3` · `app/mina-v3.tsx` · `video/laboratorio.png` |
+| 1. Prototipo | `/mina` · `app/mina.tsx` · `video/laboratorio.png` |
 | 2. Sorgente vettoriale organizzata | `sorgente/mina_v3_<posa>.svg`, uno per posa. Ogni parte è uno strato con nome (`corpo`, `manico`, `pane`, `pomodoro`, `carota`, `verdure`, `viso`, `braccio-sinistro`, `mano-destra`, `piede-sinistro`, `cappello-chef`, `grembiule`, `cucchiaio`…). Nel codice: `src/ui/mascot/v3/art.ts` |
 | 3. Rig delle braccia | `src/ui/mascot/v3/rig.ts` (vedi sotto) |
 | 4. Sistema delle espressioni | `src/ui/mascot/v3/face.ts` · `poses.ts` · `tavola_espressioni.png` |
@@ -133,9 +135,10 @@ Tempi misurati nel codice:
 - **Frame rate:** 30 fotogrammi al secondo nelle tenute tranquille, 60 nei gesti. Le parti fisse sono create una volta sola; a ogni fotogramma cambiano solo trasformazioni, braccia, gambe e viso.
 - **Determinismo:** la regia è pura, quindi lo stesso tempo dà lo stesso fotogramma. Per questo i test e le tavole di controllo vedono esattamente ciò che si vede nell'app.
 
-## Integrazione nelle schermate (dopo l'approvazione)
+## Integrazione nelle schermate
 
-Non ancora fatta. Proposta, usando gli stati già pronti:
+Fatta (29 novembre 2026), con la mappa pose → stati sotto. Le Mine secondarie (titoli, righe) fanno il gesto e poi si
+fermano; solo la Mina principale di una schermata resta viva. Proposta iniziale, ancora valida come guida:
 
 | Schermata | Stato |
 | --- | --- |
@@ -189,17 +192,25 @@ Non ancora fatta. Proposta, usando gli stati già pronti:
   - `clips.ts`: animazioni;
   - `director.ts`: macchina a stati;
   - `MinaV3.tsx`: componente animato e posa ferma.
-- **Nuova pagina `/mina-v3`** (`app/mina-v3.tsx`), non collegata.
+- **Pagina di prova `/mina`** (`app/mina.tsx`), non collegata.
 - **Nuovi script:**
   - `scripts/mascot/export-v3.ts`: sorgente SVG a strati, PNG, tavole, controllo fotogrammi;
   - `scripts/mascot/v3-preview.ts` e `v3-frames.ts`: anteprime di sviluppo;
   - `scripts/screenshots/record-minaV3.cjs`: video e schermate dalla demo web.
 - **Nuovi test:** `src/test/minaV3.test.ts`.
-- **Nessuna modifica** a Mina C, alle schermate, alla navigazione, al database, alle ricette o agli abbonamenti.
+- **Sostituzione di Mina C (dopo l'approvazione):**
+  - `Mina.tsx`, `MinaAnimated.tsx`, `MinaChefTransform.tsx` e il badge ora usano V3 con le stesse proprietà;
+  - nuovo `poseMap.ts` (27 pose → stati);
+  - `MinaV3` guadagna `idle`, `skipGesture`, `eyes`, `delay`, `glanceKey` e `onDone`;
+  - l'intro usa il saluto più breve e finisce a riposo;
+  - icone e splash rigenerati dalla stessa Mina;
+  - **rimossi** `src/ui/mascot/minaC/`, il suo test, `export-minaC.ts` e `record-minaC.cjs`.
+- **Non modificati:** schermate, navigazione, database, ricette, abbonamenti. Cambia solo l'altezza di Mina nelle pagine
+  (rapporto 1,17 al posto di 1,28).
 
 ## Limiti
 
-- Non è provata su iPhone né su Android. Sul nativo, a ogni fotogramma cambiano una decina di percorsi SVG: il costo va misurato su un telefono vero prima dell'integrazione.
+- Non è provata su iPhone né su Android (ora anche l'app intera usa V3: stessa verifica da fare sul telefono). Sul nativo, a ogni fotogramma cambiano una decina di percorsi SVG: il costo va misurato su un telefono vero prima dell'integrazione.
 - Le braccia sono «a tubo». Lo spessore è costante come richiesto, quindi non c'è la forma a goccia che il braccio a riposo ha in qualche disegno della reference.
 - La vista è solo frontale: la leggera vista di tre quarti di alcune pose della reference (pensierosa) non c'è.
 - La lattuga sporge a destra come nella posa neutra della reference, quindi nel saluto e nell'indicazione a destra sta dietro la mano.

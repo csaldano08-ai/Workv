@@ -1,5 +1,5 @@
 /*
- * Mina V3 (prototipo): video e schermate dal laboratorio /mina-v3 nella demo web.
+ * Mina V3 (prototipo): video e schermate dal laboratorio /mina nella demo web.
  *   node scripts/screenshots/record-minaV3.cjs <url-base> <cartella>
  * - mina_v3_animazioni.mp4: tutte le animazioni in sequenza, a velocità reale;
  * - mina_v3_rallentatore.mp4: saluto, indica, pensierosa, felice e Mina Chef rallentati 3 volte;
@@ -17,13 +17,13 @@ const H = 560;
 
 async function openLab(p, root, query) {
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  await p.goto(root + '/mina-v3', { waitUntil: 'networkidle' });
+  await p.goto(root + '/mina', { waitUntil: 'networkidle' });
   for (let i = 0; i < 60; i++) {
     if (await p.getByTestId('mina-v3-stato').count()) break;
     await p.waitForTimeout(250);
   }
   await p.emulateMedia({ reducedMotion: 'no-preference' });
-  await p.goto(root + '/mina-v3' + query, { waitUntil: 'networkidle' });
+  await p.goto(root + '/mina' + query, { waitUntil: 'networkidle' });
   for (let i = 0; i < 60; i++) {
     if (await p.getByTestId('mina-v3-stato').count()) break;
     await p.waitForTimeout(250);

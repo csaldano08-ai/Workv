@@ -7,7 +7,7 @@ import { CUISINE_FAMILIES, type PlannedMeal, type UserProfile } from '../core/do
 import { catalog, onboardedService, profile } from './helpers';
 
 /*
- * Scenari della Personalizzazione V2 (A–E). Il punto F (mascotte) è coperto da src/test/minaC.test.ts e
+ * Scenari della Personalizzazione V2 (A–E). Il punto F (mascotte) è coperto da src/test/minaV3.test.ts e src/test/minaApp.test.ts e
  * src/test/motion.test.ts.
  */
 

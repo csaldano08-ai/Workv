@@ -51,7 +51,7 @@
     "check:config": "node scripts/check-config.mjs",
     "images": "tsx scripts/images/pipeline.ts",
     "images:check": "tsx scripts/images/check.ts",
-    "mascot:export": "tsx scripts/mascot/export-minaC.ts docs/proposte/concept/minaC_tavola.png assets/mascot/minaC",
+    "mascot:export": "tsx scripts/mascot/export-v3.ts docs/mascotte-v3",
     "catalog:report": "tsx scripts/catalog/report.ts",
     "catalog:export-images": "tsx scripts/images/export-list.ts"
   },

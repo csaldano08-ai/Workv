@@ -20,7 +20,7 @@ import { colors, radius, space } from '../src/theme/tokens';
 import { Reveal } from '../src/ui/Reveal';
 import { LOADER_TEXT, withLoader } from '../src/ui/loader/loaderBus';
 import { MinaMascot, type MinaPose } from '../src/ui/mascot/Mina';
-import { RATIO } from '../src/ui/mascot/minaC/art';
+import { RATIO } from '../src/ui/mascot/v3/rig';
 import { BackCircle, SegmentProgress } from '../src/ui/mina/choices';
 import { DayBadge, InfoToggle, InlineError, InfoNote, ListCard, ListRow, MascotStage } from '../src/ui/mina/kit';
 import { RecipeImage } from '../src/ui/RecipeImage';

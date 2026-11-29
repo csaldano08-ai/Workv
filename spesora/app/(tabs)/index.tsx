@@ -19,7 +19,7 @@ import { colors, mealInk, mealTone, radius, shadow, space } from '../../src/them
 import { Button } from '../../src/ui/Button';
 import { LOADER_TEXT, withLoader } from '../../src/ui/loader/loaderBus';
 import { MinaMascot } from '../../src/ui/mascot/Mina';
-import { RATIO as MINA_RATIO } from '../../src/ui/mascot/minaC/art';
+import { RATIO as MINA_RATIO } from '../../src/ui/mascot/v3/rig';
 import { AppHeader, Banner, HeaderIcon, InfoNote, PhotoButton } from '../../src/ui/mina/kit';
 import { BasketLeaves, CalendarMark, CartMark, CURVE, PhotoCurve, Sparkle, TileWave, Underline, WelcomeBackdrop } from '../../src/ui/mina/HomeArt';
 import { RecipeImage } from '../../src/ui/RecipeImage';

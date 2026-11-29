@@ -1,0 +1,33 @@
+{
+  "segmenti": [
+    {
+      "n": "Intro e benvenuto",
+      "durata": 8.7
+    },
+    {
+      "n": "Caricamento del piano e piano pronto",
+      "durata": 3.5
+    },
+    {
+      "n": "Home: saluto nel banner",
+      "durata": 4.2
+    },
+    {
+      "n": "Tocco su Mina",
+      "durata": 3.1
+    },
+    {
+      "n": "Ricette: Mina diventa Mina Chef",
+      "durata": 3.7
+    },
+    {
+      "n": "Modalità Cucina",
+      "durata": 4.9
+    },
+    {
+      "n": "Pagina di prova: stati e pose",
+      "durata": 18
+    }
+  ],
+  "errori": []
+}
