@@ -104,11 +104,48 @@ function smooth(ctx, pts, tension = 1) {
 
 // ─────────────────────────────── pittore ───────────────────────────────
 
+/** Riquadro (in pixel logici) che contiene le forme, con margine: il lavoro sulle tele d'appoggio resta lì dentro. */
+function bounds(shapes, pad, w, h) {
+  let x0 = 1e9;
+  let y0 = 1e9;
+  let x1 = -1e9;
+  let y1 = -1e9;
+  const add = (x, y, r = 0) => {
+    x0 = Math.min(x0, x - r);
+    y0 = Math.min(y0, y - r);
+    x1 = Math.max(x1, x + r);
+    y1 = Math.max(y1, y + r);
+  };
+  for (const s of shapes) {
+    if (s.t === 'ell') add(s.x, s.y, Math.max(s.rx, s.ry));
+    else if (s.t === 'cap') {
+      add(s.x1, s.y1, s.r1);
+      add(s.x2, s.y2, s.r2);
+    } else if (s.t === 'rr') add(s.x, s.y, (s.w + s.h) / 2);
+    else for (const q of s.pts) add(q[0], q[1], 6);
+  }
+  x0 = Math.max(0, Math.floor(x0 - pad));
+  y0 = Math.max(0, Math.floor(y0 - pad));
+  x1 = Math.min(w, Math.ceil(x1 + pad));
+  y1 = Math.min(h, Math.ceil(y1 + pad));
+  return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null;
+}
+
 /** Disegna un gruppo di forme come una sola sagoma: contorno dell'unione, tinta, ombra e luce secondo lo stile. */
 function paintGroup(R, g) {
   const { ctx, style, tmpA, tmpB, w, h, dpr } = R;
   const shapes = g.shapes;
   if (!shapes.length) return;
+  const bb = bounds(shapes, 30, w / dpr, h / dpr);
+  if (!bb) return;
+  const [bx, by, bw, bh] = bb;
+  /** Copia il riquadro di lavoro da una tela d'appoggio a una destinazione (coordinate in pixel fisici). */
+  const blit = (dst, src, dx = 0, dy = 0) => dst.drawImage(src, bx * dpr, by * dpr, bw * dpr, bh * dpr, (bx + dx) * dpr, (by + dy) * dpr, bw * dpr, bh * dpr);
+  const light = R.lightDir ?? style.light;
+  const ln = Math.hypot(light[0], light[1]) || 1;
+  const lx = light[0] / ln;
+  const ly = light[1] / ln;
+  const sh = Math.hypot(style.shadowShift[0], style.shadowShift[1]);
   const fillAll = (c, color) => {
     c.fillStyle = color;
     for (const s of shapes) {
@@ -120,13 +157,13 @@ function paintGroup(R, g) {
   if (style.contact && g.contact !== false) {
     const a = tmpA.getContext('2d');
     a.setTransform(dpr, 0, 0, dpr, 0, 0);
-    a.clearRect(0, 0, w, h);
+    a.clearRect(bx, by, bw, bh);
     fillAll(a, '#1E2233');
     ctx.save();
     ctx.globalAlpha = style.contact;
     ctx.filter = 'blur(7px)';
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(tmpA, 3 * dpr, 5 * dpr);
+    blit(ctx, tmpA, -lx * 4, -ly * 6);
     ctx.restore();
   }
   if (style.outline && g.outline !== false) {
@@ -143,7 +180,7 @@ function paintGroup(R, g) {
   // tinta + ombra (mezzaluna dal lato opposto alla luce) + luce di taglio
   const a = tmpA.getContext('2d');
   a.setTransform(dpr, 0, 0, dpr, 0, 0);
-  a.clearRect(0, 0, w, h);
+  a.clearRect(bx, by, bw, bh);
   a.globalCompositeOperation = 'source-over';
   fillAll(a, g.fill);
   if (g.shade !== false) {
@@ -151,7 +188,7 @@ function paintGroup(R, g) {
     const crescent = (color, dx, dy) => {
       b.setTransform(dpr, 0, 0, dpr, 0, 0);
       b.globalCompositeOperation = 'source-over';
-      b.clearRect(0, 0, w, h);
+      b.clearRect(bx, by, bw, bh);
       fillAll(b, color);
       b.globalCompositeOperation = 'destination-out';
       b.translate(dx, dy);
@@ -159,29 +196,35 @@ function paintGroup(R, g) {
       b.globalCompositeOperation = 'source-over';
     };
     const k = g.shadeScale ?? 1;
-    crescent(g.shadeColor ?? darker(g.fill, 0.74), -style.shadowShift[0] * k, -style.shadowShift[1] * k);
+    crescent(g.shadeColor ?? darker(g.fill, 0.74), lx * sh * k, ly * sh * k);
     a.save();
     a.setTransform(1, 0, 0, 1, 0, 0);
     a.globalCompositeOperation = 'source-atop';
     a.globalAlpha = style.shadowAlpha;
     if (style.shadowBlur) a.filter = `blur(${style.shadowBlur * k}px)`;
-    a.drawImage(tmpB, 0, 0);
+    blit(a, tmpB);
     a.restore();
     if (style.rim && g.lightColor) {
-      crescent(g.lightColor, 3.2 * k, 3.6 * k);
+      const rk = R.rimWidth ?? 4.8;
+      crescent(R.rimColor ?? g.lightColor, -lx * rk * k, -ly * rk * k);
       a.save();
       a.setTransform(1, 0, 0, 1, 0, 0);
       a.globalCompositeOperation = 'source-atop';
-      a.globalAlpha = style.rim;
+      a.globalAlpha = R.rimAlpha ?? style.rim;
       a.filter = 'blur(1.6px)';
-      a.drawImage(tmpB, 0, 0);
+      blit(a, tmpB);
       a.restore();
     }
   }
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(tmpA, 0, 0);
+  blit(ctx, tmpA);
   ctx.restore();
+}
+
+/** Per gli oggetti di scena: stessa pittura del personaggio. */
+export function paint(R, shapes, fill, extra = {}) {
+  paintGroup(R, { shapes, fill, ...extra });
 }
 
 // ─────────────────────────────── proiezione ───────────────────────────────
@@ -578,8 +621,11 @@ export function drawLuca(R, opts) {
     }
   });
 
+  // oggetti di scena legati al corpo (zaino in mano, ecc.): entrano nello stesso ordine di profondità
+  opts.extras?.({ J, P, add, G, wz, S, torsoZ });
   items.sort((a, b) => a.z - b.z);
   for (const it of items) it.draw();
+  return { J, P };
 }
 
 /** Volto: ogni elemento sta sulla superficie della testa e si schiaccia in base a quanto guarda la camera. */

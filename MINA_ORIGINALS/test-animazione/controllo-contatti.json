@@ -1,0 +1,49 @@
+{
+  "frames": 438,
+  "fps": 30,
+  "shots": {
+    "1": {
+      "frames": 144,
+      "footL_scivolamento_max_cm": 0.002,
+      "footL_distacco_da_terra_max_cm": 0.055,
+      "footL_fotogrammi_in_appoggio": 96,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_da_terra_max_cm": 0.054,
+      "footR_fotogrammi_in_appoggio": 80,
+      "ik_piedi_scarto_max_cm": 0.385,
+      "zaino_in_mano_fotogrammi": 23,
+      "mano_zaino_scarto_max_cm": 0,
+      "zaino_sotto_il_pavimento_max_cm": 0,
+      "zaino_altezza_finale_cm": 0
+    },
+    "2": {
+      "frames": 156,
+      "footL_scivolamento_max_cm": 0.001,
+      "footL_distacco_da_terra_max_cm": 0.026,
+      "footL_fotogrammi_in_appoggio": 155,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_da_terra_max_cm": 0.01,
+      "footR_fotogrammi_in_appoggio": 155,
+      "ik_piedi_scarto_max_cm": 0.026,
+      "mano_sulla_maniglia_fotogrammi": 13,
+      "mano_sulla_maniglia_scarto_max_cm": 0.01,
+      "mano_sul_bordo_del_frigo_fotogrammi": 39,
+      "mano_sul_bordo_del_frigo_scarto_max_cm": 0.009,
+      "mano_sullo_sportello_fotogrammi": 11,
+      "mano_sullo_sportello_scarto_max_cm": 0.009
+    },
+    "3": {
+      "frames": 138,
+      "footL_scivolamento_max_cm": 0.003,
+      "footL_distacco_da_terra_max_cm": 0.077,
+      "footL_fotogrammi_in_appoggio": 137,
+      "footR_scivolamento_max_cm": 0.003,
+      "footR_distacco_da_terra_max_cm": 0.077,
+      "footR_fotogrammi_in_appoggio": 137,
+      "ik_piedi_scarto_max_cm": 0.081,
+      "seduta_distanza_bacino_cuscino_max_cm": 0,
+      "telefono_in_mano_fotogrammi": 55,
+      "bacino_finale_cm": 37
+    }
+  }
+}

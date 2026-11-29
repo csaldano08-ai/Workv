@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mina Originals · test di animazione</title>
+<style>
+  @font-face { font-family: Nunito; src: url(../luca-concepts/fonts/Nunito_800ExtraBold.ttf); font-weight: 800; }
+  html, body { margin: 0; background: #111; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { DUR, FPS, init, probe, render } from './src/film.js';
+await document.fonts.load('800 20px Nunito');
+init(document.getElementById('c'));
+window.DUR = DUR;
+window.FPS = FPS;
+window.render = render;
+window.probe = probe;
+const q = new URLSearchParams(location.search);
+if (q.has('play')) {
+  const t0 = performance.now();
+  const loop = () => {
+    render(((performance.now() - t0) / 1000) % DUR);
+    requestAnimationFrame(loop);
+  };
+  loop();
+} else render(parseFloat(q.get('t') ?? '0'));
+window.READY = true;
+</script>
