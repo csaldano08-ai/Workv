@@ -69,6 +69,17 @@ describe('IngredientPriceEngine', () => {
     const e = new IngredientPriceEngine([ref], [price('pasta_secca', 90, 500)], MONDAY);
     expect(e.quote('pasta_secca')?.entry.priceCents).toBe(90);
   });
+
+  it('i prezzi di riferimento di un altro paese non valgono; quelli personali sì', () => {
+    const de = { ...price('pasta_secca', 150, 500), source: 'riferimento' as const, country: 'DE' };
+    const it = { ...price('latte', 129, 1000), source: 'riferimento' as const, country: 'IT' };
+    const mine = { ...price('uova', 240, 6), country: 'DE' };
+    const e = new IngredientPriceEngine([de, it], [mine], MONDAY, 'IT');
+    expect(e.quote('pasta_secca')).toBeNull();
+    expect(e.quote('latte')?.entry.priceCents).toBe(129);
+    expect(e.quote('uova')?.entry.priceCents).toBe(240);
+    expect(new IngredientPriceEngine([de], [], MONDAY, 'DE').quote('pasta_secca')?.entry.priceCents).toBe(150);
+  });
 });
 
 describe('RecipeCostEngine', () => {

@@ -49,6 +49,7 @@
   "replace.choose_one": "Elegir {recipe}, {count} minuto",
   "replace.choose_many": "Elegir {recipe}, {count} minutos",
   "replace.choose_other": "Elegir {recipe}, {count} minutos",
+  "replace.done": "Receta sustituida",
   "move.locked": "Esta comida ya no se puede mover.",
   "move.intro": "Elige con qué {meal} intercambiar «{recipe}». La lista de la compra se actualiza sola.",
   "move.none": "No hay otras comidas de este tipo para intercambiar.",

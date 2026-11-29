@@ -42,7 +42,11 @@
   "wipe.no": "No",
   "wipe.confirm": "Cancella tutto",
   "edit.title": "Modifica",
-  "edit.save": "Salva e aggiorna il calendario",
+  "edit.save": "Salva",
+  "edit.saved": "Preferenze salvate",
+  "edit.savedReplaced_one": "Preferenze salvate: {count} pasto non più adatto è stato sostituito",
+  "edit.savedReplaced_other": "Preferenze salvate: {count} pasti non più adatti sono stati sostituiti",
+  "edit.replanned": "Settimana e lista della spesa aggiornate",
   "notifications.granted": "Permesso concesso: i promemoria sono programmati su questo iPhone.",
   "notifications.denied": "Permesso negato: Mina funziona comunque, ma senza avvisi. Puoi riattivarli dalle Impostazioni di iOS.",
   "notifications.undetermined": "Non hai ancora concesso il permesso alle notifiche.",
@@ -107,5 +111,9 @@
   "mina.pose.cooking": "Mina Chef: cucchiaio",
   "mina.pose.serving": "Mina Chef: serve",
   "mina.pose.checklist": "Mina Chef: checklist",
-  "mina.pose.trasformazione": "Trasformazione in Mina Chef"
+  "mina.pose.trasformazione": "Trasformazione in Mina Chef",
+  "replan.title": "Aggiorno i prossimi pasti?",
+  "replan.text": "Le ricette scelte da te, i pasti già cucinati e la spesa fatta restano come sono.",
+  "replan.all": "Sì, aggiorna i prossimi pasti",
+  "replan.keep": "No, tieni i pasti attuali (cambio solo quelli non più adatti)"
 }

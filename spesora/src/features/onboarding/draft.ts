@@ -81,4 +81,6 @@ export const COMMON_DISLIKES: string[] = [
   'peperoncino',
 ];
 
-export const MINUTE_OPTIONS = [10, 15, 20, 30, 45, 60];
+/** Tempo per cucinare nel questionario: 10–15, 15–30, 30–45 minuti o nessun limite (il massimo del profilo). */
+export const NO_TIME_LIMIT = 240;
+export const TIME_CHOICES = [15, 30, 45, NO_TIME_LIMIT] as const;

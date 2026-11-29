@@ -17,5 +17,6 @@
   "timer.start": "Avvia {minutes} min",
   "timer.restart": "Ricomincia",
   "timer.resume": "Riprendi",
-  "timer.reset": "Azzera"
+  "timer.reset": "Azzera",
+  "loader.timeout": "Ci sto mettendo troppo. Riprova tra un momento: i tuoi dati sono al sicuro."
 }

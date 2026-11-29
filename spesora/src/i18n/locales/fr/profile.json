@@ -43,7 +43,12 @@
   "wipe.no": "Non",
   "wipe.confirm": "Tout effacer",
   "edit.title": "Modifier",
-  "edit.save": "Enregistrer et mettre à jour le calendrier",
+  "edit.save": "Enregistrer",
+  "edit.saved": "Préférences enregistrées",
+  "edit.savedReplaced_one": "Préférences enregistrées : {count} repas qui ne convenait plus a été remplacé",
+  "edit.savedReplaced_many": "Préférences enregistrées : {count} repas qui ne convenaient plus ont été remplacés",
+  "edit.savedReplaced_other": "Préférences enregistrées : {count} repas qui ne convenaient plus ont été remplacés",
+  "edit.replanned": "Semaine et liste de courses mises à jour",
   "notifications.granted": "Autorisation accordée : les rappels sont programmés sur cet iPhone.",
   "notifications.denied": "Autorisation refusée : Mina fonctionne quand même, mais sans alertes. Tu peux les réactiver dans les Réglages d’iOS.",
   "notifications.undetermined": "Tu n’as pas encore autorisé les notifications.",
@@ -108,5 +113,9 @@
   "mina.pose.cooking": "Mina Chef : cuillère",
   "mina.pose.serving": "Mina Chef : sert",
   "mina.pose.checklist": "Mina Chef : checklist",
-  "mina.pose.trasformazione": "Transformation en Mina Chef"
+  "mina.pose.trasformazione": "Transformation en Mina Chef",
+  "replan.title": "Je mets à jour les prochains repas ?",
+  "replan.text": "Les recettes que tu as choisies, les repas déjà cuisinés et les courses faites restent tels quels.",
+  "replan.all": "Oui, mets à jour les prochains repas",
+  "replan.keep": "Non, garde les repas actuels (je change seulement ceux qui ne conviennent plus)"
 }

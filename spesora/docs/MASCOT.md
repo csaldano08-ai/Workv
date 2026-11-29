@@ -90,7 +90,12 @@ Le schermate usano le stesse pose di prima. Mina non copre mai le informazioni p
 è un chatbot: reagisce a eventi già esistenti con regole fisse.
 
 - **Home:** saluta nel banner e resta allegra.
-- **Spesa:** tiene la lista e festeggia a lista completata.
+- **Questionario:** saluta all'inizio; in alcuni passi reagisce alle scelte con una frase breve («Perfetto, terrò
+  conto dei tuoi gusti!», «Puntiamo su ricette veloci!», «Organizziamo la spesa con attenzione!»). Compare solo se
+  c'è spazio sotto le risposte: non copre mai pulsanti o scelte (controllato dallo script delle schermate).
+- **Caricamento della settimana:** Mina Chef mescola per il tempo del calcolo vero, senza percentuali e senza
+  attese aggiunte; se il calcolo si bloccasse, dopo 20 secondi il caricamento si chiude con un avviso.
+- **Spesa:** tiene la lista e festeggia una sola volta, a lista completata (nessun gesto a ogni spunta).
 - **Ricette:** diventa Mina Chef alla prima apertura.
 - **Modalità Cucina:** Mina Chef reagisce al passaggio.
 - **Dispensa:** sorpresa o pensierosa sugli avvisi.

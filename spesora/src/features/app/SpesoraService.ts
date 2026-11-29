@@ -1,4 +1,5 @@
 import { CatalogIndex } from '../../core/domain/catalog';
+import { formatLocale } from '../../core/domain/locale';
 import { addDays, diffDays, rangeDays } from '../../core/domain/dates';
 import {
   computeMealConsumption,
@@ -106,7 +107,7 @@ export class SpesoraService {
     const expiries = new Map(items.filter((i) => i.expiryDate).map((i) => [i.ingredientId, i.expiryDate] as const));
     const stock = toStock(pantry);
     const userPrices = await this.repo.getUserPrices();
-    const prices = new IngredientPriceEngine(REFERENCE_PRICES, userPrices, today);
+    const prices = new IngredientPriceEngine(REFERENCE_PRICES, userPrices, today, userCountry());
     const shopping =
       profile && plan
         ? planShopping({
@@ -185,7 +186,7 @@ export class SpesoraService {
       history: await this.repo.getHistory(),
       favorites: await this.repo.getFavorites(),
       seed,
-      prices: new IngredientPriceEngine(REFERENCE_PRICES, await this.repo.getUserPrices(), startDate),
+      prices: new IngredientPriceEngine(REFERENCE_PRICES, await this.repo.getUserPrices(), startDate, userCountry()),
     };
   }
 
@@ -539,6 +540,11 @@ export class SpesoraService {
   async wipe(): Promise<void> {
     await this.repo.wipeAll();
   }
+}
+
+/** Paese dalle impostazioni regionali del telefono (es. "it-IT" → "IT"): sceglie i prezzi di riferimento validi. */
+function userCountry(): string | undefined {
+  return formatLocale().split('-')[1]?.toUpperCase();
 }
 
 export interface RegenerateOptions {

@@ -42,7 +42,11 @@
   "wipe.no": "Nein",
   "wipe.confirm": "Alles löschen",
   "edit.title": "Bearbeiten",
-  "edit.save": "Speichern und Kalender aktualisieren",
+  "edit.save": "Speichern",
+  "edit.saved": "Einstellungen gespeichert",
+  "edit.savedReplaced_one": "Einstellungen gespeichert: {count} Mahlzeit, die nicht mehr passte, wurde ersetzt",
+  "edit.savedReplaced_other": "Einstellungen gespeichert: {count} Mahlzeiten, die nicht mehr passten, wurden ersetzt",
+  "edit.replanned": "Woche und Einkaufsliste aktualisiert",
   "notifications.granted": "Erlaubnis erteilt: Die Erinnerungen sind auf diesem iPhone geplant.",
   "notifications.denied": "Erlaubnis verweigert: Mina funktioniert trotzdem, nur ohne Hinweise. Du kannst sie in den iOS-Einstellungen wieder aktivieren.",
   "notifications.undetermined": "Du hast Mitteilungen noch nicht erlaubt.",
@@ -107,5 +111,9 @@
   "mina.pose.cooking": "Mina Chef: Löffel",
   "mina.pose.serving": "Mina Chef: serviert",
   "mina.pose.checklist": "Mina Chef: Checkliste",
-  "mina.pose.trasformazione": "Verwandlung in Mina Chef"
+  "mina.pose.trasformazione": "Verwandlung in Mina Chef",
+  "replan.title": "Soll ich die nächsten Mahlzeiten aktualisieren?",
+  "replan.text": "Von dir gewählte Rezepte, bereits gekochte Mahlzeiten und erledigte Einkäufe bleiben, wie sie sind.",
+  "replan.all": "Ja, nächste Mahlzeiten aktualisieren",
+  "replan.keep": "Nein, aktuelle Mahlzeiten behalten (nur unpassende ersetzen)"
 }

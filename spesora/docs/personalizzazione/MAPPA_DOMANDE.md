@@ -33,25 +33,26 @@ cosa succede nella nuova versione.
 | **Cosa conta di più per te?** (principale + secondaria) | Risparmio, velocità, varietà, proteine, carboidrati, equilibrio: spostano il punteggio, non escludono ricette |
 | **Quanto te la cavi in cucina?** | Principiante: niente ricette difficili e precedenza alle facili; intermedio: le difficili scendono; esperto: nessun limite |
 
-## Nuovo percorso (14 passi, di cui 3 facoltativi)
+## Nuovo percorso (14 passi, 5 facoltativi)
 
 1. Lingua
 2. Persone e appetito
-3. Pasti
+3. Pasti (colazione, pranzo, cena, spuntino)
 4. Dieta
 5. Allergie e intolleranze (facoltativo)
 6. Ingredienti da evitare (facoltativo)
 7. Cucine preferite (nuovo)
-8. Cosa conta di più (nuovo, sostituisce «gusti» e l'obiettivo delle porzioni)
+8. Cosa conta di più (nuovo, facoltativo; sostituisce lo «stile della settimana» e l'obiettivo delle porzioni)
 9. Tempo per cucinare
 10. In cucina: esperienza (nuovo) e strumenti
 11. Spesa: frequenza e giorni
-12. Budget (facoltativo)
+12. Budget settimanale (facoltativo)
 13. Cosa hai già in casa (facoltativo)
 14. Promemoria
 
-Senza lingua e passi facoltativi restano 10 schermate principali. Nel Profilo restano modificabili anche i passi
-tolti dal percorso: porzioni nel dettaglio, cibi preferiti, orari dei pasti, dettagli del budget.
+Dopo la lingua restano 13 schermate, 5 delle quali si saltano con un tocco; quelle obbligatorie sono 8. Nel Profilo
+restano modificabili anche i passi tolti dal percorso: porzioni nel dettaglio, quantità, cibi preferiti, orari dei
+pasti, dettagli del budget (modo, periodo, ambito, negozio).
 
 ## Catalogo e cucine (pranzi e cene)
 

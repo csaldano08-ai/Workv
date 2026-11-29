@@ -14,6 +14,7 @@ import { RecipeImage } from '../../src/ui/RecipeImage';
 import { Notice } from '../../src/ui/Notice';
 import { Screen } from '../../src/ui/Screen';
 import { Text } from '../../src/ui/Text';
+import { toast } from '../../src/ui/toast';
 
 export default function ReplaceMeal() {
   const { t } = useT();
@@ -54,7 +55,8 @@ export default function ReplaceMeal() {
           accessibilityRole="button"
           accessibilityLabel={t('week:replace.choose', { recipe: recipeName(a.recipe), count: a.recipe.totalMinutes })}
           onPress={async () => {
-            await run((s) => s.replaceRecipe(meal.id, a.recipe.id));
+            const ok = await run((s) => s.replaceRecipe(meal.id, a.recipe.id));
+            if (ok) toast(t('week:replace.done'));
             goBack('/settimana');
           }}
         >

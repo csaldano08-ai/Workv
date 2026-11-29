@@ -17,5 +17,6 @@
   "timer.start": "Start {minutes} min",
   "timer.restart": "Restart",
   "timer.resume": "Resume",
-  "timer.reset": "Reset"
+  "timer.reset": "Reset",
+  "loader.timeout": "This is taking too long. Try again in a moment: your data is safe."
 }

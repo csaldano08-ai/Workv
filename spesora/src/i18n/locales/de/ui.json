@@ -17,5 +17,6 @@
   "timer.start": "{minutes} Min. starten",
   "timer.restart": "Neu starten",
   "timer.resume": "Fortsetzen",
-  "timer.reset": "Zurücksetzen"
+  "timer.reset": "Zurücksetzen",
+  "loader.timeout": "Das dauert zu lange. Versuch es gleich noch einmal: Deine Daten sind sicher."
 }

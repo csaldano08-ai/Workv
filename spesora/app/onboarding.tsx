@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { addDays, rangeDays, toIsoLocal, weekdayOf, weekdayShort } from '../src/core/domain/dates';
-import { generatePlan } from '../src/core/domain/planner';
+import { generatePlan, type PlannerOutput } from '../src/core/domain/planner';
 import { parseProfile } from '../src/core/domain/profile';
 import { hashString } from '../src/core/domain/random';
 import { toMilli } from '../src/core/domain/quantity';
@@ -11,7 +11,7 @@ import { requestPermission } from '../src/core/notifications/NotificationSchedul
 import { catalogIndex, useApp } from '../src/features/app/AppProvider';
 import { PLAN_DAYS } from '../src/features/app/SpesoraService';
 import { newDraft, pantryItems, restoreDraft, type OnboardingDraft } from '../src/features/onboarding/draft';
-import { PREVIEW_STEP, STEPS } from '../src/features/onboarding/registry';
+import { ONBOARDING_STEPS as STEPS, PREVIEW_STEP } from '../src/features/onboarding/registry';
 import { useT } from '../src/i18n';
 import { recipeName } from '../src/i18n/content';
 import { MEAL_LABELS } from '../src/i18n/labels';
@@ -28,17 +28,17 @@ import { Text } from '../src/ui/Text';
 
 /*
  * Questionario (telefoni 3 e 4 del riferimento) e anteprima del piano (telefono 5).
- * Le domande e la logica sono quelle di prima (16 passi, salvataggio a ogni modifica, validazioni):
- * cambiano la presentazione e la quantità di testo. La barra in alto ha un segmento per fase.
- * Alla fine: caricamento con Mina Chef (piano generato dal motore vero), anteprima, poi l'abbonamento.
+ * Percorso V2 (docs/personalizzazione/MAPPA_DOMANDE.md): 14 passi, 4 facoltativi, salvataggio a ogni modifica.
+ * La barra in alto ha un segmento per fase. Alla fine il caricamento con Mina Chef dura quanto il calcolo vero
+ * del piano (nessuna attesa aggiunta), poi l'anteprima e l'abbonamento.
  */
 
 /** Fasi della barra di avanzamento: gruppi di passi (id) e, per ultima, l'anteprima. */
 const PHASES: string[][] = [
   ['lingua', 'persone', 'pasti', 'dieta'],
-  ['esclusioni', 'non-graditi', 'porzioni', 'quantita', 'gusti'],
-  ['tempo', 'orari', 'frequenza', 'giorni-spesa', 'budget'],
-  ['strumenti', 'dispensa', 'notifiche'],
+  ['esclusioni', 'non-graditi', 'cucine', 'priorita'],
+  ['tempo', 'cucina', 'spesa', 'budget'],
+  ['dispensa', 'notifiche'],
 ];
 const BAR_SEGMENTS = PHASES.length + 1;
 
@@ -56,7 +56,7 @@ const STEP_MINA: Record<string, MinaPose> = {
   lingua: 'wave',
   persone: 'shopping',
   pasti: 'happy',
-  'giorni-spesa': 'shopping',
+  spesa: 'shopping',
   budget: 'savings',
   notifiche: 'reminder',
 };
@@ -70,6 +70,8 @@ export default function Onboarding() {
   const [step, setStep] = useState(() => Math.min(Math.max(initial?.step ?? 0, 0), PREVIEW_STEP));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // piano dell'anteprima, calcolato durante il caricamento (undefined = da calcolare all'apertura)
+  const [planned, setPlanned] = useState<PlannerOutput | null | undefined>(undefined);
 
   const setDraft = (fn: (d: OnboardingDraft) => OnboardingDraft) => {
     setError(null);
@@ -115,8 +117,16 @@ export default function Onboarding() {
       setBusy(false);
     }
     if (step + 1 >= PREVIEW_STEP) {
-      // la settimana viene composta mentre Mina Chef mescola e gli ingredienti le girano intorno
-      await withLoader(LOADER_TEXT.firstWeek, async () => go(step + 1));
+      // la settimana viene composta davvero mentre Mina Chef mescola: il caricamento dura quanto il calcolo
+      let result: PlannerOutput | null;
+      try {
+        result = await withLoader(LOADER_TEXT.firstWeek, async () => previewPlan(draft));
+      } catch {
+        setError(t('ui:loader.timeout'));
+        return;
+      }
+      setPlanned(result);
+      go(step + 1);
       return;
     }
     go(step + 1);
@@ -136,7 +146,18 @@ export default function Onboarding() {
   };
 
   if (step >= PREVIEW_STEP) {
-    return <Preview draft={draft} busy={busy} onBack={() => go(STEPS.length - 1)} onConfirm={finish} />;
+    return (
+      <Preview
+        draft={draft}
+        planned={planned}
+        busy={busy}
+        onBack={() => {
+          setPlanned(undefined);
+          go(STEPS.length - 1);
+        }}
+        onConfirm={finish}
+      />
+    );
   }
 
   const reaction = def.react?.(draft) ?? null;
@@ -175,7 +196,7 @@ export default function Onboarding() {
           {error ? <InlineError text={error} /> : null}
           </View>
           {pose && minaSize >= MINA_MIN ? (
-            <View style={styles.mina}>
+            <View style={styles.mina} testID="mina-stage">
               {reaction ? (
                 <Text variant="small" color={colors.inkSoft} center style={styles.reaction}>
                   {reaction.tip}
@@ -205,6 +226,8 @@ function isEmptyOptional(id: string, d: OnboardingDraft): boolean {
   if (id === 'esclusioni') return d.profile.excludedAllergens.length === 0 && d.profile.excludedIngredientIds.length === 0;
   if (id === 'non-graditi') return d.profile.dislikedIngredientIds.length === 0;
   if (id === 'gusti') return d.profile.tastes.likes.length === 0 && d.profile.tastes.weekStyles.length === 0;
+  if (id === 'priorita') return !d.profile.priorities.primary;
+  if (id === 'budget') return d.profile.budget.amountCents === null;
   if (id === 'dispensa') return Object.keys(d.pantry).length === 0;
   return false;
 }
@@ -212,21 +235,26 @@ function isEmptyOptional(id: string, d: OnboardingDraft): boolean {
 /** Quanti giorni mostrare subito nell'anteprima (gli altri a richiesta). */
 const PREVIEW_DAYS = 3;
 
+/** Piano dell'anteprima: stesso motore e stesso seme usati alla conferma. Null se le risposte non sono valide. */
+function previewPlan(draft: OnboardingDraft): PlannerOutput | null {
+  const today = toIsoLocal(new Date());
+  try {
+    const profile = parseProfile(draft.profile);
+    const pantry = new Map(Object.entries(draft.pantry).filter(([, v]) => v !== null).map(([k, v]) => [k, toMilli(v as number)]));
+    return generatePlan({ profile, catalog: catalogIndex, startDate: today, days: PLAN_DAYS, pantry, history: [], favorites: new Set(), seed: hashString(`spesora|${today}`), skipFirstDayBefore: minutesNow() });
+  } catch {
+    return null;
+  }
+}
+
 /** Anteprima reale (telefono 5): lo stesso motore e lo stesso seme usati alla conferma. */
-function Preview({ draft, busy, onBack, onConfirm }: { draft: OnboardingDraft; busy: boolean; onBack: () => void; onConfirm: () => void }) {
+function Preview({ draft, planned, busy, onBack, onConfirm }: { draft: OnboardingDraft; planned: PlannerOutput | null | undefined; busy: boolean; onBack: () => void; onConfirm: () => void }) {
   const { t } = useT();
   const today = toIsoLocal(new Date());
   const [all, setAll] = useState(false);
   const short = useWindowDimensions().height < 720;
-  const result = useMemo(() => {
-    try {
-      const profile = parseProfile(draft.profile);
-      const pantry = new Map(Object.entries(draft.pantry).filter(([, v]) => v !== null).map(([k, v]) => [k, toMilli(v as number)]));
-      return generatePlan({ profile, catalog: catalogIndex, startDate: today, days: PLAN_DAYS, pantry, history: [], favorites: new Set(), seed: hashString(`spesora|${today}`), skipFirstDayBefore: minutesNow() });
-    } catch {
-      return null;
-    }
-  }, [draft, today]);
+  // riaprendo l'app sull'anteprima il piano si ricalcola qui
+  const result = useMemo(() => (planned !== undefined ? planned : previewPlan(draft)), [planned, draft]);
   const days = result ? rangeDays(today, PLAN_DAYS).filter((d) => result.meals.some((m) => m.date === d)) : [];
   // sugli schermi bassi 2 giorni invece di 3, così Mina e la nota sotto restano interi sopra il pulsante
   const preview = short ? PREVIEW_DAYS - 1 : PREVIEW_DAYS;

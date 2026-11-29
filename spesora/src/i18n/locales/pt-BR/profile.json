@@ -43,7 +43,12 @@
   "wipe.no": "Não",
   "wipe.confirm": "Apagar tudo",
   "edit.title": "Editar",
-  "edit.save": "Salvar e atualizar o calendário",
+  "edit.save": "Salvar",
+  "edit.saved": "Preferências salvas",
+  "edit.savedReplaced_one": "Preferências salvas: {count} refeição que não servia mais foi substituída",
+  "edit.savedReplaced_many": "Preferências salvas: {count} refeições que não serviam mais foram substituídas",
+  "edit.savedReplaced_other": "Preferências salvas: {count} refeições que não serviam mais foram substituídas",
+  "edit.replanned": "Semana e lista de compras atualizadas",
   "notifications.granted": "Permissão concedida: os lembretes estão programados neste iPhone.",
   "notifications.denied": "Permissão negada: a Mina funciona mesmo assim, mas sem avisos. Você pode reativá-los nos Ajustes do iOS.",
   "notifications.undetermined": "Você ainda não permitiu as notificações.",
@@ -108,5 +113,9 @@
   "mina.pose.cooking": "Mina Chef: colher",
   "mina.pose.serving": "Mina Chef: serve",
   "mina.pose.checklist": "Mina Chef: checklist",
-  "mina.pose.trasformazione": "Transformação em Mina Chef"
+  "mina.pose.trasformazione": "Transformação em Mina Chef",
+  "replan.title": "Atualizo as próximas refeições?",
+  "replan.text": "As receitas que você escolheu, as refeições já feitas e as compras realizadas continuam como estão.",
+  "replan.all": "Sim, atualizar as próximas refeições",
+  "replan.keep": "Não, manter as refeições atuais (só troco as que não servem mais)"
 }

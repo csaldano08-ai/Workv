@@ -19,5 +19,6 @@
   "timer.start": "Iniciar {minutes} min",
   "timer.restart": "Reiniciar",
   "timer.resume": "Reanudar",
-  "timer.reset": "Poner a cero"
+  "timer.reset": "Poner a cero",
+  "loader.timeout": "Está tardando demasiado. Inténtalo de nuevo en un momento: tus datos están a salvo."
 }

@@ -149,7 +149,7 @@ export default function Settings() {
   );
 }
 
-const MEAL_STEPS = ['persone', 'pasti', 'tempo', 'orari', 'giorni-spesa', 'budget', 'strumenti'];
+const MEAL_STEPS = ['persone', 'pasti', 'tempo', 'cucina', 'spesa', 'orari', 'budget-dettagli'];
 
 function RowIcon({ icon }: { icon: keyof typeof Ionicons.glyphMap }) {
   return (

@@ -19,5 +19,6 @@
   "timer.start": "Lancer {minutes} min",
   "timer.restart": "Recommencer",
   "timer.resume": "Reprendre",
-  "timer.reset": "Réinitialiser"
+  "timer.reset": "Réinitialiser",
+  "loader.timeout": "Ça prend trop de temps. Réessaie dans un instant : tes données sont en sécurité."
 }

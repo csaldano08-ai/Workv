@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Switch, TextInput, View } from 'react-native';
 import { normalizeText } from '../../core/domain/catalog';
 import { formatQtyWithUnit, parseUserQty, toMilli } from '../../core/domain/quantity';
-import { suggestShoppingDays, weeklyBudgetCents } from '../../core/domain/profile';
-import { ALLERGENS, DIETS, EQUIPMENT, MEAL_TYPES, type MealType, type UserProfile, type Weekday } from '../../core/domain/types';
+import { weeklyBudgetCents } from '../../core/domain/profile';
+import { ALLERGENS, DIETS, MEAL_TYPES, type MealType, type UserProfile, type Weekday } from '../../core/domain/types';
 import { weekdayName } from '../../core/domain/dates';
 import { formatLocale } from '../../core/domain/locale';
-import { ALLERGEN_LABELS, DIET_LABELS, EQUIPMENT_LABELS, MEAL_LABELS } from '../../i18n/labels';
+import { ALLERGEN_LABELS, DIET_LABELS, MEAL_LABELS } from '../../i18n/labels';
 import { colors, radius, space, TOUCH } from '../../theme/tokens';
 import { Chip, ChipGroup } from '../../ui/Chip';
 import { ChoiceArt } from '../../ui/mina/ChoiceArt';
@@ -16,7 +16,10 @@ import { SectionTitle } from '../../ui/Row';
 import { Stepper, TimeStepper } from '../../ui/Stepper';
 import { Text } from '../../ui/Text';
 import { catalogIndex } from '../app/AppProvider';
-import { COMMON_DISLIKES, MINUTE_OPTIONS, QUICK_PANTRY, type OnboardingDraft } from './draft';
+import { COMMON_DISLIKES, NO_TIME_LIMIT, QUICK_PANTRY, TIME_CHOICES, type OnboardingDraft } from './draft';
+import { suggestedPortions } from '../../core/domain/portions';
+import { APPETITES } from '../../core/domain/types';
+import { APPETITE_LABELS } from './stepsPersonal';
 import { lazyLabels, useT } from '../../i18n';
 import { ingredientName } from '../../i18n/content';
 import { LanguagePicker } from '../../ui/mina/LanguagePicker';
@@ -34,7 +37,6 @@ function toggle<T>(list: T[], value: T): T[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
 
-const minuteLabel = (m: number) => (m >= 60 ? '60+ min' : `${m} min`);
 
 /* ------------------------------------------------------------------ */
 
@@ -64,6 +66,20 @@ export function PeopleStep({ draft, setDraft }: StepProps) {
         <Stepper label={t('onboarding:people.stepper')} value={n} min={5} max={30} onChange={(v) => setProfile(setDraft, (p) => ({ ...p, servings: v }))} />
       ) : null}
       <InfoNote text={t('onboarding:people.note')} />
+      {/* l'appetito propone le quantità di pasta, riso e proteine (modificabili nel Profilo) */}
+      <SectionTitle>{t('onboarding:portions.appetite')}</SectionTitle>
+      <ChipGroup>
+        {APPETITES.map((a) => (
+          <Chip
+            key={a}
+            label={APPETITE_LABELS[a]}
+            selected={draft.profile.portions.appetite === a}
+            onPress={() =>
+              setProfile(setDraft, (p) => ({ ...p, portions: { ...p.portions, appetite: a, ...suggestedPortions(a, p.portions.lifestyle) } }))
+            }
+          />
+        ))}
+      </ChipGroup>
     </View>
   );
 }
@@ -106,6 +122,11 @@ export function AllergenStep({ draft, setDraft }: StepProps) {
   return (
     <View style={styles.gap}>
       <ChipGroup>
+        <Chip
+          label={t('onboarding:exclusions.none')}
+          selected={draft.profile.excludedAllergens.length === 0 && draft.profile.excludedIngredientIds.length === 0}
+          onPress={() => setProfile(setDraft, (p) => ({ ...p, excludedAllergens: [], excludedIngredientIds: [] }))}
+        />
         {ALLERGENS.map((a) => (
           <Chip
             key={a}
@@ -135,6 +156,7 @@ export function DislikeStep({ draft, setDraft }: StepProps) {
   return (
     <View style={styles.gap}>
       <ChipGroup>
+        <Chip label={t('onboarding:dislikes.none')} selected={draft.profile.dislikedIngredientIds.length === 0} onPress={() => setProfile(setDraft, (p) => ({ ...p, dislikedIngredientIds: [] }))} />
         {COMMON_DISLIKES.filter((id) => catalogIndex.ingredients.has(id)).map((id) => (
           <Chip
             key={id}
@@ -200,26 +222,42 @@ function IngredientPicker({ selected, onToggle, tone }: { selected: string[]; on
   );
 }
 
+const TIME_LABEL_KEYS: Record<(typeof TIME_CHOICES)[number], string> = { 15: 'onboarding:time.opt15', 30: 'onboarding:time.opt30', 45: 'onboarding:time.opt45', [NO_TIME_LIMIT]: 'onboarding:time.optNone' };
+
+/** Tempo per cucinare: quattro risposte semplici per tutta la settimana; weekend e singoli giorni a richiesta. */
 export function TimeStep({ draft, setDraft }: StepProps) {
   const { t } = useT();
-  const [perDay, setPerDay] = useState(false);
   const days = draft.profile.days;
+  const sameAll = (from: number, to: number) => days.slice(from, to + 1).every((d) => d.maxMinutes === days[from].maxMinutes);
+  const [weekend, setWeekend] = useState(() => !sameAll(0, 6) && sameAll(0, 4) && sameAll(5, 6));
+  const [perDay, setPerDay] = useState(() => !sameAll(0, 4) || !sameAll(5, 6));
   const setRange = (from: number, to: number, minutes: number) =>
     setProfile(setDraft, (p) => ({ ...p, days: p.days.map((d, i) => (i >= from && i <= to ? { ...d, maxMinutes: minutes } : d)) }));
+  const row = (from: number, to: number) => (
+    <ChipGroup>
+      {TIME_CHOICES.map((m) => (
+        <Chip key={m} label={t(TIME_LABEL_KEYS[m])} selected={days.slice(from, to + 1).every((d) => d.maxMinutes === m)} onPress={() => setRange(from, to, m)} />
+      ))}
+    </ChipGroup>
+  );
   return (
     <View style={styles.gap}>
-      <SectionTitle>{t('onboarding:time.weekdays')}</SectionTitle>
-      <ChipGroup>
-        {MINUTE_OPTIONS.map((m) => (
-          <Chip key={m} label={minuteLabel(m)} selected={days.slice(0, 5).every((d) => d.maxMinutes === m)} onPress={() => setRange(0, 4, m)} />
-        ))}
-      </ChipGroup>
-      <SectionTitle>{t('onboarding:time.weekend')}</SectionTitle>
-      <ChipGroup>
-        {MINUTE_OPTIONS.map((m) => (
-          <Chip key={m} label={minuteLabel(m)} selected={days.slice(5).every((d) => d.maxMinutes === m)} onPress={() => setRange(5, 6, m)} />
-        ))}
-      </ChipGroup>
+      {weekend ? <SectionTitle>{t('onboarding:time.weekdays')}</SectionTitle> : null}
+      {row(0, weekend ? 4 : 6)}
+      <ToggleRow
+        label={t('onboarding:time.weekendDiff')}
+        value={weekend}
+        onChange={(v) => {
+          setWeekend(v);
+          if (!v) setRange(5, 6, days[0].maxMinutes);
+        }}
+      />
+      {weekend ? (
+        <>
+          <SectionTitle>{t('onboarding:time.weekend')}</SectionTitle>
+          {row(5, 6)}
+        </>
+      ) : null}
       <ToggleRow label={t('onboarding:time.perDay')} value={perDay} onChange={setPerDay} />
       {perDay
         ? days.map((d, i) => (
@@ -227,7 +265,15 @@ export function TimeStep({ draft, setDraft }: StepProps) {
               <Text variant="body" style={styles.dayName}>
                 {weekdayName(i as Weekday)}
               </Text>
-              <Stepper label={t('onboarding:time.minutesFor', { day: weekdayName(i as Weekday) })} value={d.maxMinutes} min={10} max={120} step={5} format={(v) => `${v}′`} onChange={(v) => setRange(i, i, v)} />
+              <Stepper
+                label={t('onboarding:time.minutesFor', { day: weekdayName(i as Weekday) })}
+                value={d.maxMinutes}
+                min={10}
+                max={NO_TIME_LIMIT}
+                step={5}
+                format={(v) => (v >= NO_TIME_LIMIT ? t('onboarding:time.optNone') : `${v}′`)}
+                onChange={(v) => setRange(i, i, v)}
+              />
             </View>
           ))
         : null}
@@ -261,26 +307,6 @@ export function TimesStep({ draft, setDraft }: StepProps) {
     <View style={styles.gap}>
       {perDay ? [0, 1, 2, 3, 4, 5, 6].map((i) => group(weekdayName(i as Weekday), i, i)) : [group(t('onboarding:time.weekdays'), 0, 4), group(t('onboarding:time.weekend'), 5, 6)]}
       <ToggleRow label={t('onboarding:times.perDay')} value={perDay} onChange={setPerDay} />
-    </View>
-  );
-}
-
-export function FrequencyStep({ draft, setDraft }: StepProps) {
-  const { t } = useT();
-  return (
-    <View style={styles.gap}>
-      <NumberRow>
-        {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-          <NumberChoice
-            key={n}
-            label={String(n)}
-            accessibilityLabel={t('onboarding:frequency.count', { count: n })}
-            selected={draft.shoppingFrequency === n}
-            onPress={() => setDraft((d) => ({ ...d, shoppingFrequency: n, profile: { ...d.profile, shoppingDays: suggestShoppingDays(n) } }))}
-          />
-        ))}
-      </NumberRow>
-      <InfoNote text={t('onboarding:frequency.note')} />
     </View>
   );
 }
@@ -397,25 +423,6 @@ export function BudgetStep({ draft, setDraft }: StepProps) {
   );
 }
 
-export function EquipmentStep({ draft, setDraft }: StepProps) {
-  const { t } = useT();
-  return (
-    <View style={styles.gap}>
-      <ChipGroup>
-        {EQUIPMENT.map((e) => (
-          <Chip
-            key={e}
-            label={EQUIPMENT_LABELS[e]}
-            selected={draft.profile.equipment.includes(e)}
-            onPress={() => setProfile(setDraft, (p) => ({ ...p, equipment: toggle(p.equipment, e) }))}
-          />
-        ))}
-      </ChipGroup>
-      <InfoNote text={t('onboarding:equipment.note')} />
-    </View>
-  );
-}
-
 export function PantryStep({ draft, setDraft }: StepProps) {
   const { t } = useT();
   const setQty = (id: string, qty: number | null | undefined) =>
@@ -464,9 +471,15 @@ export function PantryStep({ draft, setDraft }: StepProps) {
 }
 
 export function NotificationsStep({ draft, setDraft }: StepProps) {
+  const { t } = useT();
   const n = draft.notifications;
   const set = (patch: Partial<NotificationSettings>) => setDraft((d) => ({ ...d, notifications: { ...d.notifications, ...patch } }));
-  return <NotificationSettingsEditor settings={n} onChange={set} mealTypes={draft.profile.mealTypes} />;
+  return (
+    <View style={styles.gap}>
+      <NotificationSettingsEditor settings={n} onChange={set} mealTypes={draft.profile.mealTypes} />
+      <InfoNote text={t('onboarding:notifications.later')} />
+    </View>
+  );
 }
 
 export function NotificationSettingsEditor({

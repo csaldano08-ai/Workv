@@ -7,7 +7,9 @@ import { illo } from '../illustrations/palette';
 import { MinaMascot } from '../mascot/Mina';
 import { Text } from '../Text';
 import { useReducedMotion } from '../useReducedMotion';
-import { minLoaderMs, setLoaderHandler, type LoaderText } from './loaderBus';
+import { t as translate } from '../../i18n';
+import { toast } from '../toast';
+import { LoaderTimeoutError, loaderDoneMs, setLoaderHandler, withTimeout, type LoaderText } from './loaderBus';
 
 const native = Platform.OS !== 'web';
 const STAGE = 280;
@@ -61,7 +63,6 @@ export function LoaderHost() {
   useEffect(() => {
     const loops: Animated.CompositeAnimation[] = [];
     setLoaderHandler(async (t, task) => {
-      const started = Date.now();
       const r = reducedRef.current;
       v.gather.setValue(0);
       v.spin.setValue(0);
@@ -76,15 +77,18 @@ export function LoaderHost() {
       }
       await wait(60); // lascia disegnare il primo fotogramma prima del lavoro
       try {
-        const result = await task();
-        const left = minLoaderMs(r) - (Date.now() - started);
-        if (left > 0) await wait(left);
+        // nessuna durata minima: il caricamento dura quanto il lavoro; se si blocca, si chiude con un avviso
+        const result = await withTimeout(task).catch((e: unknown) => {
+          if (e instanceof LoaderTimeoutError) toast(translate('ui:loader.timeout'), 'warning');
+          throw e;
+        });
         // gli ingredienti si stringono a vortice e finiscono nella ciotola; Mina Chef fa l'occhiolino
+        const done = loaderDoneMs(r);
         setGathering(true);
         await new Promise<void>((res) =>
           Animated.sequence([
-            Animated.timing(v.gather, { toValue: 1, duration: r ? 1 : 650, easing: Easing.in(Easing.cubic), useNativeDriver: native }),
-            Animated.delay(r ? 250 : 900),
+            Animated.timing(v.gather, { toValue: 1, duration: done.gather, easing: Easing.in(Easing.cubic), useNativeDriver: native }),
+            Animated.delay(done.hold),
           ]).start(() => res()),
         );
         return result;

@@ -1,6 +1,12 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { goBack } from '../../src/features/navigation';
 import { useState } from 'react';
+import { prioritiesOf } from '../../src/core/domain/profile';
+import type { UserProfile } from '../../src/core/domain/types';
+import type { ReplanMode } from '../../src/features/app/SpesoraService';
+import { useActionSheet } from '../../src/ui/ActionSheet';
+import { LOADER_TEXT, withLoader } from '../../src/ui/loader/loaderBus';
+import { toast } from '../../src/ui/toast';
 import { DEFAULT_NOTIFICATION_SETTINGS } from '../../src/core/notifications/schedule';
 import { useApp } from '../../src/features/app/AppProvider';
 import type { OnboardingDraft } from '../../src/features/onboarding/draft';
@@ -16,30 +22,52 @@ export default function EditPreference() {
   const { section } = useLocalSearchParams<{ section: string }>();
   const { snapshot, run } = useApp();
   const { t } = useT();
+  const sheet = useActionSheet();
   const def = STEPS.find((s) => s.id === section && s.editable);
+  // le priorità dei profili precedenti arrivano già dedotte dalle risposte di prima (stile della settimana, obiettivo)
   const [draft, setDraft] = useState<OnboardingDraft | null>(() =>
     snapshot?.profile
-      ? { profile: snapshot.profile, shoppingFrequency: snapshot.profile.shoppingDays.length, pantry: {}, notifications: snapshot.notificationSettings ?? DEFAULT_NOTIFICATION_SETTINGS }
+      ? {
+          profile: section === 'priorita' ? { ...snapshot.profile, priorities: prioritiesOf(snapshot.profile) } : snapshot.profile,
+          shoppingFrequency: snapshot.profile.shoppingDays.length,
+          pantry: {},
+          notifications: snapshot.notificationSettings ?? DEFAULT_NOTIFICATION_SETTINGS,
+        }
       : null,
   );
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   if (!def || !draft) return <Screen edges={['bottom']}>{null}</Screen>;
 
-  const save = async () => {
+  const apply = async (mode: ReplanMode) => {
+    setBusy(true);
+    const work = () => run((s, today) => s.updateProfile(draft.profile, today, mode));
+    const replaced = mode === 'all' ? await withLoader(LOADER_TEXT.regenerate, work) : await work();
+    setBusy(false);
+    if (replaced === undefined) return; // errore già mostrato, le risposte restano sullo schermo
+    if (mode === 'all') toast(t('profile:edit.replanned'));
+    else if (replaced > 0) toast(t('profile:edit.savedReplaced', { count: replaced }));
+    else toast(t('profile:edit.saved'));
+    goBack('/impostazioni');
+  };
+
+  const save = () => {
     const problem = def.validate?.(draft) ?? null;
     if (problem) return setError(problem);
-    setBusy(true);
-    const ok = await run(async (s, today) => {
-      await s.updateProfile(draft.profile, today);
-      return true;
-    });
-    setBusy(false);
-    if (ok) goBack('/impostazioni');
+    // cambia solo l'orario dei pasti (o niente): si salva senza toccare le ricette della settimana
+    if (!snapshot?.profile || !plansDiffer(snapshot.profile, draft.profile)) return void apply('incompatible');
+    sheet.open(
+      t('profile:replan.title'),
+      [
+        { label: t('profile:replan.all'), onPress: () => void apply('all') },
+        { label: t('profile:replan.keep'), onPress: () => void apply('incompatible') },
+      ],
+      t('profile:replan.text'),
+    );
   };
 
   return (
-    <Screen edges={['bottom']} footer={<Button label={t('profile:edit.save')} onPress={() => void save()} loading={busy} />}>
+    <Screen edges={['bottom']} footer={<Button label={t('profile:edit.save')} onPress={save} loading={busy} />}>
       <Stack.Screen options={{ title: t('profile:edit.title') }} />
       <Text variant="title">{def.title}</Text>
       {def.subtitle ? (
@@ -55,6 +83,13 @@ export default function EditPreference() {
         }}
       />
       {error ? <Notice tone="warning" text={error} /> : null}
+      {sheet.element}
     </Screen>
   );
+}
+
+/** Le risposte cambiano la scelta delle ricette? (gli orari dei pasti da soli no) */
+function plansDiffer(a: UserProfile, b: UserProfile): boolean {
+  const strip = (p: UserProfile) => ({ ...p, days: p.days.map((d) => d.maxMinutes) });
+  return JSON.stringify(strip(a)) !== JSON.stringify(strip(b));
 }

@@ -5,19 +5,17 @@ import {
   BudgetStep,
   DietStep,
   DislikeStep,
-  EquipmentStep,
-  FrequencyStep,
   LanguageStep,
   MealsStep,
   NotificationsStep,
   PantryStep,
   PeopleStep,
-  ShoppingDaysStep,
   TimeStep,
   TimesStep,
   type StepProps,
 } from './steps';
 import { PortionProfileStep, QuantitiesStep, TastesStep } from './stepsPersonal';
+import { BudgetQuickStep, CuisineStep, KitchenStep, PrioritiesStep, ShoppingStep, validateCuisines } from './stepsV2';
 import type { MinaPose } from '../../ui/mascot/Mina';
 import { t } from '../../i18n';
 
@@ -38,6 +36,8 @@ export interface StepDef {
   react?: (d: OnboardingDraft) => { pose: MinaPose; tip: string } | null;
   /** Funzione di personalizzazione avanzata (Mina Plus in futuro; oggi disponibile a tutti). */
   premium?: boolean;
+  /** Fa parte del questionario iniziale (predefinito: sì). I passi con `false` si trovano solo nel Profilo. */
+  onboarding?: boolean;
 }
 
 export const STEPS: StepDef[] = [
@@ -114,52 +114,35 @@ export const STEPS: StepDef[] = [
     react: (d) => (d.profile.dislikedIngredientIds.length > 0 ? { pose: 'happy', tip: t('onboarding:dislikes.react') } : null),
   },
   {
-    id: 'porzioni',
+    id: 'cucine',
     get title() {
-      return t('onboarding:portions.title');
+      return t('onboarding:cuisines.title');
     },
     get subtitle() {
-      return t('onboarding:portions.subtitle');
+      return t('onboarding:cuisines.subtitle');
     },
-    Component: PortionProfileStep,
+    Component: CuisineStep,
     editable: true,
-    premium: true,
-    get tip() {
-      return t('onboarding:portions.tip');
-    },
+    validate: validateCuisines,
+    react: (d) => (d.profile.cuisines.length > 0 ? { pose: 'happy', tip: t('onboarding:cuisines.react') } : null),
   },
   {
-    id: 'quantita',
+    id: 'priorita',
     get title() {
-      return t('onboarding:quantities.title');
+      return t('onboarding:priorities.title');
     },
     get subtitle() {
-      return t('onboarding:quantities.subtitle');
+      return t('onboarding:priorities.subtitle');
     },
-    Component: QuantitiesStep,
-    editable: true,
-    premium: true,
-    pose: 'cooking',
-    get tip() {
-      return t('onboarding:quantities.tip');
-    },
-  },
-  {
-    id: 'gusti',
-    get title() {
-      return t('onboarding:tastes.title');
-    },
-    get subtitle() {
-      return t('onboarding:tastes.subtitle');
-    },
-    Component: TastesStep,
+    Component: PrioritiesStep,
     optional: true,
     editable: true,
-    premium: true,
-    pose: 'thinking',
-    get tip() {
-      return t('onboarding:tastes.tip');
-    },
+    react: (d) =>
+      d.profile.priorities.primary === 'risparmio'
+        ? { pose: 'savings', tip: t('onboarding:budget.react') }
+        : d.profile.priorities.primary === 'velocita'
+          ? { pose: 'happy', tip: t('onboarding:time.react') }
+          : null,
   },
   {
     id: 'tempo',
@@ -171,62 +154,45 @@ export const STEPS: StepDef[] = [
     },
     Component: TimeStep,
     editable: true,
+    react: (d) => (d.profile.days[0].maxMinutes <= 30 ? { pose: 'happy', tip: t('onboarding:time.react') } : null),
   },
   {
-    id: 'orari',
+    id: 'cucina',
     get title() {
-      return t('onboarding:times.title');
+      return t('onboarding:kitchen.title');
     },
     get subtitle() {
-      return t('onboarding:times.subtitle');
+      return t('onboarding:kitchen.subtitle');
     },
-    Component: TimesStep,
+    Component: KitchenStep,
     editable: true,
+    validate: (d) => (d.profile.equipment.length === 0 ? t('onboarding:equipment.invalid') : null),
   },
   {
-    id: 'frequenza',
+    id: 'spesa',
     get title() {
-      return t('onboarding:frequency.title');
-    },
-    Component: FrequencyStep,
-  },
-  {
-    id: 'giorni-spesa',
-    get title() {
-      return t('onboarding:shoppingDays.title');
+      return t('onboarding:shopping.title');
     },
     pose: 'shopping',
     get tip() {
       return t('onboarding:shoppingDays.tip');
     },
-    Component: ShoppingDaysStep,
+    Component: ShoppingStep,
     editable: true,
     validate: (d) => (d.profile.shoppingDays.length === 0 ? t('onboarding:shoppingDays.invalid') : null),
   },
   {
     id: 'budget',
     get title() {
-      return t('onboarding:budget.title');
+      return t('onboarding:budget.quickTitle');
     },
     get subtitle() {
-      return t('onboarding:budget.subtitle');
+      return t('onboarding:budget.quickSubtitle');
     },
-    Component: BudgetStep,
-    editable: true,
-    premium: true,
+    Component: BudgetQuickStep,
+    optional: true,
     pose: 'savings',
-    get tip() {
-      return t('onboarding:budget.tip');
-    },
-  },
-  {
-    id: 'strumenti',
-    get title() {
-      return t('onboarding:equipment.title');
-    },
-    Component: EquipmentStep,
-    editable: true,
-    validate: (d) => (d.profile.equipment.length === 0 ? t('onboarding:equipment.invalid') : null),
+    react: (d) => (d.profile.budget.amountCents !== null ? { pose: 'savings', tip: t('onboarding:budget.react') } : null),
   },
   {
     id: 'dispensa',
@@ -253,6 +219,89 @@ export const STEPS: StepDef[] = [
       return t('onboarding:notifications.tip');
     },
   },
+  {
+    id: 'porzioni',
+    get title() {
+      return t('onboarding:portions.title');
+    },
+    get subtitle() {
+      return t('onboarding:portions.subtitle');
+    },
+    Component: PortionProfileStep,
+    editable: true,
+    premium: true,
+    get tip() {
+      return t('onboarding:portions.tip');
+    },
+    onboarding: false,
+  },
+  {
+    id: 'quantita',
+    get title() {
+      return t('onboarding:quantities.title');
+    },
+    get subtitle() {
+      return t('onboarding:quantities.subtitle');
+    },
+    Component: QuantitiesStep,
+    editable: true,
+    premium: true,
+    pose: 'cooking',
+    get tip() {
+      return t('onboarding:quantities.tip');
+    },
+    onboarding: false,
+  },
+  {
+    id: 'gusti',
+    get title() {
+      return t('onboarding:tastes.title');
+    },
+    get subtitle() {
+      return t('onboarding:tastes.subtitle');
+    },
+    Component: TastesStep,
+    optional: true,
+    editable: true,
+    premium: true,
+    pose: 'thinking',
+    get tip() {
+      return t('onboarding:tastes.tip');
+    },
+    onboarding: false,
+  },
+  {
+    id: 'orari',
+    get title() {
+      return t('onboarding:times.title');
+    },
+    get subtitle() {
+      return t('onboarding:times.subtitle');
+    },
+    Component: TimesStep,
+    editable: true,
+    onboarding: false,
+  },
+  {
+    id: 'budget-dettagli',
+    get title() {
+      return t('onboarding:budget.title');
+    },
+    get subtitle() {
+      return t('onboarding:budget.subtitle');
+    },
+    Component: BudgetStep,
+    editable: true,
+    premium: true,
+    pose: 'savings',
+    get tip() {
+      return t('onboarding:budget.tip');
+    },
+    onboarding: false,
+  },
 ];
 
-export const PREVIEW_STEP = STEPS.length;
+/** Passi del questionario iniziale, nell'ordine; gli altri si modificano solo dal Profilo. */
+export const ONBOARDING_STEPS: StepDef[] = STEPS.filter((s) => s.onboarding !== false);
+
+export const PREVIEW_STEP = ONBOARDING_STEPS.length;

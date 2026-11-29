@@ -80,7 +80,7 @@ export default function Shopping() {
       <ScreenTitle
         title={t('shopping:title')}
         subtitle={subtitle}
-        right={current && !complete ? <MinaMascot pose="shopping" size={64} animated glance={checkedCount} style={styles.titleMina} /> : undefined}
+        right={current && !complete ? <MinaMascot pose="shopping" size={64} animated style={styles.titleMina} /> : undefined}
       />
       {trips.length === 0 ? (
         <View style={styles.empty}>

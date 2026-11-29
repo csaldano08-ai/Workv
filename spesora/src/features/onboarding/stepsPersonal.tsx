@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { LIKE_LABELS, WEEK_STYLE_LABELS } from '../../core/domain/classify';
+import { LIKE_LABELS } from '../../core/domain/classify';
 import { suggestedPortions } from '../../core/domain/portions';
-import { APPETITES, GENDERS, LIFESTYLES, LIKES, MEAL_GOALS, PROTEIN_SIZES, WEEK_STYLES, type PortionProfile, type UserProfile } from '../../core/domain/types';
+import { APPETITES, GENDERS, LIFESTYLES, LIKES, PROTEIN_SIZES, type PortionProfile, type UserProfile } from '../../core/domain/types';
 import { space } from '../../theme/tokens';
 import { Chip, ChipGroup } from '../../ui/Chip';
 import { InfoNote, InfoToggle } from '../../ui/mina/kit';
@@ -23,9 +23,8 @@ i18n.on('languageChanged', () => {
   PORTIONS_NOTE = portionsNote();
 });
 
-const APPETITE_LABELS = lazyLabels(APPETITES, (k) => `onboarding:appetite.${k}`);
+export const APPETITE_LABELS = lazyLabels(APPETITES, (k) => `onboarding:appetite.${k}`);
 const LIFESTYLE_LABELS = lazyLabels(LIFESTYLES, (k) => `onboarding:lifestyle.${k}`);
-const GOAL_LABELS = lazyLabels(MEAL_GOALS, (k) => `onboarding:goal.${k}`);
 const GENDER_LABELS = lazyLabels(GENDERS, (k) => `onboarding:gender.${k}`);
 export const PROTEIN_LABELS = lazyLabels(PROTEIN_SIZES, (k) => `onboarding:protein.${k}`);
 
@@ -61,12 +60,6 @@ export function PortionProfileStep({ draft, setDraft }: StepProps) {
       <ChipGroup>
         {LIFESTYLES.map((l) => (
           <Chip key={l} label={LIFESTYLE_LABELS[l]} selected={p.lifestyle === l} onPress={() => apply({ lifestyle: l })} />
-        ))}
-      </ChipGroup>
-      <SectionTitle>{t('onboarding:portions.goal')}</SectionTitle>
-      <ChipGroup>
-        {MEAL_GOALS.map((g) => (
-          <Chip key={g} label={GOAL_LABELS[g]} selected={p.goal === g} onPress={() => apply({ goal: g })} />
         ))}
       </ChipGroup>
       <SectionTitle>{t('onboarding:portions.gender')}</SectionTitle>
@@ -121,13 +114,7 @@ export function TastesStep({ draft, setDraft }: StepProps) {
           <Chip key={l} tone="peach" label={LIKE_LABELS[l]} selected={tastes.likes.includes(l)} onPress={() => setTastes(setDraft, (c) => ({ ...c, likes: toggle(c.likes, l) }))} />
         ))}
       </ChipGroup>
-      <SectionTitle>{t('onboarding:tastes.week')}</SectionTitle>
-      <ChipGroup>
-        {WEEK_STYLES.map((w) => (
-          <Chip key={w} label={WEEK_STYLE_LABELS[w]} selected={tastes.weekStyles.includes(w)} onPress={() => setTastes(setDraft, (c) => ({ ...c, weekStyles: toggle(c.weekStyles, w) }))} />
-        ))}
-      </ChipGroup>
-      <InfoToggle label={t('onboarding:tastes.howLabel')} text={t('onboarding:tastes.howText', { style: WEEK_STYLE_LABELS.economica })} />
+      <InfoToggle label={t('onboarding:tastes.howLabel')} text={t('onboarding:tastes.howTextV2')} />
     </View>
   );
 }

@@ -45,6 +45,7 @@
   "replace.none": "No alternatives match your preferences for this meal.",
   "replace.choose_one": "Choose {recipe}, {count} minute",
   "replace.choose_other": "Choose {recipe}, {count} minutes",
+  "replace.done": "Recipe replaced",
   "move.locked": "This meal can't be moved anymore.",
   "move.intro": "Choose which {meal} to swap with “{recipe}”. Your shopping list updates by itself.",
   "move.none": "No other meals of this type to swap.",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bloomPts, ease, rectD, seg, smoothD, spring, superPts, wobble } from '../ui/motion/shapes';
-import { LOADER_TEXT, minLoaderMs, setLoaderHandler, withLoader } from '../ui/loader/loaderBus';
+import { LOADER_TEXT, LoaderTimeoutError, loaderDoneMs, setLoaderHandler, withLoader, withTimeout } from '../ui/loader/loaderBus';
 import { onReplayIntro, replayIntro } from '../features/intro/introBus';
 
 describe('Motore delle animazioni illustrate', () => {
@@ -49,13 +49,21 @@ describe('Caricamento illustrato', () => {
       return task();
     });
     await expect(withLoader(LOADER_TEXT.firstWeek, async () => 'ok')).resolves.toBe('ok');
-    expect(seen).toEqual(['Preparo la tua settimana']);
+    expect(seen).toEqual(['Sto organizzando la tua settimana…']);
     setLoaderHandler(null);
   });
 
-  it('dura abbastanza da leggersi, meno con "Riduci movimento"', () => {
-    expect(minLoaderMs(false)).toBeGreaterThan(minLoaderMs(true));
-    expect(minLoaderMs(false)).toBeLessThanOrEqual(2000);
+  it('non aggiunge attese: solo un breve momento finale, più breve con "Riduci movimento"', () => {
+    const full = loaderDoneMs(false);
+    const reduced = loaderDoneMs(true);
+    expect(full.gather + full.hold).toBeLessThanOrEqual(1000);
+    expect(reduced.gather + reduced.hold).toBeLessThan(full.gather + full.hold);
+  });
+
+  it('non resta aperto all\'infinito: un lavoro bloccato finisce in errore', async () => {
+    await expect(withTimeout(() => new Promise(() => undefined), 30)).rejects.toBeInstanceOf(LoaderTimeoutError);
+    await expect(withTimeout(async () => 7, 30)).resolves.toBe(7);
+    await expect(withTimeout(async () => Promise.reject(new Error('x')), 30)).rejects.toThrow('x');
   });
 
   it('"Rivedi l\'animazione iniziale" avvisa chi ascolta', () => {

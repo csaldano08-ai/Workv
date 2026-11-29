@@ -42,7 +42,11 @@
   "wipe.no": "No",
   "wipe.confirm": "Delete everything",
   "edit.title": "Edit",
-  "edit.save": "Save and update the calendar",
+  "edit.save": "Save",
+  "edit.saved": "Preferences saved",
+  "edit.savedReplaced_one": "Preferences saved: {count} meal that no longer fit was replaced",
+  "edit.savedReplaced_other": "Preferences saved: {count} meals that no longer fit were replaced",
+  "edit.replanned": "Week and shopping list updated",
   "notifications.granted": "Permission granted: reminders are scheduled on this iPhone.",
   "notifications.denied": "Permission denied: Mina still works, just without alerts. You can turn them back on in iOS Settings.",
   "notifications.undetermined": "You haven’t allowed notifications yet.",
@@ -107,5 +111,9 @@
   "mina.pose.cooking": "Mina Chef: spoon",
   "mina.pose.serving": "Mina Chef: serving",
   "mina.pose.checklist": "Mina Chef: checklist",
-  "mina.pose.trasformazione": "Transformation into Mina Chef"
+  "mina.pose.trasformazione": "Transformation into Mina Chef",
+  "replan.title": "Shall I update your upcoming meals?",
+  "replan.text": "Recipes you picked, meals already cooked and shopping already done stay as they are.",
+  "replan.all": "Yes, update upcoming meals",
+  "replan.keep": "No, keep current meals (I'll only change those that no longer fit)"
 }

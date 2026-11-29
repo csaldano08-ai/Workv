@@ -45,6 +45,7 @@
   "replace.none": "Nessuna alternativa compatibile con le tue preferenze per questo pasto.",
   "replace.choose_one": "Scegli {recipe}, {count} minuto",
   "replace.choose_other": "Scegli {recipe}, {count} minuti",
+  "replace.done": "Ricetta sostituita",
   "move.locked": "Questo pasto non può più essere spostato.",
   "move.intro": "Scegli con quale {meal} scambiare “{recipe}”. La lista della spesa si aggiorna da sola.",
   "move.none": "Non ci sono altri pasti di questo tipo da scambiare.",

@@ -45,6 +45,7 @@
   "replace.none": "Keine Alternative passt zu deinen Vorlieben für diese Mahlzeit.",
   "replace.choose_one": "{recipe} wählen, {count} Minute",
   "replace.choose_other": "{recipe} wählen, {count} Minuten",
+  "replace.done": "Rezept ersetzt",
   "move.locked": "Diese Mahlzeit kann nicht mehr verschoben werden.",
   "move.intro": "Wähle, mit welchem {meal} du „{recipe}“ tauschst. Die Einkaufsliste passt sich von selbst an.",
   "move.none": "Keine anderen Mahlzeiten dieser Art zum Tauschen.",
