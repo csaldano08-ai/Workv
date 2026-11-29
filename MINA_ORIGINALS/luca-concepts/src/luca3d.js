@@ -186,7 +186,7 @@ export function buildLuca3D({ pose = 'stand', expr = 'neutra', yaw = 0, pack = t
   for (let i = 0; i < hp.count; i++) {
     const y = hp.getY(i);
     const t = Math.pow(Math.max(0, -y), 1.5);
-    hp.setXYZ(i, hp.getX(i) * (1 - 0.3 * t) * 12.6, y * 15.4, hp.getZ(i) * (1 - 0.2 * t) * 13.4);
+    hp.setXYZ(i, hp.getX(i) * (1 - 0.12 * t) * 12.6, y * (y < 0 ? 13.4 : 15.4), hp.getZ(i) * (1 - 0.1 * t) * 13.4);
   }
   hg.computeVertexNormals();
   const skull = new THREE.Mesh(hg, mat(PAL.skin));
@@ -263,7 +263,7 @@ export function buildLuca3D({ pose = 'stand', expr = 'neutra', yaw = 0, pack = t
   // bocca
   const mo = ex.mouth;
   const mouth = new THREE.Group();
-  mouth.position.set(mo.skew * 0.6, 4.6, 12.15);
+  mouth.position.set(mo.skew * 0.6, 4.6, 11.9);
   mouth.rotation.z = deg(mo.skew * -9);
   H.add(mouth);
   if (mo.open > 0.12) {

@@ -55,6 +55,38 @@ function trace(ctx, s) {
   }
 }
 
+/** Sagoma unica e liscia che avvolge più ellissi (inviluppo convesso): niente rientranze tra cranio e mandibola. */
+function hullOf(ells, n = 40) {
+  const pts = [];
+  for (const e of ells) {
+    const c = Math.cos(e.rot || 0);
+    const s = Math.sin(e.rot || 0);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const x = Math.cos(a) * e.rx;
+      const y = Math.sin(a) * e.ry;
+      pts.push([e.x + x * c - y * s, e.y + x * s + y * c]);
+    }
+  }
+  return hullPts(pts);
+}
+
+function hullPts(pts) {
+  pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [];
+  for (const q of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop();
+    lower.push(q);
+  }
+  const upper = [];
+  for (const q of pts.reverse()) {
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop();
+    upper.push(q);
+  }
+  return { t: 'poly', pts: [...lower.slice(0, -1), ...upper.slice(0, -1)], tension: 1 };
+}
+
 function smooth(ctx, pts, tension = 1) {
   const n = pts.length;
   ctx.beginPath();
@@ -511,15 +543,28 @@ export function drawLuca(R, opts) {
   const hairFront = hair.filter((b) => b.z >= headZ + 2);
   const ears = [P.ell(H, [12.4, 11.6, -0.6], [1.9, 3.5, 2.7]), P.ell(H, [-12.4, 11.6, -0.6], [1.9, 3.5, 2.7])];
   const skull = P.ell(H, [0, 13.5, 0.5], [12.6, 13.2, 13.6]);
-  const jaw = P.ell(H, [0, 5.2, 2.4], [9.3, 9.4, 10.6]);
+  // Testa a uovo in un pezzo unico (la stessa forma del concept 3D): sfera che si restringe piano verso il mento.
+  const headPts = [];
+  for (let i = 1; i < 22; i++) {
+    const v = (i / 22) * Math.PI;
+    const sy = Math.cos(v);
+    const t = Math.pow(Math.max(0, -sy), 1.5);
+    for (let j = 0; j < 36; j++) {
+      const u = (j / 36) * Math.PI * 2;
+      const sx = Math.sin(v) * Math.cos(u);
+      const sz = Math.sin(v) * Math.sin(u);
+      headPts.push(P.pt(H, [sx * (1 - 0.12 * t) * 12.6, 11.2 + sy * (sy < 0 ? 13.4 : 15.4), 1 + sz * (1 - 0.1 * t) * 13.4]).slice(0, 2));
+    }
+  }
+  const headShape = hullPts(headPts);
   const nose = P.ell(H, [0, 9.2, 13.9], [1.8, 2.2, 2.6]);
   add(Math.max(torsoZ + 1, headZ + 4), () => {
     const hairOpts = { shadeColor: PAL.hairDark, lightColor: PAL.hairLight };
     if (hairBack.length) G(hairBack, PAL.hair, hairOpts);
     const farEars = ears.filter((e) => e.z < headZ + 2);
     const nearEars = ears.filter((e) => e.z >= headZ + 2);
-    G([...farEars, skull, jaw, nose], PAL.skin, { shadeColor: PAL.skinShade, lightColor: PAL.skinLight });
-    drawFace(R, P, H, ex, [skull, jaw, nose]);
+    G([...farEars, headShape, nose], PAL.skin, { shadeColor: PAL.skinShade, lightColor: PAL.skinLight });
+    drawFace(R, P, H, ex, [headShape, nose]);
     if (hairFront.length) G(hairFront, PAL.hair, { ...hairOpts, contact: style.contact ? undefined : false });
     if (nearEars.length) G(nearEars, PAL.skin, { shadeColor: PAL.skinShade, shadeScale: 0.4 });
     if (ex.mark === '?' && opts.mark !== false) {
@@ -549,7 +594,15 @@ function drawFace(R, P, H, ex, headShapes) {
   ctx.save();
   // tutto il volto resta dentro la sagoma della testa
   ctx.beginPath();
-  for (const s of headShapes) ctx.ellipse(s.x, s.y, s.rx, s.ry, s.rot || 0, 0, Math.PI * 2);
+  for (const s of headShapes) {
+    if (s.t === 'poly') {
+      s.pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+      ctx.closePath();
+    } else {
+      ctx.moveTo(s.x + s.rx * Math.cos(s.rot || 0), s.y + s.rx * Math.sin(s.rot || 0));
+      ctx.ellipse(s.x, s.y, s.rx, s.ry, s.rot || 0, 0, Math.PI * 2);
+    }
+  }
   ctx.clip();
   const frame = (local, normal, fn) => {
     const n = V(normal[0], normal[1], normal[2]).normalize().transformDirection(m);
@@ -669,16 +722,16 @@ function drawFace(R, P, H, ex, headShapes) {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     if (mo.open > 0.12) {
-      ctx.beginPath();
-      ctx.moveTo(-w, -lift * 0.6);
-      ctx.quadraticCurveTo(0, -lift * 0.6 + (mo.curve > 0 ? 0.6 : -0.4), w, -lift * 0.6 + mo.skew);
-      ctx.quadraticCurveTo(w * 0.72, mo.open * 4.6, 0, mo.open * 4.9);
-      ctx.quadraticCurveTo(-w * 0.72, mo.open * 4.6, -w, -lift * 0.6);
-      ctx.closePath();
+      const lips = new Path2D();
+      lips.moveTo(-w, -lift * 0.6);
+      lips.quadraticCurveTo(0, -lift * 0.6 + (mo.curve > 0 ? 0.6 : -0.4), w, -lift * 0.6 + mo.skew);
+      lips.quadraticCurveTo(w * 0.72, mo.open * 4.6, 0, mo.open * 4.9);
+      lips.quadraticCurveTo(-w * 0.72, mo.open * 4.6, -w, -lift * 0.6);
+      lips.closePath();
       ctx.fillStyle = PAL.mouth;
-      ctx.fill();
+      ctx.fill(lips);
       ctx.save();
-      ctx.clip();
+      ctx.clip(lips);
       if (mo.curve > 0.5) {
         ctx.fillStyle = PAL.white;
         ctx.fillRect(-w, -lift * 0.6 - 0.2, w * 2, 1.25);
@@ -688,9 +741,10 @@ function drawFace(R, P, H, ex, headShapes) {
       ctx.ellipse(0, mo.open * 4.9, w * 0.6, mo.open * 1.9, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+      // il contorno segue la bocca, non la lingua
       ctx.strokeStyle = line;
       ctx.lineWidth = 0.6;
-      ctx.stroke();
+      ctx.stroke(lips);
     } else {
       ctx.strokeStyle = style.outline ? PAL.line : PAL.mouth;
       ctx.lineWidth = 0.85;
