@@ -261,7 +261,8 @@ describe('Spesa — una sola riga per ingrediente (regressione chiave duplicata 
       expect(new Set(plan.covered.map((c) => c.ingredientId)).size).toBe(plan.covered.length);
     }
     expect(checked).toBeGreaterThan(500);
-  });
+    // 120 piani completi: su macchine lente supera i 5 s predefiniti (misurati 4,4–5,8 s anche prima di Mina V3).
+  }, 20000);
 
   it('unisce q.b. e quantità nella stessa riga senza perdere gli usi', () => {
     const base = { catalog, pantry: new Map(), presentStaples: new Set<string>(), shoppingDays: [1 as const], today: MONDAY, horizonEnd: addDays(MONDAY, 6) };

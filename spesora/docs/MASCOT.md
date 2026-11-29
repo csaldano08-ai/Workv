@@ -1,5 +1,9 @@
 # Mina, la mascotte dell'app
 
+> **Mina V3 in approvazione.** Un prototipo 2D animabile (rig con braccia a curva, volto parametrico, libreria di
+> animazioni e macchina a stati) è nella pagina isolata `/mina-v3`: vedi [`mascotte-v3/`](mascotte-v3/README.md).
+> Finché non viene approvato, l'app continua a usare Mina C, descritta qui sotto.
+
 Mina è la borsetta della spesa dell'app, nella versione **concept C**, scelta e approvata a novembre 2026 (schede,
 rig e prove in [`proposte/concept/`](proposte/concept/README.md)). Sostituisce Mina 2.0 ovunque: schermate,
 animazioni, icone e splash.
