@@ -1,0 +1,142 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Nunito; src: url(fonts/Nunito_800ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: Nunito; src: url(fonts/Nunito_600SemiBold.ttf); font-weight: 600; }
+  body { margin: 0; background: #F6F1E9; font-family: Nunito, sans-serif; color: #26303B; }
+  #sheet { width: 1600px; height: 1040px; position: relative; overflow: hidden; }
+  h1 { position: absolute; left: 34px; top: 16px; margin: 0; font-size: 34px; font-weight: 800; color: #2E3A59; }
+  .sub { position: absolute; left: 36px; top: 62px; font-size: 16px; font-weight: 600; color: #6B7280; }
+  .chips { position: absolute; right: 34px; top: 26px; display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: #6B7280; }
+  .chips i { width: 26px; height: 26px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px #d8d2c8; }
+  .tile { position: absolute; background: #FFFDF9; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 #E7DFD2, 0 0 0 1px #EDE6DA; }
+  .tile canvas { display: block; }
+  .lab { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 14px; font-weight: 800; color: #2E3A59; }
+  .lab span { background: rgba(255,255,255,0.86); padding: 3px 12px; border-radius: 12px; }
+</style>
+<div id="sheet"></div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+import { PAL } from './src/model.js';
+import { makeRenderer, drawLuca } from './src/draw2d.js';
+import { sofa, apartmentBack, apartmentFront } from './src/env2d.js';
+
+const q = new URLSearchParams(location.search);
+const C = q.get('c') || 'A';
+const TITLES = {
+  A: ['Luca · Concept A', 'Cartoon 2D moderno, ombreggiatura cel-shaded, contorno sottile colorato'],
+  B: ['Luca · Concept B', 'Cartoon 2.5D: personaggio articolato a parti, luce morbida, ambientazione con profondità'],
+  C: ['Luca · Concept C', 'Cartoon 3D semplificato: forme geometriche morbide, materiali opachi'],
+};
+await Promise.all([document.fonts.load('800 20px Nunito'), document.fonts.load('600 20px Nunito')]);
+const sheet = document.getElementById('sheet');
+sheet.innerHTML = `<h1>${TITLES[C][0]}</h1><div class="sub">${TITLES[C][1]}</div>
+<div class="chips">${[PAL.hair, PAL.skin, PAL.hoodie, PAL.tee, PAL.pants, PAL.shoe, PAL.pack].map((c) => `<i style="background:${c}"></i>`).join('')}</div>`;
+
+const DPR = 2;
+function tile(x, y, w, h, label) {
+  const d = document.createElement('div');
+  d.className = 'tile';
+  d.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  const c = document.createElement('canvas');
+  d.appendChild(c);
+  if (label) d.insertAdjacentHTML('beforeend', `<div class="lab"><span>${label}</span></div>`);
+  sheet.appendChild(d);
+  return c;
+}
+
+const T = {
+  turn: { x: 34, y: 100, w: 800, h: 906 },
+  expr: [0, 1, 2, 3].map((i) => ({ x: 852 + i * 181, y: 100, w: 171, h: 226 })),
+  seated: { x: 852, y: 344, w: 352, h: 662 },
+  phone: { x: 1214, y: 344, w: 352, h: 662 },
+};
+const EXPR = [['neutra', 'Neutra'], ['stanca', 'Stanca'], ['confusa', 'Confusa'], ['felice', 'Felice']];
+const VIEWS = [[0, 'Fronte'], [-38, 'Tre quarti'], [-90, 'Profilo']];
+
+if (C === 'A' || C === 'B') {
+  const style = C === 'A' ? 'cel' : 'soft';
+  // viste
+  {
+    const t = T.turn;
+    const R = makeRenderer(tile(t.x, t.y, t.w, t.h), style, t.w, t.h, DPR);
+    const g = t.h - 84;
+    if (C === 'B') {
+      const grd = R.ctx.createLinearGradient(0, 0, 0, t.h);
+      grd.addColorStop(0, '#F3ECDF');
+      grd.addColorStop(0.78, '#E9DECB');
+      grd.addColorStop(0.8, '#DCCDB4');
+      grd.addColorStop(1, '#CDBB9E');
+      R.ctx.fillStyle = grd;
+      R.ctx.fillRect(0, 0, t.w, t.h);
+    } else {
+      R.ctx.fillStyle = '#E8EEF6';
+      R.ctx.beginPath();
+      R.ctx.roundRect(24, 60, t.w - 48, t.h - 118, 26);
+      R.ctx.fill();
+    }
+    VIEWS.forEach(([yaw, name], i) => {
+      const x = 140 + i * 260;
+      drawLuca(R, { x, groundY: g, yaw, pose: 'stand', expr: 'neutra', scale: 4.05 });
+      R.ctx.fillStyle = '#2E3A59';
+      R.ctx.font = '800 15px Nunito';
+      R.ctx.textAlign = 'center';
+      R.ctx.fillText(name, x, t.h - 28);
+    });
+  }
+  // espressioni
+  EXPR.forEach(([e, name], i) => {
+    const t = T.expr[i];
+    const R = makeRenderer(tile(t.x, t.y, t.w, t.h, name), style, t.w, t.h, DPR);
+    R.ctx.fillStyle = C === 'A' ? ['#E8EEF6', '#EDE9F5', '#FBEFD9', '#E9F3E5'][i] : '#EADFCB';
+    R.ctx.fillRect(0, 0, t.w, t.h);
+    if (C === 'B') {
+      const g = R.ctx.createRadialGradient(t.w * 0.3, t.h * 0.2, 10, t.w * 0.5, t.h * 0.5, t.h * 0.9);
+      g.addColorStop(0, 'rgba(255,236,200,0.9)');
+      g.addColorStop(1, 'rgba(200,170,130,0.5)');
+      R.ctx.fillStyle = g;
+      R.ctx.fillRect(0, 0, t.w, t.h);
+    }
+    const S = 4.3;
+    drawLuca(R, { x: t.w / 2 + 2, groundY: t.h * 0.47 + 163 * S, yaw: -14, pose: 'stand', expr: e, scale: S, groundShadow: false, pack: false, mark: false });
+  });
+  // seduto
+  {
+    const t = T.seated;
+    const R = makeRenderer(tile(t.x, t.y, t.w, t.h, 'Seduto'), style, t.w, t.h, DPR);
+    const S = 3.0;
+    const g = t.h - 110;
+    if (C === 'B') apartmentBack(R.ctx, t.w, t.h, g - 60, 'living');
+    else {
+      R.ctx.fillStyle = '#F4E9DA';
+      R.ctx.beginPath();
+      R.ctx.roundRect(18, 60, t.w - 36, t.h - 126, 24);
+      R.ctx.fill();
+    }
+    sofa(R.ctx, t.w / 2, g, S, C === 'A', 40);
+    drawLuca(R, { x: t.w / 2 - 14, groundY: g, yaw: 24, pose: 'seated', expr: 'stanca', scale: S, groundShadow: false });
+    if (C === 'B') apartmentFront(R.ctx, t.w, t.h, 'living');
+  }
+  // telefono
+  {
+    const t = T.phone;
+    const R = makeRenderer(tile(t.x, t.y, t.w, t.h, 'Con il telefono'), style, t.w, t.h, DPR);
+    const S = 3.05;
+    const g = t.h - 96;
+    if (C === 'B') apartmentBack(R.ctx, t.w, t.h, g - 60, 'kitchen');
+    else {
+      R.ctx.fillStyle = '#E9F3E5';
+      R.ctx.beginPath();
+      R.ctx.roundRect(18, 60, t.w - 36, t.h - 126, 24);
+      R.ctx.fill();
+    }
+    drawLuca(R, { x: t.w / 2 - 6, groundY: g, yaw: 30, pose: 'phone', expr: 'confusa', scale: S });
+    if (C === 'B') apartmentFront(R.ctx, t.w, t.h, 'kitchen');
+  }
+  window.READY = true;
+} else {
+  const { renderTiles } = await import('./src/sheet3d.js');
+  await renderTiles({ tile, T, EXPR, VIEWS, DPR });
+  window.READY = true;
+}
+</script>
