@@ -59,6 +59,7 @@
   "detail.reasons": "Why this recipe: {reasons}",
   "detail.repeat": "Add to another day",
   "detail.startCooking": "Start cooking",
+  "detail.unsuitable": "This meal no longer fits your preferences: {reasons}. Tap to change the recipe.",
   "tab.ingredients": "Ingredients",
   "tab.method": "Method",
   "tab.tips": "Tips",

@@ -45,10 +45,10 @@
   "edit.title": "Modifier",
   "edit.save": "Enregistrer",
   "edit.saved": "Préférences enregistrées",
-  "edit.savedReplaced_one": "Préférences enregistrées : {count} repas qui ne convenait plus a été remplacé",
-  "edit.savedReplaced_many": "Préférences enregistrées : {count} repas qui ne convenaient plus ont été remplacés",
-  "edit.savedReplaced_other": "Préférences enregistrées : {count} repas qui ne convenaient plus ont été remplacés",
   "edit.replanned": "Semaine et liste de courses mises à jour",
+  "edit.savedConflicts_one": "Préférences enregistrées. {count} repas ne convient plus : il est signalé dans Semaine",
+  "edit.savedConflicts_many": "Préférences enregistrées. {count} repas ne conviennent plus : ils sont signalés dans Semaine",
+  "edit.savedConflicts_other": "Préférences enregistrées. {count} repas ne conviennent plus : ils sont signalés dans Semaine",
   "notifications.granted": "Autorisation accordée : les rappels sont programmés sur cet iPhone.",
   "notifications.denied": "Autorisation refusée : Mina fonctionne quand même, mais sans alertes. Tu peux les réactiver dans les Réglages d’iOS.",
   "notifications.undetermined": "Tu n’as pas encore autorisé les notifications.",
@@ -114,8 +114,8 @@
   "mina.pose.serving": "Mina Chef : sert",
   "mina.pose.checklist": "Mina Chef : checklist",
   "mina.pose.trasformazione": "Transformation en Mina Chef",
-  "replan.title": "Je mets à jour les prochains repas ?",
-  "replan.text": "Les recettes que tu as choisies, les repas déjà cuisinés et les courses faites restent tels quels.",
-  "replan.all": "Oui, mets à jour les prochains repas",
-  "replan.keep": "Non, garde les repas actuels (je change seulement ceux qui ne conviennent plus)"
+  "replan.title": "Enregistrer les modifications ?",
+  "replan.text": "En mettant à jour, je recalcule les prochains repas et je garde les recettes que tu as choisies, si elles conviennent toujours. Sans mise à jour, le planning reste tel quel et je signale les repas qui ne conviennent plus. Les repas cuisinés et les courses déjà faites ne changent jamais.",
+  "replan.keep": "Enregistrer sans mettre à jour",
+  "replan.update": "Enregistrer et mettre à jour le planning"
 }

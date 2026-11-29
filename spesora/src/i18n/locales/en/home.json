@@ -59,5 +59,7 @@
   "hero.servings_one": "{count} serving",
   "hero.servings_other": "{count} servings",
   "tiles.shopList": "Shopping list",
-  "tiles.weekA11y": "Your week: open the calendar"
+  "tiles.weekA11y": "Your week: open the calendar",
+  "conflict": "The meal “{recipe}” ({meal}) no longer fits your preferences: {reasons}. Tap to change the recipe.",
+  "conflictHint": "Opens the meal actions"
 }

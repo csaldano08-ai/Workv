@@ -59,5 +59,7 @@
   "hero.servings_one": "{count} Portion",
   "hero.servings_other": "{count} Portionen",
   "tiles.shopList": "Einkaufsliste",
-  "tiles.weekA11y": "Deine Woche: Kalender öffnen"
+  "tiles.weekA11y": "Deine Woche: Kalender öffnen",
+  "conflict": "Die Mahlzeit „{recipe}“ ({meal}) passt nicht mehr zu deinen Vorlieben: {reasons}. Tippe, um das Rezept zu ändern.",
+  "conflictHint": "Öffnet die Aktionen der Mahlzeit"
 }

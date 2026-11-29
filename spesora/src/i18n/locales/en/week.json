@@ -26,6 +26,7 @@
   "meal.a11yStatus": "{meal} at {time}: {recipe}, {status}",
   "meal.hintDone": "Opens the recipe",
   "meal.hint": "Opens the recipe. Press and hold to change, move or mark the meal.",
+  "meal.unsuitable": "no longer fits",
   "actions.alreadyDone": "Meal already logged: ingredients weren't subtracted again.",
   "actions.shortfall": "Meal logged. Not in your pantry: {list}.",
   "actions.completed": "Meal done",
@@ -64,5 +65,9 @@
   "cheaper.apply_one": "Apply {count} swap",
   "cheaper.apply_other": "Apply {count} swaps",
   "cheaper.instead": "instead of {recipe}",
-  "cheaper.footnote": "Alternatives respect all your food exclusions, the time you have and the number of people."
+  "cheaper.footnote": "Alternatives respect all your food exclusions, the time you have and the number of people.",
+  "conflicts_one": "The meal “{recipe}” ({when}) no longer fits your preferences: {reasons}. Tap to change the recipe.",
+  "conflicts_other": "{count} meals no longer fit your preferences. The first is “{recipe}” ({when}): {reasons}. Tap to change the recipe.",
+  "conflictsHint": "Opens the meal",
+  "issueFix": "Opens the preference to change"
 }

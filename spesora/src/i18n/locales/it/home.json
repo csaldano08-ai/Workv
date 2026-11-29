@@ -59,5 +59,7 @@
   "hero.servings_one": "{count} porzione",
   "hero.servings_other": "{count} porzioni",
   "tiles.shopList": "Lista della spesa",
-  "tiles.weekA11y": "La tua settimana: apri il calendario"
+  "tiles.weekA11y": "La tua settimana: apri il calendario",
+  "conflict": "Il pasto «{recipe}» ({meal}) non è più adatto alle tue preferenze: {reasons}. Tocca per cambiare ricetta.",
+  "conflictHint": "Apre le azioni del pasto"
 }

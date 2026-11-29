@@ -28,6 +28,8 @@ import type { NotificationSettings } from '../../core/notifications/schedule';
 export interface StepProps {
   draft: OnboardingDraft;
   setDraft: (updater: (d: OnboardingDraft) => OnboardingDraft) => void;
+  /** Modifica dal Profilo: tutte le risposte sono già date (es. il tempo per cucinare). */
+  inProfile?: boolean;
 }
 
 const setProfile = (setDraft: StepProps['setDraft'], fn: (p: UserProfile) => UserProfile) =>

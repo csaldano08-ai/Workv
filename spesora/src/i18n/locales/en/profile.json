@@ -44,9 +44,9 @@
   "edit.title": "Edit",
   "edit.save": "Save",
   "edit.saved": "Preferences saved",
-  "edit.savedReplaced_one": "Preferences saved: {count} meal that no longer fit was replaced",
-  "edit.savedReplaced_other": "Preferences saved: {count} meals that no longer fit were replaced",
   "edit.replanned": "Week and shopping list updated",
+  "edit.savedConflicts_one": "Preferences saved. {count} meal no longer fits: it's flagged in Week",
+  "edit.savedConflicts_other": "Preferences saved. {count} meals no longer fit: they're flagged in Week",
   "notifications.granted": "Permission granted: reminders are scheduled on this iPhone.",
   "notifications.denied": "Permission denied: Mina still works, just without alerts. You can turn them back on in iOS Settings.",
   "notifications.undetermined": "You haven’t allowed notifications yet.",
@@ -112,8 +112,8 @@
   "mina.pose.serving": "Mina Chef: serving",
   "mina.pose.checklist": "Mina Chef: checklist",
   "mina.pose.trasformazione": "Transformation into Mina Chef",
-  "replan.title": "Shall I update your upcoming meals?",
-  "replan.text": "Recipes you picked, meals already cooked and shopping already done stay as they are.",
-  "replan.all": "Yes, update upcoming meals",
-  "replan.keep": "No, keep current meals (I'll only change those that no longer fit)"
+  "replan.title": "Save your changes?",
+  "replan.text": "If you update, I'll recalculate your upcoming meals and keep the recipes you picked, if they still fit. If you don't, the plan stays as it is and I'll flag the meals that no longer fit. Cooked meals and shopping already done never change.",
+  "replan.keep": "Save without updating",
+  "replan.update": "Save and update the plan"
 }

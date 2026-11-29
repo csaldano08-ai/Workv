@@ -289,15 +289,35 @@ const styles = StyleSheet.create({
 });
 
 /** Nota breve con icona (spiegazioni di una riga al posto dei paragrafi). `tone` warning = avviso da non perdere. */
-export function InfoNote({ text, tone = 'info' }: { text: string; tone?: 'info' | 'warning' }) {
+/** Nota breve. Con `onPress` si tocca per risolvere (es. aprire la preferenza da cambiare): stesso aspetto, ruolo di pulsante. */
+export function InfoNote({ text, tone = 'info', onPress, hint }: { text: string; tone?: 'info' | 'warning'; onPress?: () => void; hint?: string }) {
   const { t } = useT();
   const warn = tone === 'warning';
-  return (
-    <View style={[infoStyles.note, warn && infoStyles.noteWarn]} accessible accessibilityRole="text" accessibilityLabel={warn ? t('ui:a11y.warning', { text }) : text}>
+  const content = (
+    <>
       <Ionicons name={warn ? 'warning-outline' : 'information-circle-outline'} size={18} color={warn ? colors.peachInk : colors.inkSoft} style={infoStyles.icon} />
       <Text variant="small" color={warn ? colors.peachInk : colors.inkSoft} style={infoStyles.flex}>
         {text}
       </Text>
+    </>
+  );
+  const label = warn ? t('ui:a11y.warning', { text }) : text;
+  if (onPress) {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityHint={hint}
+        style={({ pressed }) => [infoStyles.note, warn && infoStyles.noteWarn, pressed && infoStyles.notePressed]}
+      >
+        {content}
+      </Pressable>
+    );
+  }
+  return (
+    <View style={[infoStyles.note, warn && infoStyles.noteWarn]} accessible accessibilityRole="text" accessibilityLabel={label}>
+      {content}
     </View>
   );
 }
@@ -342,6 +362,7 @@ const infoStyles = StyleSheet.create({
   flex: { flex: 1 },
   note: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   noteWarn: { backgroundColor: colors.peachSoft, borderRadius: radius.md, padding: space.md },
+  notePressed: { opacity: 0.7 },
   icon: { marginTop: 1 },
   toggleWrap: { gap: space.xs },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 32 },

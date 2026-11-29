@@ -34,9 +34,12 @@ function mainSlots(p: UserProfile): number {
   return p.mealTypes.filter((m) => CUISINE_MEALS.includes(m)).length * 7;
 }
 
-/** Cucine con ricette nel catalogo (le altre non compaiono) e ricette adatte alla scelta attuale. */
-export function cuisineChoice(p: UserProfile) {
-  const coverage = cuisineCoverage(p, catalogIndex);
+/**
+ * Cucine con ricette nel catalogo (le altre non compaiono) e ricette adatte alla scelta attuale. Nel Profilo contano
+ * solo le ricette che stanno nel giorno con più tempo: una cucina le cui ricette non stanno mai nel tempo non è adatta.
+ */
+export function cuisineChoice(p: UserProfile, inProfile = false) {
+  const coverage = cuisineCoverage(p, catalogIndex, inProfile ? Math.max(...p.days.map((d) => d.maxMinutes)) : Infinity);
   // una cucina senza ricette adatte a questo profilo non compare (resta visibile solo se era già scelta, per toglierla)
   const shown = CUISINE_FAMILIES.filter((c) => coverage[c].total > 0 && (coverage[c].compatible > 0 || p.cuisines.includes(c)));
   const chosen = p.cuisines.length === 0 ? shown : p.cuisines.filter((c) => shown.includes(c));
@@ -44,15 +47,15 @@ export function cuisineChoice(p: UserProfile) {
   return { coverage, shown, compatible, slots: mainSlots(p) };
 }
 
-export function validateCuisines(d: OnboardingDraft): string | null {
+export function validateCuisines(d: OnboardingDraft, inProfile = false): string | null {
   if (d.profile.cuisines.length === 0 || !d.profile.mealTypes.some((m) => CUISINE_MEALS.includes(m))) return null;
-  return cuisineChoice(d.profile).compatible === 0 ? translate('onboarding:cuisines.invalid') : null;
+  return cuisineChoice(d.profile, inProfile).compatible === 0 ? translate('onboarding:cuisines.invalid') : null;
 }
 
-export function CuisineStep({ draft, setDraft }: StepProps) {
+export function CuisineStep({ draft, setDraft, inProfile }: StepProps) {
   const { t } = useT();
   const p = draft.profile;
-  const { coverage, shown, compatible, slots } = cuisineChoice(p);
+  const { coverage, shown, compatible, slots } = cuisineChoice(p, inProfile);
   const onlyBreakfast = slots === 0;
   return (
     <View style={styles.gap}>
@@ -71,9 +74,14 @@ export function CuisineStep({ draft, setDraft }: StepProps) {
       </ChipGroup>
       {onlyBreakfast ? (
         <InfoNote text={t('onboarding:cuisines.noMain')} />
-      ) : p.cuisines.length > 0 && compatible > 0 && compatible < slots ? (
+      ) : p.cuisines.length === 0 ? (
+        // nessuna cucina scelta = predefinito esplicito: tutte le cucine con ricette adatte, mai un filtro vuoto
+        <Text variant="small" color={colors.inkSoft}>
+          {t('onboarding:cuisines.allAvailable', { count: compatible })}
+        </Text>
+      ) : compatible > 0 && compatible < slots ? (
         <InfoNote tone="warning" text={t('onboarding:cuisines.few', { count: compatible })} />
-      ) : p.cuisines.length > 0 && compatible > 0 ? (
+      ) : compatible > 0 ? (
         <Text variant="small" color={colors.inkSoft}>
           {t('onboarding:cuisines.available', { count: compatible })}
         </Text>

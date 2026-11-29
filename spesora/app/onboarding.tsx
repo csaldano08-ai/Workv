@@ -11,6 +11,7 @@ import { requestPermission } from '../src/core/notifications/NotificationSchedul
 import { catalogIndex, useApp } from '../src/features/app/AppProvider';
 import { PLAN_DAYS } from '../src/features/app/SpesoraService';
 import { newDraft, pantryItems, restoreDraft, type OnboardingDraft } from '../src/features/onboarding/draft';
+import { moveProgress, PREVIEW_ID, readProgress, resumeStep, type OnboardingProgress } from '../src/features/onboarding/progress';
 import { ONBOARDING_STEPS as STEPS, PREVIEW_STEP } from '../src/features/onboarding/registry';
 import { useT } from '../src/i18n';
 import { recipeName } from '../src/i18n/content';
@@ -28,7 +29,8 @@ import { Text } from '../src/ui/Text';
 
 /*
  * Questionario (telefoni 3 e 4 del riferimento) e anteprima del piano (telefono 5).
- * Percorso V2 (docs/personalizzazione/MAPPA_DOMANDE.md): 14 passi, 4 facoltativi, salvataggio a ogni modifica.
+ * Percorso V2 (docs/personalizzazione/MAPPA_DOMANDE.md): 14 passi, 5 facoltativi, salvataggio a ogni modifica.
+ * I progressi si salvano per id del passo e si riprendono anche dopo un aggiornamento dell'app (progress.ts).
  * La barra in alto ha un segmento per fase. Alla fine il caricamento con Mina Chef dura quanto il calcolo vero
  * del piano (nessuna attesa aggiunta), poi l'anteprima e l'abbonamento.
  */
@@ -41,6 +43,11 @@ const PHASES: string[][] = [
   ['dispensa', 'notifiche'],
 ];
 const BAR_SEGMENTS = PHASES.length + 1;
+
+/** I progressi si salvano per id del passo (mai solo per numero): vedi src/features/onboarding/progress.ts. */
+const STEP_IDS = STEPS.map((s) => s.id);
+const idAt = (index: number) => STEPS[index]?.id ?? PREVIEW_ID;
+const indexOf = (id: string) => (id === PREVIEW_ID ? PREVIEW_STEP : Math.max(0, STEP_IDS.indexOf(id)));
 
 function progressOf(stepId: string): { phase: number; within: number } {
   const phase = Math.max(0, PHASES.findIndex((p) => p.includes(stepId)));
@@ -67,7 +74,13 @@ export default function Onboarding() {
   const { snapshot, service, run } = useApp();
   const [initial] = useState(() => (snapshot?.onboarding && !snapshot.onboarding.completed ? snapshot.onboarding : null));
   const [draft, setDraftState] = useState<OnboardingDraft>(() => (initial ? restoreDraft(initial.draft) : newDraft()));
-  const [step, setStep] = useState(() => Math.min(Math.max(initial?.step ?? 0, 0), PREVIEW_STEP));
+  // ripresa: il passo salvato se esiste ancora, altrimenti il primo senza risposta (anche dopo un aggiornamento)
+  const [start] = useState<OnboardingProgress>(() => {
+    const saved = readProgress(initial, STEP_IDS[0]);
+    return { ...saved, current: resumeStep(saved, STEP_IDS) };
+  });
+  const [progress, setProgress] = useState(start);
+  const [step, setStep] = useState(() => indexOf(start.current));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // piano dell'anteprima, calcolato durante il caricamento (undefined = da calcolare all'apertura)
@@ -80,9 +93,9 @@ export default function Onboarding() {
 
   // Salvataggio progressivo: ogni modifica e ogni passo vengono memorizzati.
   useEffect(() => {
-    const handle = setTimeout(() => void service?.saveOnboardingStep(draft, step).catch(() => undefined), 250);
+    const handle = setTimeout(() => void service?.saveOnboardingStep(draft, step, progress).catch(() => undefined), 250);
     return () => clearTimeout(handle);
-  }, [draft, step, service]);
+  }, [draft, step, progress, service]);
 
   const def = STEPS[step];
   // direzione del passaggio: avanti il passo nuovo entra da destra, indietro da sinistra
@@ -95,8 +108,10 @@ export default function Onboarding() {
   const onTop = (e: LayoutChangeEvent) => setTopH(e.nativeEvent.layout.height);
   const go = (next: number) => {
     setError(null);
-    setDir(next >= step ? 'right' : 'left');
-    setStep(Math.max(0, Math.min(PREVIEW_STEP, next)));
+    const to = Math.max(0, Math.min(PREVIEW_STEP, next));
+    setDir(to >= step ? 'right' : 'left');
+    setProgress((p) => moveProgress(p, idAt(step), idAt(to), to > step));
+    setStep(to);
   };
   const back = () => {
     if (step > 0) go(step - 1);

@@ -67,5 +67,7 @@
   "hero.servings_many": "{count} portions",
   "hero.servings_other": "{count} portions",
   "tiles.shopList": "Liste de courses",
-  "tiles.weekA11y": "Ta semaine : ouvrir le calendrier"
+  "tiles.weekA11y": "Ta semaine : ouvrir le calendrier",
+  "conflict": "Le repas « {recipe} » ({meal}) ne correspond plus à tes préférences : {reasons}. Touche pour changer de recette.",
+  "conflictHint": "Ouvre les actions du repas"
 }

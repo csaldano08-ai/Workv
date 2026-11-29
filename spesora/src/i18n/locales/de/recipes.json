@@ -59,6 +59,7 @@
   "detail.reasons": "Warum dieses Rezept: {reasons}",
   "detail.repeat": "Zu einem anderen Tag hinzufügen",
   "detail.startCooking": "Jetzt kochen",
+  "detail.unsuitable": "Diese Mahlzeit passt nicht mehr zu deinen Vorlieben: {reasons}. Tippe, um das Rezept zu ändern.",
   "tab.ingredients": "Zutaten",
   "tab.method": "Zubereitung",
   "tab.tips": "Tipps",

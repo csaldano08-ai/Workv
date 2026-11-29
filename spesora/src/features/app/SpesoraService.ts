@@ -17,9 +17,11 @@ import {
   generatePlan,
   maxMinutesFor,
   MEAL_ORDER,
+  mealConflicts,
   mealTimeFor,
   slotCandidates,
   suggestAlternatives,
+  type MealConflict,
   type PlannerInput,
   type ScoredCandidate,
 } from '../../core/domain/planner';
@@ -45,13 +47,15 @@ export interface InitialPantryItem {
 
 export interface AppSnapshot {
   today: IsoDate;
-  onboarding: { draft: unknown; step: number; completed: boolean } | null;
+  onboarding: { draft: unknown; step: number; progress: unknown; completed: boolean } | null;
   profile: UserProfile | null;
   notificationSettings: NotificationSettings;
   notificationPermissionRequested: boolean;
   plan: PlanRow | null;
   meals: PlannedMeal[];
   issues: PlanIssue[];
+  /** Pasti futuri da cucinare che non rispettano più i vincoli tassativi (piano tenuto dopo una modifica). */
+  conflicts: MealConflict[];
   pantry: Map<string, PantryEntry>;
   staples: Set<string>;
   expiries: Map<string, IsoDate | null>;
@@ -127,6 +131,8 @@ export class SpesoraService {
       shoppingItems.filter((s) => s.purchasedQty !== null).map((s) => [checkKey(s.tripDate, s.ingredientId), s.purchasedQty ?? 0]),
     );
     const issues = profile && plan ? this.computeIssues(profile, plan, meals) : [];
+    // pasti tenuti dopo un «Salva senza aggiornare» che non rispettano più i vincoli: segnalati, mai cambiati da soli
+    const conflicts = profile ? mealConflicts(meals, profile, this.catalog, today) : [];
     return {
       today,
       onboarding,
@@ -136,6 +142,7 @@ export class SpesoraService {
       plan,
       meals: meals.sort(compareMeals),
       issues,
+      conflicts,
       pantry,
       staples,
       expiries,
@@ -164,9 +171,9 @@ export class SpesoraService {
     for (const date of rangeDays(plan.startDate, diffDays(plan.startDate, plan.endDate) + 1)) {
       for (const mealType of profile.mealTypes) {
         if (have.has(`${date}|${mealType}`)) continue;
-        const { code, message } = explainNoCandidates(profile, this.catalog, mealType, maxMinutesFor(profile, date));
-        if (code === 'no_recipes_in_time' && hasCandidates(profile, this.catalog, mealType, maxMinutesFor(profile, date))) continue; // slot saltato perché già passato
-        issues.push({ date, mealType, code, message });
+        const why = explainNoCandidates(profile, this.catalog, mealType, maxMinutesFor(profile, date));
+        if (why.code === 'no_recipes_in_time' && hasCandidates(profile, this.catalog, mealType, maxMinutesFor(profile, date))) continue; // slot saltato perché già passato
+        issues.push({ date, mealType, ...why });
       }
     }
     return issues;
@@ -194,8 +201,9 @@ export class SpesoraService {
   /* Onboarding e piano                                                  */
   /* ------------------------------------------------------------------ */
 
-  async saveOnboardingStep(draft: unknown, step: number): Promise<void> {
-    await this.repo.saveOnboardingDraft(draft, step, false);
+  /** Salvataggio progressivo del questionario: bozza, numero della schermata e progressi per id (`onboarding/progress.ts`). */
+  async saveOnboardingStep(draft: unknown, step: number, progress: unknown = null): Promise<void> {
+    await this.repo.saveOnboardingDraft(draft, step, false, undefined, progress);
   }
 
   async completeOnboarding(
@@ -291,15 +299,40 @@ export class SpesoraService {
   }
 
   /**
-   * Salva le preferenze modificate. «all»: ricalcola i prossimi pasti, tenendo le ricette scelte a mano ancora
-   * compatibili. «incompatible»: tiene la settimana e sostituisce solo i pasti che non rispettano più i vincoli
-   * (dieta, allergie, ingredienti, strumenti, pasti). Pasti cucinati, saltati e acquisti non cambiano mai.
-   * Restituisce quanti pasti sono stati sostituiti o tolti.
+   * Salva le preferenze modificate.
+   * - «update» (Salva e aggiorna il piano): ricalcola i pasti futuri ancora da cucinare; le ricette scelte a mano
+   *   restano se rispettano ancora i vincoli.
+   * - «keep» (Salva senza aggiornare): il piano resta com'è. I pasti che non rispettano più i vincoli tassativi
+   *   restano, ma vengono segnalati (`snapshot.conflicts`) e non sono più presentati come adatti.
+   * - «times» (sono cambiati solo gli orari): nessuna ricetta cambia; i pasti futuri all'orario predefinito di prima
+   *   passano al nuovo orario, quelli con un orario scelto a mano restano.
+   * In nessun caso cambiano i pasti già cucinati o segnati come non cucinati, i pasti dei giorni passati, la spesa
+   * confermata e la dispensa.
    */
-  async updateProfile(profileRaw: unknown, today: IsoDate, mode: ReplanMode = 'all'): Promise<number> {
+  async updateProfile(profileRaw: unknown, today: IsoDate, mode: ReplanMode = 'update'): Promise<ProfileUpdate> {
     const profile = parseProfile(profileRaw);
+    const before = await this.repo.getProfile();
     await this.repo.saveOnboardingDraft(profile, 99, true);
-    return this.regenerate(today, { keepManual: true, keepAuto: mode === 'incompatible', dropIncompatible: true });
+    let replaced = 0;
+    if (mode === 'update') replaced = await this.regenerate(today, { keepManual: true, keepAuto: false, dropIncompatible: true });
+    else if (mode === 'times' && before) await this.syncMealTimes(before, profile, today);
+    const plan = await this.repo.getPlanCovering(today);
+    const meals = plan ? await this.repo.getMealsBetween(today, plan.endDate) : [];
+    return { replaced, conflicts: mealConflicts(meals, profile, this.catalog, today).length };
+  }
+
+  /** Nuovi orari dei pasti: si spostano solo i pasti futuri da cucinare che erano all'orario predefinito di prima. */
+  private async syncMealTimes(before: UserProfile, after: UserProfile, today: IsoDate): Promise<void> {
+    const plan = await this.repo.getPlanCovering(today);
+    if (!plan) return;
+    const meals = await this.repo.getMealsBetween(today, plan.endDate);
+    await this.db.transaction(async (tx) => {
+      for (const m of meals) {
+        if (m.status !== 'planned' || m.timeMinutes !== mealTimeFor(before, m.date, m.mealType)) continue;
+        const next = mealTimeFor(after, m.date, m.mealType);
+        if (next !== m.timeMinutes) await this.repo.updateMealFields(m.id, { timeMinutes: next }, tx);
+      }
+    });
   }
 
   async updateNotificationSettings(settings: NotificationSettings, permissionRequested: boolean): Promise<void> {
@@ -556,7 +589,14 @@ export interface RegenerateOptions {
   dropIncompatible?: boolean;
 }
 
-export type ReplanMode = 'all' | 'incompatible';
+/** Salvataggio delle preferenze: vedi `SpesoraService.updateProfile`. */
+export type ReplanMode = 'update' | 'keep' | 'times';
+
+/** Esito del salvataggio: pasti sostituiti dal ricalcolo e pasti futuri non più adatti (segnalati). */
+export interface ProfileUpdate {
+  replaced: number;
+  conflicts: number;
+}
 
 export function compareMeals(a: PlannedMeal, b: PlannedMeal): number {
   if (a.date !== b.date) return a.date < b.date ? -1 : 1;

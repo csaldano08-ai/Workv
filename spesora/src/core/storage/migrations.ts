@@ -122,6 +122,14 @@ CREATE TABLE app_state (
 );
 `,
   },
+  {
+    version: 4,
+    description: 'Progressi del questionario per identificativo di passo (prima solo il numero della schermata)',
+    // NULL = progressi salvati da una versione precedente: si leggono da onboarding_step (vedi onboarding/progress.ts)
+    sql: `
+ALTER TABLE user_preferences ADD COLUMN onboarding_progress TEXT;
+`,
+  },
 ];
 
 export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version;

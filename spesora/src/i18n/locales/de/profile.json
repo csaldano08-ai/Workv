@@ -44,9 +44,9 @@
   "edit.title": "Bearbeiten",
   "edit.save": "Speichern",
   "edit.saved": "Einstellungen gespeichert",
-  "edit.savedReplaced_one": "Einstellungen gespeichert: {count} Mahlzeit, die nicht mehr passte, wurde ersetzt",
-  "edit.savedReplaced_other": "Einstellungen gespeichert: {count} Mahlzeiten, die nicht mehr passten, wurden ersetzt",
   "edit.replanned": "Woche und Einkaufsliste aktualisiert",
+  "edit.savedConflicts_one": "Einstellungen gespeichert. {count} Mahlzeit passt nicht mehr: Sie ist in „Woche“ markiert",
+  "edit.savedConflicts_other": "Einstellungen gespeichert. {count} Mahlzeiten passen nicht mehr: Sie sind in „Woche“ markiert",
   "notifications.granted": "Erlaubnis erteilt: Die Erinnerungen sind auf diesem iPhone geplant.",
   "notifications.denied": "Erlaubnis verweigert: Mina funktioniert trotzdem, nur ohne Hinweise. Du kannst sie in den iOS-Einstellungen wieder aktivieren.",
   "notifications.undetermined": "Du hast Mitteilungen noch nicht erlaubt.",
@@ -112,8 +112,8 @@
   "mina.pose.serving": "Mina Chef: serviert",
   "mina.pose.checklist": "Mina Chef: Checkliste",
   "mina.pose.trasformazione": "Verwandlung in Mina Chef",
-  "replan.title": "Soll ich die nächsten Mahlzeiten aktualisieren?",
-  "replan.text": "Von dir gewählte Rezepte, bereits gekochte Mahlzeiten und erledigte Einkäufe bleiben, wie sie sind.",
-  "replan.all": "Ja, nächste Mahlzeiten aktualisieren",
-  "replan.keep": "Nein, aktuelle Mahlzeiten behalten (nur unpassende ersetzen)"
+  "replan.title": "Änderungen speichern?",
+  "replan.text": "Beim Aktualisieren plane ich die nächsten Mahlzeiten neu und behalte deine selbst gewählten Rezepte, wenn sie noch passen. Ohne Aktualisieren bleibt der Plan, wie er ist, und ich markiere die Mahlzeiten, die nicht mehr passen. Gekochte Mahlzeiten und erledigte Einkäufe ändern sich nie.",
+  "replan.keep": "Speichern ohne Aktualisieren",
+  "replan.update": "Speichern und Plan aktualisieren"
 }

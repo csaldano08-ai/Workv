@@ -8,6 +8,7 @@ import { prepAheadOf, prepAheadShort } from '../../src/core/domain/prepAhead';
 import type { PlannedMeal } from '../../src/core/domain/types';
 import { catalogIndex, useApp } from '../../src/features/app/AppProvider';
 import type { AppSnapshot } from '../../src/features/app/SpesoraService';
+import { conflictVars, issueAction } from '../../src/features/meals/conflicts';
 import { useMealActions } from '../../src/features/meals/useMealActions';
 import { EMPTY } from '../../src/i18n/assistant';
 import { useT } from '../../src/i18n';
@@ -68,6 +69,8 @@ export default function Today() {
   const todayTrip = snap.shopping.trips.find((tr) => tr.date === snap.today && tr.lines.length > 0) ?? null;
   const nextTrip = snap.shopping.trips.find((tr) => tr.date > snap.today && !tr.isInitial && tr.lines.length > 0) ?? null;
   const issuesToday = snap.issues.filter((i) => i.date === snap.today);
+  // il pasto in evidenza (o uno di oggi) non rispetta più le preferenze: lo dice la nota, si cambia dal menu del pasto
+  const conflict = snap.conflicts.find((c) => c.mealId === next?.id) ?? snap.conflicts.find((c) => c.date === snap.today);
   const prepTonight = snap.meals
     .filter((m) => m.status === 'planned' && m.date === addDays(snap.today, 1))
     .map((m) => ({ meal: m, recipe: catalogIndex.recipe(m.recipeId) }))
@@ -140,7 +143,10 @@ export default function Today() {
         </Reveal>
       </View>
 
-      {issuesToday.length > 0 ? <InfoNote tone="warning" text={t('home:issues', { message: issuesToday[0].message })} /> : null}
+      {conflict ? (
+        <InfoNote tone="warning" text={t('home:conflict', conflictVars(conflict))} onPress={() => actions.openMenu(snap.meals.find((m) => m.id === conflict.mealId)!)} hint={t('home:conflictHint')} />
+      ) : null}
+      {issuesToday.length > 0 ? <InfoNote tone="warning" text={t('home:issues', { message: issuesToday[0].message })} {...issueAction(issuesToday[0])} /> : null}
 
       {prepTonight.map(({ meal, recipe }) => (
         <Banner

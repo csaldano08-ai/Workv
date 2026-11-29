@@ -55,5 +55,11 @@
   "issue.noSkill": "Las recetas adecuadas para esta comida son todas exigentes. Puedes cambiar tu nivel en la cocina en tus preferencias.",
   "issue.noCuisineInTime": "Ninguna receta de las cocinas que elegiste se prepara en {max} minutos (la más rápida necesita {fastest}). Puedes añadir más cocinas o más tiempo para este día.",
   "shopping.beforeFirst": "Hace falta antes de la próxima compra programada.",
-  "shopping.mayNotKeep": "Puede que no se conserve hasta el {date}: plantéate comprarlo más cerca del día en que lo uses."
+  "shopping.mayNotKeep": "Puede que no se conserve hasta el {date}: plantéate comprarlo más cerca del día en que lo uses.",
+  "conflict.allergeni": "contiene un alérgeno que excluiste",
+  "conflict.allergeni_non_verificati": "sus alérgenos no están verificados",
+  "conflict.escluso": "contiene un ingrediente que excluiste",
+  "conflict.non_gradito": "contiene un ingrediente que prefieres evitar",
+  "conflict.dieta": "no sigue tu dieta",
+  "conflict.attrezzatura": "necesita un utensilio que no tienes"
 }

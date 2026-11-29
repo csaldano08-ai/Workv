@@ -367,11 +367,16 @@ export interface HistoryEntry {
   outcome: Exclude<MealStatus, 'planned'>;
 }
 
+/** Preferenza da cui si risolve un pasto senza ricetta (sezione di Profilo → preferenze). */
+export type IssueFix = 'cucine' | 'cucina' | 'tempo';
+
 export interface PlanIssue {
   date: IsoDate;
   mealType: MealType;
   code: 'no_compatible_recipes' | 'no_recipes_in_time' | 'no_recipes_for_choices';
   message: string;
+  /** Dove si cambia la scelta che lascia vuoto il pasto (assente: vincoli tassativi, da rivedere a mano). */
+  fix?: IssueFix;
 }
 
 export type PantryStock = Map<string, MilliQty>;

@@ -55,5 +55,11 @@
   "issue.noSkill": "Le ricette adatte a questo pasto sono tutte impegnative. Puoi cambiare il tuo livello in cucina nelle preferenze.",
   "issue.noCuisineInTime": "Nessuna ricetta delle cucine che hai scelto si prepara in {max} minuti (la più rapida ne richiede {fastest}). Puoi aggiungere altre cucine o più tempo per questo giorno.",
   "shopping.beforeFirst": "Serve prima della prossima spesa programmata.",
-  "shopping.mayNotKeep": "Potrebbe non conservarsi fino a {date}: valuta di acquistarlo più vicino al giorno d'uso."
+  "shopping.mayNotKeep": "Potrebbe non conservarsi fino a {date}: valuta di acquistarlo più vicino al giorno d'uso.",
+  "conflict.allergeni": "contiene un allergene che hai escluso",
+  "conflict.allergeni_non_verificati": "i suoi allergeni non sono verificati",
+  "conflict.escluso": "contiene un ingrediente che hai escluso",
+  "conflict.non_gradito": "contiene un ingrediente che preferisci evitare",
+  "conflict.dieta": "non segue la tua dieta",
+  "conflict.attrezzatura": "richiede uno strumento che non hai"
 }

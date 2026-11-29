@@ -61,18 +61,20 @@ export class Repository {
 
   /* --- Preferenze ---------------------------------------------------- */
 
-  async getOnboarding(): Promise<{ draft: unknown; step: number; completed: boolean } | null> {
-    const row = await this.db.first<{ data: string; onboarding_step: number; onboarding_completed: number }>(
-      'SELECT data, onboarding_step, onboarding_completed FROM user_preferences WHERE id = 1',
+  async getOnboarding(): Promise<{ draft: unknown; step: number; progress: unknown; completed: boolean } | null> {
+    const row = await this.db.first<{ data: string; onboarding_step: number; onboarding_progress: string | null; onboarding_completed: number }>(
+      'SELECT data, onboarding_step, onboarding_progress, onboarding_completed FROM user_preferences WHERE id = 1',
     );
     if (!row) return null;
-    let draft: unknown = null;
-    try {
-      draft = JSON.parse(row.data);
-    } catch {
-      draft = null;
-    }
-    return { draft, step: row.onboarding_step, completed: row.onboarding_completed === 1 };
+    const json = (text: string | null): unknown => {
+      if (text === null) return null;
+      try {
+        return JSON.parse(text);
+      } catch {
+        return null;
+      }
+    };
+    return { draft: json(row.data), step: row.onboarding_step, progress: json(row.onboarding_progress), completed: row.onboarding_completed === 1 };
   }
 
   async getProfile(): Promise<UserProfile | null> {
@@ -81,12 +83,13 @@ export class Repository {
     return parseProfile(ob.draft);
   }
 
-  async saveOnboardingDraft(draft: unknown, step: number, completed: boolean, db: Db = this.db): Promise<void> {
+  /** `progress`: passo aperto e passi già confermati, per id (solo durante il questionario; a fine questionario null). */
+  async saveOnboardingDraft(draft: unknown, step: number, completed: boolean, db: Db = this.db, progress: unknown = null): Promise<void> {
     await db.run(
-      `INSERT INTO user_preferences (id, data, onboarding_step, onboarding_completed, updated_at) VALUES (1, ?, ?, ?, ?)
+      `INSERT INTO user_preferences (id, data, onboarding_step, onboarding_progress, onboarding_completed, updated_at) VALUES (1, ?, ?, ?, ?, ?)
        ON CONFLICT(id) DO UPDATE SET data = excluded.data, onboarding_step = excluded.onboarding_step,
-       onboarding_completed = excluded.onboarding_completed, updated_at = excluded.updated_at`,
-      [JSON.stringify(draft), step, completed ? 1 : 0, nowIso()],
+       onboarding_progress = excluded.onboarding_progress, onboarding_completed = excluded.onboarding_completed, updated_at = excluded.updated_at`,
+      [JSON.stringify(draft), step, progress === null ? null : JSON.stringify(progress), completed ? 1 : 0, nowIso()],
     );
   }
 

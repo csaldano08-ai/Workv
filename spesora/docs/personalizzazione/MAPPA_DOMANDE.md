@@ -50,6 +50,11 @@ cosa succede nella nuova versione.
 13. Cosa hai già in casa (facoltativo)
 14. Promemoria
 
+Ogni passo ha un identificativo stabile (`lingua`, `persone`, … `notifiche`). L'ordine è in `ONBOARDING_FLOW`
+(`src/features/onboarding/progress.ts`) e i progressi si salvano per identificativo. Chi aveva interrotto il
+questionario della V1 riprende dalla prima domanda senza risposta, con tutte le risposte già date: vedi
+[`chiusura/README.md`](chiusura/README.md).
+
 Dopo la lingua restano 13 schermate, 5 delle quali si saltano con un tocco; quelle obbligatorie sono 8. Nel Profilo
 restano modificabili anche i passi tolti dal percorso: porzioni nel dettaglio, quantità, cibi preferiti, orari dei
 pasti, dettagli del budget (modo, periodo, ambito, negozio).

@@ -29,6 +29,7 @@
   "meal.a11yStatus": "{meal} à {time} : {recipe}, {status}",
   "meal.hintDone": "Ouvre la recette",
   "meal.hint": "Ouvre la recette. Appuie longuement pour changer, déplacer ou marquer le repas.",
+  "meal.unsuitable": "ne convient plus",
   "actions.alreadyDone": "Repas déjà enregistré : les ingrédients n'ont pas été déduits une seconde fois.",
   "actions.shortfall": "Repas enregistré. Absents du placard : {list}.",
   "actions.completed": "Repas terminé",
@@ -69,5 +70,10 @@
   "cheaper.apply_many": "Appliquer {count} remplacements",
   "cheaper.apply_other": "Appliquer {count} remplacements",
   "cheaper.instead": "au lieu de {recipe}",
-  "cheaper.footnote": "Les alternatives respectent toutes les exclusions alimentaires, le temps disponible et le nombre de personnes."
+  "cheaper.footnote": "Les alternatives respectent toutes les exclusions alimentaires, le temps disponible et le nombre de personnes.",
+  "conflicts_one": "Le repas « {recipe} » ({when}) ne correspond plus à tes préférences : {reasons}. Touche pour changer de recette.",
+  "conflicts_many": "{count} repas ne correspondent plus à tes préférences. Le premier est « {recipe} » ({when}) : {reasons}. Touche pour changer de recette.",
+  "conflicts_other": "{count} repas ne correspondent plus à tes préférences. Le premier est « {recipe} » ({when}) : {reasons}. Touche pour changer de recette.",
+  "conflictsHint": "Ouvre le repas",
+  "issueFix": "Ouvre la préférence à modifier"
 }

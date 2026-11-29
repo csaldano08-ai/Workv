@@ -28,6 +28,7 @@ import { InfoNote, InfoToggle, Pills, PhotoButton } from '../../src/ui/mina/kit'
 import { Screen } from '../../src/ui/Screen';
 import { Stepper } from '../../src/ui/Stepper';
 import { Text } from '../../src/ui/Text';
+import { conflictReasons } from '../../src/core/domain/planner';
 
 /** Stato dell'ingrediente rispetto alla dispensa; l'etichetta è la chiave `recipes:availability.<stato>`. */
 const AVAILABILITY: Record<IngredientAvailability, { color: string; icon: keyof typeof Ionicons.glyphMap }> = {
@@ -73,6 +74,8 @@ export default function RecipeScreen() {
   const prepAhead = prepAheadOf(recipe);
   const servings = meal?.servings ?? localServings;
   const planned = meal?.status === 'planned';
+  // pasto tenuto dopo una modifica delle preferenze che non le rispetta più: non lo si presenta come adatto
+  const conflict = meal ? snapshot.conflicts.find((c) => c.mealId === meal.id) : undefined;
   const statuses = meal ? new Map(mealIngredientStatus(meal, catalogIndex, toStock(snapshot.pantry), snapshot.staples, snapshot.profile?.portions).map((s) => [s.ingredientId, s.status])) : null;
   const missingCount = statuses ? [...statuses.values()].filter((s) => s === 'da_comprare' || s === 'parziale').length : 0;
   const name = recipeName(recipe);
@@ -152,6 +155,7 @@ export default function RecipeScreen() {
                 tone={facts.allergens.length > 0 ? 'warning' : 'info'}
                 text={`${facts.allergens.length > 0 ? t('recipes:allergens.contains', { list: facts.allergens.map((a) => ALLERGEN_LABELS[a]).join(', ') }) : t('recipes:allergens.none')}${facts.allergenInfoIncomplete ? ` ${t('recipes:allergens.checkLabel')}` : ''}`}
               />
+              {conflict ? <InfoNote tone="warning" text={t('recipes:detail.unsuitable', { reasons: conflictReasons(conflict.reasons) })} onPress={() => actions.openMenu(meal!)} hint={t('home:conflictHint')} /> : null}
               {missingCount > 0 && planned ? <InfoNote text={t('recipes:detail.missing', { count: missingCount })} /> : null}
               <View>
                 {recipe.ingredients.map((ri, i) => {
@@ -251,7 +255,7 @@ export default function RecipeScreen() {
                 </Card>
               ) : null}
               <FoodInfoCard recipeId={recipe.id} servings={servings} />
-              {meal && meal.reasons.length > 0 && planned ? <InfoNote text={t('recipes:detail.reasons', { reasons: meal.reasons.join(' · ') })} /> : null}
+              {meal && meal.reasons.length > 0 && planned && !conflict ? <InfoNote text={t('recipes:detail.reasons', { reasons: meal.reasons.join(' · ') })} /> : null}
               <InfoToggle
                 label={t('recipes:qty.title')}
                 text={[

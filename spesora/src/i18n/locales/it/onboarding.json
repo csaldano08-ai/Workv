@@ -223,6 +223,8 @@
   "cuisines.howLabel": "Perché alcune cucine mancano?",
   "cuisines.howText": "Mostro solo le cucine con ricette nel catalogo; il numero accanto dice quante sono adatte a te. Le cucine non dipendono dalla lingua dell'app e valgono per pranzi e cene; colazioni e spuntini restano liberi. Con «Tutte» uso l'intero catalogo.",
   "cuisines.invalid": "Nessuna ricetta di queste cucine è adatta alle tue scelte: aggiungi un'altra cucina o scegli «Tutte».",
+  "cuisines.allAvailable_one": "Tutte le cucine: {count} ricetta adatta a te per pranzi e cene",
+  "cuisines.allAvailable_other": "Tutte le cucine: {count} ricette adatte a te per pranzi e cene",
   "cuisine.italiana": "Italiana",
   "cuisine.francese": "Francese",
   "cuisine.spagnola": "Spagnola",

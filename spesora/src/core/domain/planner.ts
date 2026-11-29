@@ -16,6 +16,7 @@ import {
   type IsoDate,
   type MealType,
   type PantryStock,
+  type IssueFix,
   type PlanIssue,
   type PlannedMeal,
   type Priority,
@@ -89,6 +90,36 @@ export function checkHardConstraints(recipe: Recipe, profile: UserProfile, catal
   return reasons;
 }
 
+/** Pasto del piano che non rispetta più i vincoli tassativi del profilo (dopo una modifica salvata senza aggiornare). */
+export interface MealConflict {
+  mealId: string;
+  date: IsoDate;
+  mealType: MealType;
+  recipeId: string;
+  reasons: RejectionReason[];
+}
+
+/**
+ * Pasti ancora da cucinare, da oggi in poi, la cui ricetta non rispetta più dieta, allergie, ingredienti esclusi o da
+ * evitare, strumenti. Non vengono cambiati da soli: si segnalano, e non si presentano più come adatti.
+ */
+export function mealConflicts(meals: PlannedMeal[], profile: UserProfile, catalog: CatalogIndex, today: IsoDate): MealConflict[] {
+  const out: MealConflict[] = [];
+  for (const m of meals) {
+    if (m.status !== 'planned' || m.date < today) continue;
+    const recipe = catalog.recipe(m.recipeId);
+    if (!recipe) continue;
+    const reasons = checkHardConstraints(recipe, profile, catalog);
+    if (reasons.length > 0) out.push({ mealId: m.id, date: m.date, mealType: m.mealType, recipeId: m.recipeId, reasons });
+  }
+  return out.sort((a, b) => (a.date === b.date ? MEAL_ORDER[a.mealType] - MEAL_ORDER[b.mealType] : a.date < b.date ? -1 : 1));
+}
+
+/** Motivi di un conflitto, in breve e nella lingua corrente (es. «ingredienti non graditi»). */
+export function conflictReasons(reasons: RejectionReason[]): string {
+  return reasons.map((k) => t(`services:conflict.${k}`)).join(', ');
+}
+
 export function compatibleRecipes(profile: UserProfile, catalog: CatalogIndex): Recipe[] {
   return catalog.catalog.recipes
     .filter((r) => checkHardConstraints(r, profile, catalog).length === 0)
@@ -107,10 +138,18 @@ export function mealTimeFor(profile: UserProfile, date: IsoDate, mealType: MealT
   return profile.days[weekdayOf(date)].mealTimes[mealType];
 }
 
-/** Fase 2: la ricetta è di una cucina scelta (solo pranzi e cene; nessuna scelta = tutte). */
+/**
+ * Cucine valide per pranzi e cene. Predefinito esplicito: nessuna cucina scelta vale «tutte le cucine del catalogo»,
+ * mai un filtro che toglie tutte le ricette. Una scelta non viene mai allargata da sola ad altre cucine.
+ */
+export function cuisinesFor(profile: UserProfile): readonly CuisineFamily[] {
+  const chosen = profile.cuisines ?? [];
+  return chosen.length === 0 ? CUISINE_FAMILIES : chosen;
+}
+
+/** Fase 2: la ricetta è di una cucina scelta (solo pranzi e cene; colazioni e spuntini restano liberi). */
 export function fitsCuisines(recipe: Recipe, profile: UserProfile, mealType: MealType): boolean {
-  const cuisines = profile.cuisines ?? [];
-  return cuisines.length === 0 || !CUISINE_MEALS.includes(mealType) || cuisines.includes(cuisineFamilyOf(recipe));
+  return !CUISINE_MEALS.includes(mealType) || cuisinesFor(profile).includes(cuisineFamilyOf(recipe));
 }
 
 /** Fase 2: chi inizia non riceve ricette difficili. */
@@ -128,16 +167,18 @@ export function slotCandidates(compatible: Recipe[], profile: UserProfile, mealT
 }
 
 /**
- * Ricette per pranzo e cena di ogni cucina: nel catalogo e compatibili con i vincoli obbligatori del profilo.
+ * Ricette per pranzo e cena di ogni cucina: nel catalogo e compatibili con i vincoli obbligatori del profilo e con
+ * l'esperienza. Con `maxMinutes` contano solo quelle che si preparano in quel tempo (nel Profilo, dove il tempo è già
+ * una risposta; nel questionario le cucine vengono prima della domanda sul tempo).
  * Il questionario e il Profilo mostrano solo le cucine con ricette e avvisano quando la scelta è stretta.
  */
-export function cuisineCoverage(profile: UserProfile, catalog: CatalogIndex): Record<CuisineFamily, { total: number; compatible: number }> {
+export function cuisineCoverage(profile: UserProfile, catalog: CatalogIndex, maxMinutes = Infinity): Record<CuisineFamily, { total: number; compatible: number }> {
   const out = Object.fromEntries(CUISINE_FAMILIES.map((c) => [c, { total: 0, compatible: 0 }])) as Record<CuisineFamily, { total: number; compatible: number }>;
   for (const r of catalog.catalog.recipes) {
     if (!r.mealTypes.some((m) => CUISINE_MEALS.includes(m))) continue;
     const row = out[cuisineFamilyOf(r)];
     row.total++;
-    if (checkHardConstraints(r, profile, catalog).length === 0 && fitsSkill(r, profile)) row.compatible++;
+    if (r.totalMinutes <= maxMinutes && checkHardConstraints(r, profile, catalog).length === 0 && fitsSkill(r, profile)) row.compatible++;
   }
   return out;
 }
@@ -148,21 +189,22 @@ export function explainNoCandidates(
   catalog: CatalogIndex,
   mealType: MealType,
   maxMinutes: number,
-): { code: PlanIssue['code']; message: string } {
+): { code: PlanIssue['code']; message: string; fix?: IssueFix } {
   const forMeal = catalog.catalog.recipes.filter((r) => r.mealTypes.includes(mealType));
   const compatible = forMeal.filter((r) => checkHardConstraints(r, profile, catalog).length === 0);
   if (compatible.length > 0) {
     const inCuisines = compatible.filter((r) => fitsCuisines(r, profile, mealType));
-    if (inCuisines.length === 0) return { code: 'no_recipes_for_choices', message: t('services:issue.noCuisine') };
+    if (inCuisines.length === 0) return { code: 'no_recipes_for_choices', message: t('services:issue.noCuisine'), fix: 'cucine' };
     const chosen = inCuisines.filter((r) => fitsSkill(r, profile));
-    if (chosen.length === 0) return { code: 'no_recipes_for_choices', message: t('services:issue.noSkill') };
+    if (chosen.length === 0) return { code: 'no_recipes_for_choices', message: t('services:issue.noSkill'), fix: 'cucina' };
     const fastest = Math.min(...chosen.map((r) => r.totalMinutes));
     if (inCuisines.length < compatible.length && compatible.some((r) => r.totalMinutes <= maxMinutes && fitsSkill(r, profile))) {
-      return { code: 'no_recipes_for_choices', message: t('services:issue.noCuisineInTime', { max: maxMinutes, fastest }) };
+      return { code: 'no_recipes_for_choices', message: t('services:issue.noCuisineInTime', { max: maxMinutes, fastest }), fix: 'cucine' };
     }
     return {
       code: 'no_recipes_in_time',
       message: t('services:issue.noTime', { max: maxMinutes, fastest }),
+      fix: 'tempo',
     };
   }
   const counts = new Map<RejectionReason, number>();
@@ -513,8 +555,7 @@ export function generatePlan(input: PlannerInput): PlannerOutput {
     const maxMinutes = maxMinutesFor(profile, slot.date);
     const candidates = slotCandidates(compatible, profile, slot.mealType, maxMinutes);
     if (candidates.length === 0) {
-      const { code, message } = explainNoCandidates(profile, catalog, slot.mealType, maxMinutes);
-      issues.push({ date: slot.date, mealType: slot.mealType, code, message });
+      issues.push({ date: slot.date, mealType: slot.mealType, ...explainNoCandidates(profile, catalog, slot.mealType, maxMinutes) });
       continue;
     }
     // Un valore casuale per candidato, estratto in ordine di ID: riproducibile.

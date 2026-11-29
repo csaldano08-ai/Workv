@@ -67,5 +67,7 @@
   "hero.servings_many": "{count} porções",
   "hero.servings_other": "{count} porções",
   "tiles.shopList": "Lista de compras",
-  "tiles.weekA11y": "Sua semana: abrir o calendário"
+  "tiles.weekA11y": "Sua semana: abrir o calendário",
+  "conflict": "A refeição “{recipe}” ({meal}) não combina mais com suas preferências: {reasons}. Toque para trocar a receita.",
+  "conflictHint": "Abre as ações da refeição"
 }

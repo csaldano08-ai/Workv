@@ -24,11 +24,41 @@ const draftSchema = z.object({
   notifications: notificationSettingsSchema,
 });
 
-/** Ripristina una bozza salvata; se non valida riparte dai valori predefiniti (senza crash). */
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** Tiene i campi leggibili di un oggetto e mette il valore predefinito solo dove il campo salvato non è valido. */
+function salvage<T extends object>(schema: z.ZodObject, raw: unknown, fallback: T): T {
+  if (!isRecord(raw)) return fallback;
+  const out: Record<string, unknown> = { ...(fallback as Record<string, unknown>) };
+  for (const [key, field] of Object.entries(schema.shape)) {
+    if (!(key in raw)) continue;
+    const res = (field as z.ZodType).safeParse(raw[key]);
+    if (res.success) out[key] = res.data;
+  }
+  const whole = schema.safeParse(out);
+  return whole.success ? (whole.data as T) : fallback;
+}
+
+/**
+ * Ripristina una bozza salvata, anche da una versione precedente dell'app: i campi nuovi ricevono il valore
+ * predefinito e un campo non più valido non fa perdere le altre risposte (senza crash).
+ */
 export function restoreDraft(raw: unknown): OnboardingDraft {
   const parsed = draftSchema.safeParse(raw);
-  if (!parsed.success) return newDraft();
-  return parsed.data as OnboardingDraft;
+  if (parsed.success) return parsed.data as OnboardingDraft;
+  const base = newDraft();
+  if (!isRecord(raw)) return base;
+  const frequency = draftSchema.shape.shoppingFrequency.safeParse(raw.shoppingFrequency);
+  const pantry: Record<string, number | null> = {};
+  if (isRecord(raw.pantry)) {
+    for (const [id, qty] of Object.entries(raw.pantry)) if (qty === null || (typeof qty === 'number' && Number.isFinite(qty) && qty >= 0)) pantry[id] = qty;
+  }
+  return {
+    profile: salvage(profileSchema, raw.profile, base.profile),
+    shoppingFrequency: frequency.success ? frequency.data : base.shoppingFrequency,
+    pantry,
+    notifications: salvage(notificationSettingsSchema, raw.notifications, base.notifications),
+  };
 }
 
 export function pantryItems(draft: OnboardingDraft): InitialPantryItem[] {

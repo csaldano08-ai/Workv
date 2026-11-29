@@ -223,6 +223,8 @@
   "cuisines.howLabel": "Warum fehlen manche Küchen?",
   "cuisines.howText": "Ich zeige nur Küchen mit Rezepten im Katalog; die Zahl daneben sagt, wie viele zu dir passen. Die Küchen hängen nicht von der Sprache der App ab und gelten für Mittag- und Abendessen; Frühstück und Snacks bleiben frei. Mit „Alle“ nutze ich den ganzen Katalog.",
   "cuisines.invalid": "Kein Rezept dieser Küchen passt zu deiner Auswahl: Füge eine weitere Küche hinzu oder wähle „Alle“.",
+  "cuisines.allAvailable_one": "Alle Küchen: {count} Rezept für deine Mittag- und Abendessen",
+  "cuisines.allAvailable_other": "Alle Küchen: {count} Rezepte für deine Mittag- und Abendessen",
   "cuisine.italiana": "Italienisch",
   "cuisine.francese": "Französisch",
   "cuisine.spagnola": "Spanisch",

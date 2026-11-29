@@ -62,6 +62,7 @@
   "detail.reasons": "Por qué esta receta: {reasons}",
   "detail.repeat": "Añadir a otro día",
   "detail.startCooking": "Empezar a cocinar",
+  "detail.unsuitable": "Esta comida ya no encaja con tus preferencias: {reasons}. Toca para cambiar la receta.",
   "tab.ingredients": "Ingredientes",
   "tab.method": "Preparación",
   "tab.tips": "Consejos",

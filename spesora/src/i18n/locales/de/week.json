@@ -26,6 +26,7 @@
   "meal.a11yStatus": "{meal} um {time}: {recipe}, {status}",
   "meal.hintDone": "Öffnet das Rezept",
   "meal.hint": "Öffnet das Rezept. Gedrückt halten, um die Mahlzeit zu ändern, zu verschieben oder zu markieren.",
+  "meal.unsuitable": "passt nicht mehr",
   "actions.alreadyDone": "Mahlzeit schon erfasst: Die Zutaten wurden nicht erneut abgezogen.",
   "actions.shortfall": "Mahlzeit erfasst. Nicht im Vorrat: {list}.",
   "actions.completed": "Mahlzeit erledigt",
@@ -64,5 +65,9 @@
   "cheaper.apply_one": "{count} Änderung übernehmen",
   "cheaper.apply_other": "{count} Änderungen übernehmen",
   "cheaper.instead": "statt {recipe}",
-  "cheaper.footnote": "Die Alternativen beachten alle Ausschlüsse, die verfügbare Zeit und die Personenzahl."
+  "cheaper.footnote": "Die Alternativen beachten alle Ausschlüsse, die verfügbare Zeit und die Personenzahl.",
+  "conflicts_one": "Die Mahlzeit „{recipe}“ ({when}) passt nicht mehr zu deinen Vorlieben: {reasons}. Tippe, um das Rezept zu ändern.",
+  "conflicts_other": "{count} Mahlzeiten passen nicht mehr zu deinen Vorlieben. Die erste ist „{recipe}“ ({when}): {reasons}. Tippe, um das Rezept zu ändern.",
+  "conflictsHint": "Öffnet die Mahlzeit",
+  "issueFix": "Öffnet die Einstellung, die du ändern kannst"
 }

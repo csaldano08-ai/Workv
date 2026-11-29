@@ -4,8 +4,12 @@ Aggiornamento mirato di questionario, algoritmo e preferenze. Nessuna sezione nu
 invariati.
 
 - Mappa delle domande prima e dopo: [`MAPPA_DOMANDE.md`](MAPPA_DOMANDE.md).
+- Chiusura della V2 (ripresa del questionario, tre azioni di salvataggio, cucine, budget):
+  [`chiusura/README.md`](chiusura/README.md). Cucine da espandere: [`CUCINE_CATALOGO.md`](CUCINE_CATALOGO.md).
 - Schermate dall'app reale: [`screenshot/`](screenshot/). Sono rigenerabili con
-  `node scripts/screenshots/capture-personalizzazione.cjs <url-demo-web> <cartella>`.
+  `node scripts/screenshots/capture-personalizzazione.cjs <url-demo-web> <cartella>`. La conferma del ricalcolo
+  (`22_conferma_ricalcolo.png`) e le note di Settimana sono cambiate con la chiusura: le schermate attuali sono in
+  [`chiusura/screenshot/`](chiusura/screenshot/).
 
 ## Cosa cambia per chi usa l'app
 
@@ -41,17 +45,22 @@ invariati.
   - persone, pasti, tempo, in cucina, spesa, orari e budget;
   - dieta, allergie, ingredienti da evitare, cucine, priorità, porzioni, quantità e gusti;
   - lingua e notifiche, come prima.
-- Al salvataggio, se la scelta delle ricette cambia, una piccola finestra dal basso chiede «Aggiorno i prossimi
-  pasti?»:
-  - **Sì:** ricalcola i pasti futuri. Restano le ricette scelte a mano ancora compatibili, i pasti cucinati e la
-    spesa fatta.
-  - **No:** la settimana resta com'è. Si sostituiscono solo i pasti che non rispettano più dieta, allergie,
-    esclusioni, strumenti o pasti scelti. Persone e orari dei pasti automatici seguono il profilo.
-  - **Annulla:** si torna alla modifica.
-- Se cambiano solo gli orari, si salva senza chiedere.
+- Al salvataggio, se la scelta delle ricette cambia, una piccola finestra dal basso chiede «Salvare le modifiche?» con
+  tre azioni esplicite:
+  - **Salva e aggiorna il piano:** ricalcola i pasti futuri ancora da cucinare. Le ricette scelte a mano restano se
+    rispettano ancora i vincoli.
+  - **Salva senza aggiornare:** il piano resta com'è, persone e orari compresi. I pasti che non rispettano più dieta,
+    allergie, ingredienti esclusi o da evitare o strumenti vengono segnalati e non sono più presentati come adatti:
+    nota gialla in Settimana, Home e ricetta, «non più adatto» al posto dell'ora. Toccando la nota si apre il pasto,
+    che si cambia dal suo menu.
+  - **Annulla:** non salva nulla e si torna alla modifica.
+- Pasti cucinati o segnati come non cucinati, giorni passati, spesa confermata, acquisti e dispensa non cambiano in
+  nessun caso.
+- Se cambiano solo gli orari, si salva senza chiedere. Nessuna ricetta cambia: i pasti futuri all'orario di prima
+  passano al nuovo, quelli con un orario scelto a mano restano.
 - Messaggi brevi a fine operazione:
   - «Preferenze salvate»;
-  - «Preferenze salvate: N pasti non più adatti sono stati sostituiti»;
+  - «Preferenze salvate. N pasti non sono più adatti: sono segnalati nella Settimana»;
   - «Settimana e lista della spesa aggiornate».
 
 **Altri messaggi.**
@@ -109,7 +118,7 @@ Le fasi sono quattro, in quest'ordine.
 | --- | --- |
 | Dati | `src/core/domain/types.ts`, `src/core/domain/profile.ts`, `src/core/domain/meta.ts`, `src/data/recipeOrigins.ts`, `src/core/domain/prices.ts` |
 | Algoritmo | `src/core/domain/planner.ts` |
-| Servizio | `src/features/app/SpesoraService.ts`: `regenerate` con `keepAuto` e `dropIncompatible`; `updateProfile(profile, today, 'all' \| 'incompatible')` |
+| Servizio | `src/features/app/SpesoraService.ts`: `regenerate` con `keepAuto` e `dropIncompatible`; `updateProfile(profile, today, 'update' \| 'keep' \| 'times')`, pasti segnalati in `snapshot.conflicts` |
 | Questionario | `src/features/onboarding/registry.tsx` (`ONBOARDING_STEPS`, passi solo-Profilo), `stepsV2.tsx` (nuovo), `steps.tsx`, `stepsPersonal.tsx`, `draft.ts`, `app/onboarding.tsx` |
 | Profilo | `app/preferenze/[section].tsx` (conferma e messaggi), `app/impostazioni.tsx` (gruppi) |
 | Messaggi | `app/cambia/[mealId].tsx`, `app/(tabs)/spesa.tsx`, `src/ui/loader/loaderBus.ts`, `src/ui/loader/LoaderHost.tsx` |
@@ -126,6 +135,8 @@ Le fasi sono quattro, in quest'ordine.
 | `npm run verify` | tutti i controlli superati (7 avvisi di configurazione di pubblicazione, già noti) |
 | Demo web e Playwright (`capture-personalizzazione.cjs`) | questionario completo, anteprima, Profilo, conferma e ricalcolo: 0 errori di pagina. Mina compare in 6 schermate del questionario e non copre mai un pulsante, una scelta o un interruttore |
 
+Risultati dopo la chiusura della V2 (217 test, 19 controlli nell'app reale): [`chiusura/README.md`](chiusura/README.md).
+
 Scenari della richiesta (`src/test/personalizationV2.test.ts`):
 
 | Scenario | Cosa si verifica |
@@ -133,7 +144,7 @@ Scenari della richiesta (`src/test/personalizationV2.test.ts`):
 | A, studente | 1 persona, 10–15 min, principiante, risparmio + velocità, una spesa, 35 €: 14 pasti entro 15 minuti, nessuna ricetta difficile, almeno 12 facili, ingredienti più condivisi che senza priorità; senza prezzi il budget non dice «entro il budget» |
 | B, cucine | La lingua tedesca non sceglie cucine; la tedesca, senza ricette, non compare; tedesca + italiana dà solo piatti italiani, mai francesi; con italiana + asiatica anche le alternative le rispettano |
 | C, cipolla | Nessun pasto, alternativa o voce di lista con cipolla; il gusto resta separato dalle allergie |
-| D, modifica | «Aggiorna» segue le nuove scelte, tiene la ricetta scelta a mano e ogni voce della lista appartiene a un pasto del piano; «Tieni» sostituisce solo i pasti con cipolla e aggiorna le persone; le priorità vecchie vengono dedotte |
+| D, modifica | «Salva e aggiorna il piano» segue le nuove scelte, tiene la ricetta scelta a mano e ogni voce della lista appartiene a un pasto del piano; «Salva senza aggiornare» non cambia nessun pasto e segnala quelli con l'ingrediente escluso; le priorità vecchie vengono dedotte |
 | E, esiti | Completo; catalogo insufficiente (spagnola + vegana) con slot vuoti spiegati; poco tempo con cucine scelte; vincoli impossibili senza errori. Il caricamento non resta aperto: un lavoro bloccato finisce in errore (`motion.test.ts`). La pianificazione è tutta sul telefono: senza connessione funziona uguale |
 | F, mascotte | Braccia di lunghezza fissa e gomiti sempre verso l'esterno (`minaC.test.ts`). Con «Riduci movimento» resta un disegno fermo (`MinaC.tsx`, invariato). Nessuna sovrapposizione con i controlli (script delle schermate) |
 
@@ -152,5 +163,5 @@ Scenari della richiesta (`src/test/personalizationV2.test.ts`):
   editoriale (`src/data/recipeOrigins.ts`) e va rivista insieme al catalogo.
 - **Mina:** nessuna animazione nuova. Le reazioni usano pose e gesti già approvati di Mina C.
 - **Dispositivi:** provato sulla demo web e nei test. Non ancora su un iPhone reale.
-- **Questionario lasciato a metà:** chi aveva interrotto il vecchio questionario riparte dal passo con lo stesso
-  numero, che ora può essere una domanda diversa. Le risposte salvate restano.
+- **Questionario lasciato a metà:** risolto nella chiusura. I progressi si salvano per identificativo del passo e
+  quelli delle versioni precedenti vengono letti in modo sicuro: vedi [`chiusura/README.md`](chiusura/README.md).

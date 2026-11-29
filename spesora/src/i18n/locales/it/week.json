@@ -26,6 +26,7 @@
   "meal.a11yStatus": "{meal} alle {time}: {recipe}, {status}",
   "meal.hintDone": "Apre la ricetta",
   "meal.hint": "Apre la ricetta. Tieni premuto per cambiare, spostare o segnare il pasto.",
+  "meal.unsuitable": "non più adatto",
   "actions.alreadyDone": "Pasto già registrato: gli ingredienti non sono stati sottratti di nuovo.",
   "actions.shortfall": "Pasto registrato. In dispensa non risultavano: {list}.",
   "actions.completed": "Pasto completato",
@@ -64,5 +65,9 @@
   "cheaper.apply_one": "Applica {count} sostituzione",
   "cheaper.apply_other": "Applica {count} sostituzioni",
   "cheaper.instead": "al posto di {recipe}",
-  "cheaper.footnote": "Le alternative rispettano tutte le esclusioni alimentari, il tempo disponibile e il numero di persone."
+  "cheaper.footnote": "Le alternative rispettano tutte le esclusioni alimentari, il tempo disponibile e il numero di persone.",
+  "conflicts_one": "Il pasto «{recipe}» ({when}) non è più adatto alle tue preferenze: {reasons}. Tocca per cambiare ricetta.",
+  "conflicts_other": "{count} pasti non sono più adatti alle tue preferenze. Il primo è «{recipe}» ({when}): {reasons}. Tocca per cambiare ricetta.",
+  "conflictsHint": "Apre il pasto",
+  "issueFix": "Apre la preferenza da cambiare"
 }

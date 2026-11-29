@@ -179,7 +179,7 @@ describe('Test J — persistenza', () => {
     const service = new SpesoraService(db, catalog);
     await service.saveOnboardingStep({ servings: 3 }, 4);
     const snap = await service.snapshot(MONDAY);
-    expect(snap.onboarding).toEqual({ draft: { servings: 3 }, step: 4, completed: false });
+    expect(snap.onboarding).toEqual({ draft: { servings: 3 }, step: 4, progress: null, completed: false });
     expect(snap.profile).toBeNull();
   });
 

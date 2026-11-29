@@ -18,6 +18,7 @@ import { PortionProfileStep, QuantitiesStep, TastesStep } from './stepsPersonal'
 import { BudgetQuickStep, CuisineStep, KitchenStep, PrioritiesStep, ShoppingStep, validateCuisines } from './stepsV2';
 import type { MinaPose } from '../../ui/mascot/Mina';
 import { t } from '../../i18n';
+import { ONBOARDING_FLOW } from './progress';
 
 export interface StepDef {
   id: string;
@@ -26,7 +27,8 @@ export interface StepDef {
   Component: ComponentType<StepProps>;
   optional?: boolean;
   /** Messaggio di errore se il passo non è valido, altrimenti null. */
-  validate?: (d: OnboardingDraft) => string | null;
+  /** `inProfile`: modifica dal Profilo, con tutte le risposte già date. */
+  validate?: (d: OnboardingDraft, inProfile?: boolean) => string | null;
   /** Modificabile dalle Impostazioni. */
   editable?: boolean;
   /** Frase di Mina mostrata nel passo. */
@@ -302,6 +304,11 @@ export const STEPS: StepDef[] = [
 ];
 
 /** Passi del questionario iniziale, nell'ordine; gli altri si modificano solo dal Profilo. */
-export const ONBOARDING_STEPS: StepDef[] = STEPS.filter((s) => s.onboarding !== false);
+/** Passi del questionario nell'ordine di ONBOARDING_FLOW (identificativi stabili, vedi progress.ts). */
+export const ONBOARDING_STEPS: StepDef[] = ONBOARDING_FLOW.map((id) => {
+  const def = STEPS.find((s) => s.id === id && s.onboarding !== false);
+  if (!def) throw new Error(`Passo del questionario mancante: ${id}`);
+  return def;
+});
 
 export const PREVIEW_STEP = ONBOARDING_STEPS.length;

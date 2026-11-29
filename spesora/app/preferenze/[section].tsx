@@ -39,28 +39,30 @@ export default function EditPreference() {
   const [busy, setBusy] = useState(false);
   if (!def || !draft) return <Screen edges={['bottom']}>{null}</Screen>;
 
+  // «Salva e aggiorna il piano», «Salva senza aggiornare» o, se cambiano solo gli orari, salvataggio diretto
   const apply = async (mode: ReplanMode) => {
     setBusy(true);
     const work = () => run((s, today) => s.updateProfile(draft.profile, today, mode));
-    const replaced = mode === 'all' ? await withLoader(LOADER_TEXT.regenerate, work) : await work();
+    const result = mode === 'update' ? await withLoader(LOADER_TEXT.regenerate, work) : await work();
     setBusy(false);
-    if (replaced === undefined) return; // errore già mostrato, le risposte restano sullo schermo
-    if (mode === 'all') toast(t('profile:edit.replanned'));
-    else if (replaced > 0) toast(t('profile:edit.savedReplaced', { count: replaced }));
+    if (result === undefined) return; // errore già mostrato, le risposte restano sullo schermo
+    if (mode === 'update') toast(t('profile:edit.replanned'));
+    else if (result.conflicts > 0) toast(t('profile:edit.savedConflicts', { count: result.conflicts }), 'warning');
     else toast(t('profile:edit.saved'));
     goBack('/impostazioni');
   };
 
   const save = () => {
-    const problem = def.validate?.(draft) ?? null;
+    const problem = def.validate?.(draft, true) ?? null;
     if (problem) return setError(problem);
-    // cambia solo l'orario dei pasti (o niente): si salva senza toccare le ricette della settimana
-    if (!snapshot?.profile || !plansDiffer(snapshot.profile, draft.profile)) return void apply('incompatible');
+    // cambia solo l'orario dei pasti (o niente): nessuna ricetta cambia, si salva senza chiedere
+    if (!snapshot?.profile || !plansDiffer(snapshot.profile, draft.profile)) return void apply('times');
+    // tre scelte esplicite; «Annulla» (in fondo al foglio) chiude senza salvare nulla
     sheet.open(
       t('profile:replan.title'),
       [
-        { label: t('profile:replan.all'), onPress: () => void apply('all') },
-        { label: t('profile:replan.keep'), onPress: () => void apply('incompatible') },
+        { label: t('profile:replan.update'), onPress: () => void apply('update') },
+        { label: t('profile:replan.keep'), onPress: () => void apply('keep') },
       ],
       t('profile:replan.text'),
     );
@@ -76,6 +78,7 @@ export default function EditPreference() {
         </Text>
       ) : null}
       <def.Component
+        inProfile
         draft={draft}
         setDraft={(fn) => {
           setError(null);

@@ -155,8 +155,8 @@ describe('Scenario D — preferenze cambiate, conferma, ricalcolo', () => {
     const pick = catalog.catalog.recipes.find((r) => r.mealTypes.includes('cena') && cuisineFamilyOf(r) === 'italiana' && r.id !== manual.recipeId && r.totalMinutes <= 30)!;
     await service.replaceRecipe(manual.id, pick.id);
 
-    const changed = await service.updateProfile({ ...start, cuisines: ['italiana'], skill: 'principiante', priorities: { primary: 'velocita', secondary: null } }, MONDAY, 'all');
-    expect(changed).toBeGreaterThan(0);
+    const { replaced } = await service.updateProfile({ ...start, cuisines: ['italiana'], skill: 'principiante', priorities: { primary: 'velocita', secondary: null } }, MONDAY, 'update');
+    expect(replaced).toBeGreaterThan(0);
     snap = await service.snapshot(MONDAY);
     expect(snap.profile?.cuisines).toEqual(['italiana']);
     expect(snap.meals.find((m) => m.id === manual.id)?.recipeId).toBe(pick.id);
@@ -166,19 +166,22 @@ describe('Scenario D — preferenze cambiate, conferma, ricalcolo', () => {
     for (const line of snap.shopping.trips.flatMap((tr) => tr.lines)) for (const u of line.uses) expect(ids.has(u.mealId)).toBe(true);
   });
 
-  it('«Tieni i pasti attuali»: la settimana resta, cambiano solo i pasti non più adatti', async () => {
+  it('«Salva senza aggiornare»: la settimana resta com’è, i pasti con l’ingrediente escluso vengono segnalati', async () => {
     const start = profile({ servings: 2 });
     const { service } = await onboardedService(start, MONDAY);
     const before = await service.snapshot(MONDAY);
-    const changed = await service.updateProfile({ ...start, excludedIngredientIds: ['cipolla'], servings: 3 }, MONDAY, 'incompatible');
+    // un ingrediente davvero presente nel piano (non q.b.), così la prova non passa a vuoto
+    const target = recipeOf(before.meals[0]).ingredients.find((i) => !i.toTaste && !catalog.ingredient(i.ingredientId).staple)!.ingredientId;
+    const withTarget = before.meals.filter((m) => usesIngredient(m, target));
+    expect(withTarget.length).toBeGreaterThan(0);
+    const result = await service.updateProfile({ ...start, excludedIngredientIds: [target], servings: 3 }, MONDAY, 'keep');
     const after = await service.snapshot(MONDAY);
-    const withOnion = before.meals.filter((m) => usesIngredient(m, 'cipolla'));
-    expect(changed).toBe(withOnion.length);
-    for (const m of after.meals) {
-      expect(usesIngredient(m, 'cipolla')).toBe(false);
-      expect(m.servings).toBe(3);
-    }
-    for (const m of before.meals) if (!usesIngredient(m, 'cipolla')) expect(after.meals.find((a) => a.id === m.id)?.recipeId).toBe(m.recipeId);
+    expect(result).toEqual({ replaced: 0, conflicts: withTarget.length });
+    // nessun pasto cambiato, nemmeno le persone: il piano resta quello di prima
+    expect(after.meals).toEqual(before.meals);
+    expect(after.profile?.excludedIngredientIds).toEqual([target]);
+    expect(after.conflicts.map((c) => c.mealId).sort()).toEqual(withTarget.map((m) => m.id).sort());
+    for (const c of after.conflicts) expect(c.reasons).toContain('escluso');
   });
 
   it('le priorità dei profili precedenti vengono riprese (stile della settimana e obiettivo)', () => {

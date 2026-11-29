@@ -7,6 +7,7 @@ import { diffDays, formatLongDate, minutesToHHMM, rangeDays, weekdayOf, weekdayS
 import { useActionSheet } from '../../src/ui/ActionSheet';
 import type { PlannedMeal } from '../../src/core/domain/types';
 import { catalogIndex, useApp } from '../../src/features/app/AppProvider';
+import { conflictVars, issueAction, openConflict } from '../../src/features/meals/conflicts';
 import { useMealActions } from '../../src/features/meals/useMealActions';
 import { useT } from '../../src/i18n';
 import { recipeName } from '../../src/i18n/content';
@@ -59,6 +60,7 @@ export default function Week() {
   const snap = snapshot;
   const plan = snapshot.plan;
   const days = rangeDays(plan.startDate, diffDays(plan.startDate, plan.endDate) + 1);
+  const unsuitable = new Set(snap.conflicts.map((c) => c.mealId));
   const trips = new Map(snap.shopping.trips.filter((tr) => tr.lines.length > 0).map((tr) => [tr.date, tr]));
   const allDone = snap.meals.length > 0 && snap.meals.every((m) => m.status !== 'planned');
 
@@ -105,7 +107,15 @@ export default function Week() {
           {capitalize(range)}
         </Text>
       </View>
-      {snap.issues.length > 0 ? <InfoNote tone="warning" text={t('week:issues', { count: snap.issues.length, message: snap.issues[0].message })} /> : null}
+      {snap.issues.length > 0 ? <InfoNote tone="warning" text={t('week:issues', { count: snap.issues.length, message: snap.issues[0].message })} {...issueAction(snap.issues[0])} /> : null}
+      {snap.conflicts.length > 0 ? (
+        <InfoNote
+          tone="warning"
+          text={t('week:conflicts', { count: snap.conflicts.length, ...conflictVars(snap.conflicts[0]) })}
+          onPress={() => openConflict(snap.conflicts[0])}
+          hint={t('week:conflictsHint')}
+        />
+      ) : null}
 
       <View style={styles.days}>
         {days.map((d, i) => {
@@ -132,7 +142,7 @@ export default function Week() {
                 {meals.length === 0 ? (
                   <ListRow title={t('week:day.empty')} subtitle={t('week:day.free')} />
                 ) : (
-                  meals.map((m) => <MealRow key={m.id} meal={m} onMenu={() => actions.openMenu(m)} />)
+                  meals.map((m) => <MealRow key={m.id} meal={m} unsuitable={unsuitable.has(m.id)} onMenu={() => actions.openMenu(m)} />)
                 )}
                 {trip ? (
                   <ListRow
@@ -162,12 +172,13 @@ export default function Week() {
 }
 
 /** Un pasto del giorno: foto, nome, pasto e ora (o stato); tocco = ricetta, pressione lunga = altre azioni. */
-function MealRow({ meal, onMenu }: { meal: PlannedMeal; onMenu: () => void }) {
+function MealRow({ meal, unsuitable, onMenu }: { meal: PlannedMeal; unsuitable: boolean; onMenu: () => void }) {
   const { t } = useT();
   const recipe = catalogIndex.recipe(meal.recipeId);
   const name = recipe ? recipeName(recipe) : null;
   const done = meal.status !== 'planned';
-  const statusText = meal.status === 'cooked' ? t('week:meal.cooked') : meal.status === 'planned' ? null : t('week:meal.notCooked');
+  // un pasto che non rispetta più le preferenze resta, ma lo si dice: «non più adatto» al posto dell'ora
+  const statusText = meal.status === 'cooked' ? t('week:meal.cooked') : meal.status !== 'planned' ? t('week:meal.notCooked') : unsuitable ? t('week:meal.unsuitable') : null;
   const a11yVars = { meal: MEAL_LABELS[meal.mealType], time: minutesToHHMM(meal.timeMinutes), recipe: name ?? '' };
   return (
     <ListRow

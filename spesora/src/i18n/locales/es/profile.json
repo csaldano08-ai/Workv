@@ -45,10 +45,10 @@
   "edit.title": "Editar",
   "edit.save": "Guardar",
   "edit.saved": "Preferencias guardadas",
-  "edit.savedReplaced_one": "Preferencias guardadas: se sustituyó {count} comida que ya no encajaba",
-  "edit.savedReplaced_many": "Preferencias guardadas: se sustituyeron {count} comidas que ya no encajaban",
-  "edit.savedReplaced_other": "Preferencias guardadas: se sustituyeron {count} comidas que ya no encajaban",
   "edit.replanned": "Semana y lista de la compra actualizadas",
+  "edit.savedConflicts_one": "Preferencias guardadas. {count} comida ya no encaja: está señalada en Semana",
+  "edit.savedConflicts_many": "Preferencias guardadas. {count} comidas ya no encajan: están señaladas en Semana",
+  "edit.savedConflicts_other": "Preferencias guardadas. {count} comidas ya no encajan: están señaladas en Semana",
   "notifications.granted": "Permiso concedido: los recordatorios están programados en este iPhone.",
   "notifications.denied": "Permiso denegado: Mina funciona igualmente, pero sin avisos. Puedes reactivarlos en los Ajustes de iOS.",
   "notifications.undetermined": "Todavía no has dado permiso para las notificaciones.",
@@ -114,8 +114,8 @@
   "mina.pose.serving": "Mina Chef: sirve",
   "mina.pose.checklist": "Mina Chef: lista",
   "mina.pose.trasformazione": "Transformación en Mina Chef",
-  "replan.title": "¿Actualizo las próximas comidas?",
-  "replan.text": "Las recetas que elegiste, las comidas ya cocinadas y la compra hecha se quedan como están.",
-  "replan.all": "Sí, actualiza las próximas comidas",
-  "replan.keep": "No, mantén las comidas actuales (solo cambio las que ya no encajan)"
+  "replan.title": "¿Guardar los cambios?",
+  "replan.text": "Si actualizas, recalculo las próximas comidas y mantengo las recetas que elegiste, si siguen encajando. Si no, el plan se queda como está y te señalo las comidas que ya no encajan. Las comidas cocinadas y la compra ya hecha nunca cambian.",
+  "replan.keep": "Guardar sin actualizar",
+  "replan.update": "Guardar y actualizar el plan"
 }

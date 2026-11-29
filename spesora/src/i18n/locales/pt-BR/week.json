@@ -29,6 +29,7 @@
   "meal.a11yStatus": "{meal} às {time}: {recipe}, {status}",
   "meal.hintDone": "Abre a receita",
   "meal.hint": "Abre a receita. Mantenha pressionado para trocar, mover ou marcar a refeição.",
+  "meal.unsuitable": "não serve mais",
   "actions.alreadyDone": "Refeição já registrada: os ingredientes não foram descontados de novo.",
   "actions.shortfall": "Refeição registrada. Não constavam na despensa: {list}.",
   "actions.completed": "Refeição concluída",
@@ -69,5 +70,10 @@
   "cheaper.apply_many": "Aplicar {count} trocas",
   "cheaper.apply_other": "Aplicar {count} trocas",
   "cheaper.instead": "no lugar de {recipe}",
-  "cheaper.footnote": "As alternativas respeitam todas as restrições alimentares, o tempo disponível e o número de pessoas."
+  "cheaper.footnote": "As alternativas respeitam todas as restrições alimentares, o tempo disponível e o número de pessoas.",
+  "conflicts_one": "A refeição “{recipe}” ({when}) não combina mais com suas preferências: {reasons}. Toque para trocar a receita.",
+  "conflicts_many": "{count} refeições não combinam mais com suas preferências. A primeira é “{recipe}” ({when}): {reasons}. Toque para trocar a receita.",
+  "conflicts_other": "{count} refeições não combinam mais com suas preferências. A primeira é “{recipe}” ({when}): {reasons}. Toque para trocar a receita.",
+  "conflictsHint": "Abre a refeição",
+  "issueFix": "Abre a preferência que você pode mudar"
 }

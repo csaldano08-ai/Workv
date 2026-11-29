@@ -223,6 +223,8 @@
   "cuisines.howLabel": "Why are some cuisines missing?",
   "cuisines.howText": "I only show cuisines that have recipes in the catalogue; the number next to each says how many suit you. Cuisines don't depend on the app language and apply to lunches and dinners; breakfasts and snacks stay open. With “All” I use the whole catalogue.",
   "cuisines.invalid": "No recipe from these cuisines fits your choices: add another cuisine or choose “All”.",
+  "cuisines.allAvailable_one": "All cuisines: {count} recipe for your lunches and dinners",
+  "cuisines.allAvailable_other": "All cuisines: {count} recipes for your lunches and dinners",
   "cuisine.italiana": "Italian",
   "cuisine.francese": "French",
   "cuisine.spagnola": "Spanish",
