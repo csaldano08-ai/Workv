@@ -177,7 +177,7 @@ const PRENDE = (() => {
   const FEET = { L: [X - 2, 8, -9.5], R: [X - 10, 8, 9.5] };
   const state = (u, grabPt) => {
     const pose0 = breathe(body(u), u);
-    const dropPt = [CART_X + 40, 70, 34];
+    const dropPt = [CART_X + 48, 88, 26];
     const feet = { L: { ankle: toChar(FEET.L, X, YAW), pitch: 0 }, R: { ankle: toChar(FEET.R, X, YAW), pitch: 0 } };
     const wGrab = ramp(u, 0.12, U_GRAB) * (1 - ramp(u, U_GRAB + 0.05, 0.6));
     const wDrop = ramp(u, 0.75, 0.94) * (1 - ramp(u, U_DROP + 0.02, 1.18));
@@ -187,7 +187,9 @@ const PRENDE = (() => {
     else if (wDrop > 0) hands.R = { pos: toChar(dropPt, X, YAW), w: wDrop };
     const { pose, err } = constrain(pose0, { feet, hands });
     const palm = toStage(fk(pose)('wrR', [0, -4.6, 1.5]), X, YAW);
-    return { X, YAW, pose, err, palm, held: u >= U_GRAB && u < U_DROP, inCart: u >= U_DROP, onStand: u < U_GRAB, STAND_X, CART_X };
+    const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const mp = wGrab > 0.999 ? d3(palm, g) : wDrop > 0.999 ? d3(palm, dropPt) : null;
+    return { X, YAW, pose, err, palm, mp, held: u >= U_GRAB && u < U_DROP, inCart: u >= U_DROP, onStand: u < U_GRAB, STAND_X, CART_X };
   };
   return { state, U_GRAB, U_DROP };
 })();
@@ -203,10 +205,12 @@ function prende(R, u, d) {
   const grabPt = drawProduceSide(ctx, m, PRENDE.state(0, [0, 0]).STAND_X, 4);
   const s = PRENDE.state(u, grabPt);
   drawProduceSide(ctx, m, s.STAND_X, s.onStand ? 4 : 3);
-  note({ ikFoot: Math.max(s.err.footL ?? 0, s.err.footR ?? 0), visibile: true });
+  note({ ikFoot: Math.max(s.err.footL ?? 0, s.err.footR ?? 0), mano_prodotto: s.mp, visibile: true });
   const face = blink(s.onStand ? F2.concentrato : F2.soddisfatto, u, [0.8]);
   luca(R, m, s.X, s.YAW, { ...s.pose, pack: false }, face, { shadowRx: 22 });
-  const contents = s.inCart ? [{ kind: 'broccolo', slot: 1 }] : [];
+  const fall = clamp((u - PRENDE.U_DROP) / 0.16);
+  const rel = PRENDE.state(PRENDE.U_DROP - 1e-3, grabPt).palm;
+  const contents = s.inCart ? [{ kind: 'broccolo', slot: 1, at: [lerp(rel[0], s.CART_X + 44, EASE.i(fall)), lerp(rel[1] - 8, 52, EASE.i(fall))], rot: lerp(0.1, 0.05, fall) }] : [];
   drawCart(ctx, m, s.CART_X, 1, 0, contents, 'back');
   if (s.held) drawProduct(ctx, 'broccolo', m.x(s.palm[0]), m.y(s.palm[1] - 8), m.S, lerp(-0.3, 0.1, ramp(u, PRENDE.U_GRAB, PRENDE.U_DROP)));
   drawCart(ctx, m, s.CART_X, 1, 0, contents, 'front');

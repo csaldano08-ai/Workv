@@ -1,0 +1,181 @@
+{
+  "fotogrammi": 1656,
+  "inquadrature": {
+    "porte": {
+      "fotogrammi": 45
+    },
+    "entra": {
+      "fotogrammi": 63,
+      "footL_scivolamento_max_cm": 0.001,
+      "footL_distacco_max_cm": 0.01,
+      "footR_scivolamento_max_cm": 0.001,
+      "footR_distacco_max_cm": 0.01,
+      "ik_piedi_scarto_max_cm": 0.033,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "vuoto": {
+      "fotogrammi": 45
+    },
+    "pieno": {
+      "fotogrammi": 36
+    },
+    "ritorno": {
+      "fotogrammi": 27,
+      "footL_scivolamento_max_cm": 0.001,
+      "footL_distacco_max_cm": 0.009,
+      "footR_scivolamento_max_cm": 0.001,
+      "footR_distacco_max_cm": 0.009,
+      "ik_piedi_scarto_max_cm": 0.009,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "corsia": {
+      "fotogrammi": 36,
+      "footL_scivolamento_max_cm": 0.002,
+      "footL_distacco_max_cm": 0.009,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.009,
+      "ik_piedi_scarto_max_cm": 0.013,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "biscotti": {
+      "fotogrammi": 27
+    },
+    "occhi": {
+      "fotogrammi": 27
+    },
+    "presa": {
+      "fotogrammi": 45,
+      "ik_piedi_scarto_max_cm": 0.018,
+      "mano_prodotto_scarto_max_cm": 0.416
+    },
+    "dentro": {
+      "fotogrammi": 27
+    },
+    "patatine": {
+      "fotogrammi": 18
+    },
+    "anche": {
+      "fotogrammi": 27
+    },
+    "accumulo": {
+      "fotogrammi": 36
+    },
+    "colmo": {
+      "fotogrammi": 45,
+      "footL_scivolamento_max_cm": 0.001,
+      "footL_distacco_max_cm": 0.14,
+      "footR_scivolamento_max_cm": 0.009,
+      "footR_distacco_max_cm": 0.191,
+      "ik_piedi_scarto_max_cm": 0.191,
+      "ik_mani_scarto_max_cm": 1.77
+    },
+    "nastro": {
+      "fotogrammi": 36
+    },
+    "scanner": {
+      "fotogrammi": 18
+    },
+    "display": {
+      "fotogrammi": 36
+    },
+    "reazione": {
+      "fotogrammi": 45
+    },
+    "scontrino": {
+      "fotogrammi": 18
+    },
+    "incredulo": {
+      "fotogrammi": 45,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "borsa": {
+      "fotogrammi": 18
+    },
+    "tavolo": {
+      "fotogrammi": 36,
+      "ik_piedi_scarto_max_cm": 1.683
+    },
+    "estrae": {
+      "fotogrammi": 36
+    },
+    "alto": {
+      "fotogrammi": 36
+    },
+    "frigo": {
+      "fotogrammi": 36,
+      "footL_scivolamento_max_cm": 0.001,
+      "footL_distacco_max_cm": 0.026,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.01,
+      "ik_piedi_scarto_max_cm": 0.026
+    },
+    "interno": {
+      "fotogrammi": 45
+    },
+    "sconsolato": {
+      "fotogrammi": 63
+    },
+    "solleva": {
+      "fotogrammi": 27
+    },
+    "consulta": {
+      "fotogrammi": 27
+    },
+    "settimana": {
+      "fotogrammi": 45
+    },
+    "lista": {
+      "fotogrammi": 36
+    },
+    "soddisfatto": {
+      "fotogrammi": 27
+    },
+    "lista2": {
+      "fotogrammi": 36,
+      "ik_piedi_scarto_max_cm": 0.011,
+      "ik_mani_scarto_max_cm": 0.007
+    },
+    "spalla": {
+      "fotogrammi": 27
+    },
+    "broccolo": {
+      "fotogrammi": 18
+    },
+    "prende": {
+      "fotogrammi": 36,
+      "ik_piedi_scarto_max_cm": 0.018,
+      "mano_prodotto_scarto_max_cm": 0.421
+    },
+    "spunta": {
+      "fotogrammi": 27
+    },
+    "pasta": {
+      "fotogrammi": 45
+    },
+    "ripassa": {
+      "fotogrammi": 63,
+      "footL_scivolamento_max_cm": 0.001,
+      "footL_distacco_max_cm": 0.009,
+      "footR_scivolamento_max_cm": 0.001,
+      "footR_distacco_max_cm": 0.009,
+      "ik_piedi_scarto_max_cm": 0.046,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "piano": {
+      "fotogrammi": 36
+    },
+    "cuoce": {
+      "fotogrammi": 36
+    },
+    "piatto": {
+      "fotogrammi": 27
+    },
+    "tavola": {
+      "fotogrammi": 81,
+      "ik_mani_scarto_max_cm": 0.006
+    },
+    "finale": {
+      "fotogrammi": 90
+    }
+  }
+}

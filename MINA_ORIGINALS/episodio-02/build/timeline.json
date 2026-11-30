@@ -1,0 +1,316 @@
+{
+ "BPM": 100,
+ "BEAT": 0.6,
+ "BAR": 2.4,
+ "DUR": 55.2,
+ "SHOTS": [
+  {
+   "id": "porte",
+   "scene": 1,
+   "what": "Dettaglio: le porte automatiche si aprono",
+   "t0": 0,
+   "t1": 1.5
+  },
+  {
+   "id": "entra",
+   "scene": 1,
+   "what": "Campo medio: Luca entra sicuro spingendo il carrello vuoto (tracking laterale)",
+   "t0": 1.5,
+   "t1": 3.6
+  },
+  {
+   "id": "vuoto",
+   "scene": 1,
+   "what": "Dall'alto: il cestello del carrello vuoto",
+   "t0": 3.6,
+   "t1": 5.1
+  },
+  {
+   "id": "pieno",
+   "scene": 1,
+   "what": "Anticipazione (match cut): lo stesso cestello stracolmo",
+   "t0": 5.1,
+   "t1": 6.3
+  },
+  {
+   "id": "ritorno",
+   "scene": 1,
+   "what": "Ritorno: Luca tranquillo con il carrello vuoto entra in corsia",
+   "t0": 6.3,
+   "t1": 7.2
+  },
+  {
+   "id": "corsia",
+   "scene": 2,
+   "what": "Tre quarti: Luca cammina lungo la corsia (parallasse)",
+   "t0": 7.2,
+   "t1": 8.4
+  },
+  {
+   "id": "biscotti",
+   "scene": 2,
+   "what": "Dettaglio: biscotti in offerta",
+   "t0": 8.4,
+   "t1": 9.3
+  },
+  {
+   "id": "occhi",
+   "scene": 2,
+   "what": "Mezzo primo piano: gli occhi si illuminano",
+   "t0": 9.3,
+   "t1": 10.2
+  },
+  {
+   "id": "presa",
+   "scene": 2,
+   "what": "Campo medio: allunga la mano, prende, solleva, porta al carrello",
+   "t0": 10.2,
+   "t1": 11.7
+  },
+  {
+   "id": "dentro",
+   "scene": 2,
+   "what": "Dall'alto: la confezione appoggiata nel carrello",
+   "t0": 11.7,
+   "t1": 12.6
+  },
+  {
+   "id": "patatine",
+   "scene": 2,
+   "what": "Dettaglio: patatine in offerta",
+   "t0": 12.6,
+   "t1": 13.2
+  },
+  {
+   "id": "anche",
+   "scene": 2,
+   "what": "Mezzo primo piano: «Anche questi?»",
+   "t0": 13.2,
+   "t1": 14.1
+  },
+  {
+   "id": "accumulo",
+   "scene": 2,
+   "what": "Dall'alto: montaggio dell'accumulo",
+   "t0": 14.1,
+   "t1": 15.3
+  },
+  {
+   "id": "colmo",
+   "scene": 2,
+   "what": "Campo medio, dolly-out: il carrello ormai pieno",
+   "t0": 15.3,
+   "t1": 16.8
+  },
+  {
+   "id": "nastro",
+   "scene": 3,
+   "what": "Dettaglio: i prodotti sul nastro",
+   "t0": 16.8,
+   "t1": 18
+  },
+  {
+   "id": "scanner",
+   "scene": 3,
+   "what": "Dettaglio: lo scanner legge",
+   "t0": 18,
+   "t1": 18.6
+  },
+  {
+   "id": "display",
+   "scene": 3,
+   "what": "Il display completa il totale",
+   "t0": 18.6,
+   "t1": 19.8
+  },
+  {
+   "id": "reazione",
+   "scene": 3,
+   "what": "Mezzo primo piano: la sorpresa di Luca",
+   "t0": 19.8,
+   "t1": 21.3
+  },
+  {
+   "id": "scontrino",
+   "scene": 3,
+   "what": "Lo scontrino esce dalla stampante",
+   "t0": 21.3,
+   "t1": 21.9
+  },
+  {
+   "id": "incredulo",
+   "scene": 3,
+   "what": "Luca guarda lo scontrino, incredulo",
+   "t0": 21.9,
+   "t1": 23.4
+  },
+  {
+   "id": "borsa",
+   "scene": 4,
+   "what": "Transizione: la borsa della spesa passa davanti alla camera",
+   "t0": 23.4,
+   "t1": 24
+  },
+  {
+   "id": "tavolo",
+   "scene": 4,
+   "what": "Luca appoggia le borse sul tavolo",
+   "t0": 24,
+   "t1": 25.2
+  },
+  {
+   "id": "estrae",
+   "scene": 4,
+   "what": "Montaggio: i prodotti escono dalle borse",
+   "t0": 25.2,
+   "t1": 26.4
+  },
+  {
+   "id": "alto",
+   "scene": 4,
+   "what": "Dall'alto: il tavolo pieno di snack",
+   "t0": 26.4,
+   "t1": 27.6
+  },
+  {
+   "id": "frigo",
+   "scene": 4,
+   "what": "Luca apre il frigorifero",
+   "t0": 27.6,
+   "t1": 28.8
+  },
+  {
+   "id": "interno",
+   "scene": 4,
+   "what": "Dall'interno del frigo verso Luca",
+   "t0": 28.8,
+   "t1": 30.3
+  },
+  {
+   "id": "sconsolato",
+   "scene": 4,
+   "what": "Mezzo primo piano: sconsolato verso la camera",
+   "t0": 30.3,
+   "t1": 32.4
+  },
+  {
+   "id": "solleva",
+   "scene": 5,
+   "what": "Match cut: la stessa borsa sollevata prima della spesa successiva",
+   "t0": 32.4,
+   "t1": 33.3
+  },
+  {
+   "id": "consulta",
+   "scene": 5,
+   "what": "Luca consulta il piano sul telefono",
+   "t0": 33.3,
+   "t1": 34.2
+  },
+  {
+   "id": "settimana",
+   "scene": 5,
+   "what": "Schermata vera: la settimana di Mina",
+   "t0": 34.2,
+   "t1": 35.7
+  },
+  {
+   "id": "lista",
+   "scene": 5,
+   "what": "Schermata vera: la lista della spesa",
+   "t0": 35.7,
+   "t1": 36.9
+  },
+  {
+   "id": "soddisfatto",
+   "scene": 5,
+   "what": "Reazione soddisfatta",
+   "t0": 36.9,
+   "t1": 37.8
+  },
+  {
+   "id": "lista2",
+   "scene": 6,
+   "what": "Campo medio: in corsia con la lista",
+   "t0": 37.8,
+   "t1": 39
+  },
+  {
+   "id": "spalla",
+   "scene": 6,
+   "what": "Da dietro la spalla: il telefono leggibile",
+   "t0": 39,
+   "t1": 39.9
+  },
+  {
+   "id": "broccolo",
+   "scene": 6,
+   "what": "Dettaglio: il broccolo indicato",
+   "t0": 39.9,
+   "t1": 40.5
+  },
+  {
+   "id": "prende",
+   "scene": 6,
+   "what": "Luca prende il broccolo e lo mette nel carrello",
+   "t0": 40.5,
+   "t1": 41.7
+  },
+  {
+   "id": "spunta",
+   "scene": 6,
+   "what": "Il pollice spunta la voce (schermata vera)",
+   "t0": 41.7,
+   "t1": 42.6
+  },
+  {
+   "id": "pasta",
+   "scene": 6,
+   "what": "Match cut: la pasta, presa e spuntata",
+   "t0": 42.6,
+   "t1": 44.1
+  },
+  {
+   "id": "ripassa",
+   "scene": 6,
+   "what": "Passa davanti agli stessi biscotti, sorride e prosegue",
+   "t0": 44.1,
+   "t1": 46.2
+  },
+  {
+   "id": "piano",
+   "scene": 7,
+   "what": "Gli ingredienti sul piano della cucina",
+   "t0": 46.2,
+   "t1": 47.4
+  },
+  {
+   "id": "cuoce",
+   "scene": 7,
+   "what": "Montaggio breve della preparazione",
+   "t0": 47.4,
+   "t1": 48.6
+  },
+  {
+   "id": "piatto",
+   "scene": 7,
+   "what": "Il piatto pronto",
+   "t0": 48.6,
+   "t1": 49.5
+  },
+  {
+   "id": "tavola",
+   "scene": 7,
+   "what": "Luca soddisfatto a tavola",
+   "t0": 49.5,
+   "t1": 52.2
+  },
+  {
+   "id": "finale",
+   "scene": 8,
+   "what": "Mina V3, logo e «Un pensiero in meno.»",
+   "t0": 52.2,
+   "t1": 55.2
+  }
+ ]
+}

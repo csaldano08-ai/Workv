@@ -321,7 +321,8 @@ const PRESA = (() => {
     const p = PROD.biscotti;
     return [PROMO_X + 4 + (p.w * 0.45) / 2, PROMO.shelves[shelf] + p.h * 0.5, 0];
   })();
-  const dropPt = [CART_X + 40, 72, 34];
+  // punto di rilascio raggiungibile, appena dentro il bordo del cestello: poi la confezione cade sul fondo
+  const dropPt = [CART_X + 48, 88, 26];
   const FEET = { L: [X - 2, 8, -9.5], R: [X - 10, 8, 9.5] };
   const state = (u) => {
     const pose0 = breathe(body(u), u);
@@ -358,7 +359,11 @@ function presa(R, u, d) {
   const face = blink(s.onShelf ? F2.illuminato : F2.soddisfatto, u, [1.1]);
   luca(R, m, s.X, s.YAW, { ...s.pose, pack: false }, face, { shadowRx: 22 });
   // carrello parcheggiato in primo piano: rete di fondo, contenuto, confezione in mano, rete davanti
-  const contents = s.inCart ? [{ kind: 'biscotti', slot: 1 }] : [];
+  // dopo il rilascio la confezione cade dal palmo al fondo del cestello (0,16 s, accelerando)
+  const fall = clamp((u - PRESA.U_DROP) / 0.16);
+  const rel = PRESA.state(PRESA.U_DROP - 1e-3).palm;
+  const slotAt = [s.CART_X + 44, 52];
+  const contents = s.inCart ? [{ kind: 'biscotti', slot: 1, at: [lerp(rel[0], slotAt[0], EASE.i(fall)), lerp(rel[1] - 6, slotAt[1], EASE.i(fall))], rot: lerp(-0.4, 0.04, fall) }] : [];
   drawCart(ctx, m, s.CART_X, 1, 0, contents, 'back');
   if (s.held) {
     const rot = lerp(0, -0.4, ramp(u, PRESA.U_GRAB, PRESA.U_DROP));
