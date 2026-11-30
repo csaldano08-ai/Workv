@@ -46,7 +46,7 @@ const fx = (t, name, p = {}) => SFX.push({ t: +t.toFixed(4), name, ...p });
 // mattina
 for (let k = 0; k < 3; k++) fx(at(0, 0.25 + k * 1.0), 'vibra', { dur: 0.42 });
 fx(at(0, 3.15), 'tocco');
-fx(at(1, 1.3), 'sbadiglio_aria', { dur: 0.9 });
+fx(at(1, 1.3), 'sbadiglio_aria', { dur: 0.9 }); // sotto la voce: leggerissimo
 for (let k = 0; k < 5; k++) fx(at(1, 3) + 0.18 + k * 0.3, 'spazzolino', { dur: 0.26 });
 fx(at(2, 2), 'acqua', { dur: 1.15 });
 fx(at(3, 0) + 0.15, 'libro');
@@ -82,8 +82,8 @@ for (const t of [8.7, 9.2, 9.7, 13.4, 13.9, 14.4, 14.9, 15.4, 15.8, 16.3, 16.8, 
 
 /** Battute della voce narrante: inizio previsto (poi allineato alla presa scelta). */
 export const VO = [
-  { id: 'N1', t: 0.3 },
-  { id: 'N2', t: 4.3 },
+  { id: 'N1', t: 2.65 },
+  { id: 'N2', t: 7.0 },
   { id: 'N3', t: 10.85 },
   { id: 'N4', t: 20.0 },
   { id: 'N5', t: 27.7 },

@@ -1,168 +1,372 @@
 {
- "prese": [
-  {
-   "presa": "presa_1.wav",
-   "durata": 42.64,
-   "wer": 0.0,
-   "testo": "questo e luca ventun anni studente fuori sede la sua giornata parte di corsa lezioni laboratorio biblioteca e alle otto e mezza il gruppo di studio poi davanti al frigo la domanda di sempre cosa mangio stasera una ricetta un video un altra ricetta e intanto il tempo passa ma stasera la cena era gia decisa e alle otto e mezza luca e puntuale mina la tua settimana gia in tavola",
-   "battute": {
-    "N1": {
-     "a": 0.0,
-     "b": 4.58
-    },
-    "N2": {
-     "a": 5.08,
-     "b": 7.54
-    },
-    "N3": {
-     "a": 8.08,
-     "b": 15.58
-    },
-    "N4": {
-     "a": 16.1,
-     "b": 21.06
-    },
-    "N5": {
-     "a": 21.5,
-     "b": 28.64
-    },
-    "N6": {
-     "a": 28.64,
-     "b": 32.78
-    },
-    "N7": {
-     "a": 33.26,
-     "b": 36.8
-    },
-    "N8": {
-     "a": 37.7,
-     "b": 41.78
-    }
+ "N1": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "questo e luca ventun anni studente fuori sede",
+    "difetti": [],
+    "durata": 3.6,
+    "lenta": 0.133,
+    "ferma": 0.1,
+    "vuoto": 0.37,
+    "distanza_timbro": 0.671
    },
-   "entrano": {
-    "N1": false,
-    "N2": true,
-    "N3": false,
-    "N4": false,
-    "N5": false,
-    "N6": false,
-    "N7": true,
-    "N8": false
+   {
+    "presa": 2,
+    "testo": "questo e luca ventun anni studente fuori sede",
+    "difetti": [],
+    "durata": 3.52,
+    "lenta": 0.133,
+    "ferma": 0.05,
+    "vuoto": 0.28,
+    "distanza_timbro": 0.706
    },
-   "eccesso_s": 9.6
-  },
-  {
-   "presa": "presa_2.wav",
-   "durata": 39.44,
-   "wer": 0.0,
-   "testo": "questo e luca ventun anni studente fuori sede la sua giornata parte di corsa lezioni laboratorio biblioteca e alle otto e mezza il gruppo di studio poi davanti al frigo la domanda di sempre cosa mangio stasera una ricetta un video un altra ricetta e intanto il tempo passa ma stasera la cena era gia decisa e alle otto e mezza luca e puntuale mina la tua settimana gia in tavola",
-   "battute": {
-    "N1": {
-     "a": 0.0,
-     "b": 3.66
-    },
-    "N2": {
-     "a": 4.3,
-     "b": 6.4
-    },
-    "N3": {
-     "a": 7.4,
-     "b": 12.54
-    },
-    "N4": {
-     "a": 12.94,
-     "b": 18.12
-    },
-    "N5": {
-     "a": 18.34,
-     "b": 25.24
-    },
-    "N6": {
-     "a": 25.24,
-     "b": 29.22
-    },
-    "N7": {
-     "a": 29.22,
-     "b": 34.26
-    },
-    "N8": {
-     "a": 34.26,
-     "b": 38.86
-    }
+   {
+    "presa": 3,
+    "testo": "questo e luca ventun anni studente fuori sede",
+    "difetti": [],
+    "durata": 3.12,
+    "lenta": 0.127,
+    "ferma": 0.08,
+    "vuoto": 0.21,
+    "distanza_timbro": 0.601
    },
-   "entrano": {
-    "N1": false,
-    "N2": true,
-    "N3": false,
-    "N4": false,
-    "N5": false,
-    "N6": false,
-    "N7": false,
-    "N8": false
+   {
+    "presa": 4,
+    "testo": "questo e luca ventun anni studente fuori sede",
+    "difetti": [],
+    "durata": 3.6,
+    "lenta": 0.133,
+    "ferma": 0.09,
+    "vuoto": 0.24,
+    "distanza_timbro": 0.681
+   }
+  ],
+  "scelta": 3
+ },
+ "N2": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "la sua giornata parte di corsa",
+    "difetti": [],
+    "durata": 1.92,
+    "lenta": 0.076,
+    "ferma": 0.06,
+    "vuoto": 0.04,
+    "distanza_timbro": 0.429
    },
-   "eccesso_s": 8.15
-  },
-  {
-   "presa": "presa_3.wav",
-   "durata": 49.36,
-   "wer": 0.0,
-   "testo": "questo e luca ventun anni studente fuori sede la sua giornata parte di corsa lezioni laboratorio biblioteca e alle otto e mezza il gruppo di studio poi davanti al frigo la domanda di sempre cosa mangio stasera una ricetta un video un altra ricetta e intanto il tempo passa ma stasera la cena era gia decisa e alle otto e mezza luca e puntuale mina la tua settimana gia in tavola",
-   "battute": {
-    "N1": {
-     "a": 0.0,
-     "b": 6.28
-    },
-    "N2": {
-     "a": 7.5,
-     "b": 10.32
-    },
-    "N3": {
-     "a": 11.459999999999999,
-     "b": 19.68
-    },
-    "N4": {
-     "a": 20.72,
-     "b": 25.46
-    },
-    "N5": {
-     "a": 25.46,
-     "b": 34.3
-    },
-    "N6": {
-     "a": 34.3,
-     "b": 38.1
-    },
-    "N7": {
-     "a": 38.1,
-     "b": 43.66
-    },
-    "N8": {
-     "a": 43.66,
-     "b": 48.44
-    }
+   {
+    "presa": 2,
+    "testo": "la sua giornata parte di corsa",
+    "difetti": [],
+    "durata": 1.92,
+    "lenta": 0.076,
+    "ferma": 0.07,
+    "vuoto": 0.04,
+    "distanza_timbro": 0.479
    },
-   "entrano": {
-    "N1": false,
-    "N2": true,
-    "N3": false,
-    "N4": false,
-    "N5": false,
-    "N6": false,
-    "N7": false,
-    "N8": false
+   {
+    "presa": 3,
+    "testo": "la sua giornata parte di corsa",
+    "difetti": [],
+    "durata": 2.0,
+    "lenta": 0.084,
+    "ferma": 0.04,
+    "vuoto": 0.02,
+    "distanza_timbro": 0.382
    },
-   "eccesso_s": 15.87
-  }
- ],
- "scelta": "presa_2.wav",
- "durate_tagliate_s": {
-  "N1": 3.57,
-  "N2": 2.44,
-  "N3": 4.68,
-  "N4": 4.5,
-  "N5": 5.03,
-  "N6": 3.32,
-  "N7": 3.22,
-  "N8": 3.67
+   {
+    "presa": 4,
+    "testo": "la sua giornata parte di corsa",
+    "difetti": [],
+    "durata": 2.0,
+    "lenta": 0.076,
+    "ferma": 0.04,
+    "vuoto": 0.03,
+    "distanza_timbro": 0.452
+   }
+  ],
+  "scelta": 3
+ },
+ "N3": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "lezioni laboratorio biblioteca e alle otto e mezza il gruppo di studio",
+    "difetti": [],
+    "durata": 5.2,
+    "lenta": 0.151,
+    "ferma": 0.04,
+    "vuoto": 0.36,
+    "distanza_timbro": 0.571
+   },
+   {
+    "presa": 2,
+    "testo": "lezioni laboratorio biblioteca e alle otto e mezza il gruppo di studio",
+    "difetti": [],
+    "durata": 5.52,
+    "lenta": 0.157,
+    "ferma": 0.04,
+    "vuoto": 0.51,
+    "distanza_timbro": 0.483
+   },
+   {
+    "presa": 3,
+    "testo": "lezioni laboratorio biblioteca e alle otto e mezza il gruppo di studio",
+    "difetti": [
+     "vuoto 1.03s"
+    ],
+    "durata": 5.92,
+    "lenta": 0.08,
+    "ferma": 0.02,
+    "vuoto": 1.03,
+    "distanza_timbro": 0.501
+   },
+   {
+    "presa": 4,
+    "testo": "lezioni laboratorio biblioteca e alle otto e mezza il gruppo di studio",
+    "difetti": [],
+    "durata": 5.44,
+    "lenta": 0.149,
+    "ferma": 0.05,
+    "vuoto": 0.43,
+    "distanza_timbro": 0.542
+   }
+  ],
+  "scelta": 2
+ },
+ "N4": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "poi davanti al frigo la domanda di sempre cosa mangio stasera",
+    "difetti": [],
+    "durata": 4.24,
+    "lenta": 0.105,
+    "ferma": 0.03,
+    "vuoto": 0.32,
+    "distanza_timbro": 0.28
+   },
+   {
+    "presa": 2,
+    "testo": "poi davanti al frigo la domanda di sempre cosa mangio stasera",
+    "difetti": [],
+    "durata": 4.16,
+    "lenta": 0.095,
+    "ferma": 0.03,
+    "vuoto": 0.28,
+    "distanza_timbro": 0.335
+   },
+   {
+    "presa": 3,
+    "testo": "poi davanti al frigo la domanda di sempre cosa mangio stasera",
+    "difetti": [],
+    "durata": 4.56,
+    "lenta": 0.12,
+    "ferma": 0.02,
+    "vuoto": 0.4,
+    "distanza_timbro": 0.292
+   },
+   {
+    "presa": 4,
+    "testo": "poi davanti al frigo la domanda di sempre cosa mangio stasera",
+    "difetti": [],
+    "durata": 4.56,
+    "lenta": 0.105,
+    "ferma": 0.02,
+    "vuoto": 0.35,
+    "distanza_timbro": 0.33
+   }
+  ],
+  "scelta": 1
+ },
+ "N5": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "una ricetta un video un altra ricetta e intanto il tempo passa",
+    "difetti": [],
+    "durata": 5.2,
+    "lenta": 0.084,
+    "ferma": 0.02,
+    "vuoto": 0.31,
+    "distanza_timbro": 0.672
+   },
+   {
+    "presa": 2,
+    "testo": "una ricetta un video un altra ricetta e intanto il tempo passa",
+    "difetti": [],
+    "durata": 4.48,
+    "lenta": 0.08,
+    "ferma": 0.05,
+    "vuoto": 0.24,
+    "distanza_timbro": 0.511
+   },
+   {
+    "presa": 3,
+    "testo": "una ricetta un video un altra ricetta e intanto il tempo passa",
+    "difetti": [],
+    "durata": 4.72,
+    "lenta": 0.08,
+    "ferma": 0.03,
+    "vuoto": 0.3,
+    "distanza_timbro": 0.395
+   },
+   {
+    "presa": 4,
+    "testo": "una ricetta un video un altra ricetta e intanto il tempo passa",
+    "difetti": [],
+    "durata": 4.72,
+    "lenta": 0.08,
+    "ferma": 0.05,
+    "vuoto": 0.28,
+    "distanza_timbro": 0.365
+   }
+  ],
+  "scelta": 4
+ },
+ "N6": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "ma stasera la cena era gia decisa",
+    "difetti": [],
+    "durata": 2.48,
+    "lenta": 0.09,
+    "ferma": 0.05,
+    "vuoto": 0.11,
+    "distanza_timbro": 0.502
+   },
+   {
+    "presa": 2,
+    "testo": "ma stasera la cena era gia decisa",
+    "difetti": [],
+    "durata": 2.64,
+    "lenta": 0.093,
+    "ferma": 0.03,
+    "vuoto": 0.23,
+    "distanza_timbro": 0.51
+   },
+   {
+    "presa": 3,
+    "testo": "ma stasera la cena era gia decisa",
+    "difetti": [],
+    "durata": 2.64,
+    "lenta": 0.083,
+    "ferma": 0.04,
+    "vuoto": 0.25,
+    "distanza_timbro": 0.656
+   },
+   {
+    "presa": 4,
+    "testo": "ma stasera la cena era gia decisa",
+    "difetti": [],
+    "durata": 2.32,
+    "lenta": 0.083,
+    "ferma": 0.05,
+    "vuoto": 0.06,
+    "distanza_timbro": 0.592
+   }
+  ],
+  "scelta": 1
+ },
+ "N7": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "e alle 8 e mezza luca e puntuale",
+    "difetti": [
+     "testo"
+    ],
+    "durata": 2.64,
+    "lenta": 0.08,
+    "ferma": 0.05,
+    "vuoto": 0.19,
+    "distanza_timbro": 0.774
+   },
+   {
+    "presa": 2,
+    "testo": "e alle 8 e mezza luca e puntuale",
+    "difetti": [
+     "testo"
+    ],
+    "durata": 2.48,
+    "lenta": 0.078,
+    "ferma": 0.08,
+    "vuoto": 0.21,
+    "distanza_timbro": 0.958
+   },
+   {
+    "presa": 3,
+    "testo": "e alle otto e mezza luca e puntuale",
+    "difetti": [],
+    "durata": 2.72,
+    "lenta": 0.08,
+    "ferma": 0.04,
+    "vuoto": 0.15,
+    "distanza_timbro": 0.718
+   },
+   {
+    "presa": 4,
+    "testo": "e alle otto e mezza luca e puntuale",
+    "difetti": [],
+    "durata": 2.72,
+    "lenta": 0.085,
+    "ferma": 0.06,
+    "vuoto": 0.26,
+    "distanza_timbro": 0.632
+   }
+  ],
+  "scelta": 4
+ },
+ "N8": {
+  "prese": [
+   {
+    "presa": 1,
+    "testo": "mina la tua settimana gia in tavola",
+    "difetti": [
+     "vuoto 0.99s"
+    ],
+    "durata": 3.76,
+    "lenta": 0.215,
+    "ferma": 0.0,
+    "vuoto": 0.99,
+    "distanza_timbro": 0.615
+   },
+   {
+    "presa": 2,
+    "testo": "mina la tua settimana gia in tavola",
+    "difetti": [
+     "vuoto 0.98s"
+    ],
+    "durata": 3.68,
+    "lenta": 0.2,
+    "ferma": 0.0,
+    "vuoto": 0.98,
+    "distanza_timbro": 0.666
+   },
+   {
+    "presa": 3,
+    "testo": "mina la tua settimana gia in tavola",
+    "difetti": [],
+    "durata": 3.04,
+    "lenta": 0.21,
+    "ferma": 0.01,
+    "vuoto": 0.4,
+    "distanza_timbro": 0.414
+   },
+   {
+    "presa": 4,
+    "testo": "mina la tua settimana gia in tavola",
+    "difetti": [],
+    "durata": 3.36,
+    "lenta": 0.205,
+    "ferma": 0.0,
+    "vuoto": 0.6,
+    "distanza_timbro": 0.427
+   }
+  ],
+  "scelta": 3
  }
 }

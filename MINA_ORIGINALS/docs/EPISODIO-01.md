@@ -65,16 +65,22 @@ La pagina di ricerca delle ricette che Luca scorre prima della notifica è inven
 
 ## Voce narrante
 
-Un solo narratore esterno in italiano, nessun dialogo di Luca.
+Un solo narratore esterno in italiano, nessun dialogo di Luca. **Parte a 2,65 s**, quando la sveglia ha smesso di
+suonare e si vede Luca sul letto (nella prima versione partiva a 0,3 s sul telefono).
 
-- **Voce sintetica progettata da una descrizione** (Qwen3-TTS VoiceDesign), non clonata da nessuna persona reale. La
-  voce clonata usata in progetti precedenti richiede l'autorizzazione del proprietario e il file non è nel repository.
-- Tutta la narrazione si genera in un'unica chiamata per presa, così il timbro resta lo stesso in ogni battuta; poi
-  Whisper (large-v3-turbo) la trascrive con i tempi delle parole e la si taglia nelle otto battute.
-- Si scelgono la presa con il testo esatto e le battute che stanno meglio nei loro spazi; le pause interne più lunghe
-  di 0,24 s si accorciano a 0,18 s (timbro e intonazione non cambiano).
+- Il timbro è quello del campione che hai mandato (voce sintetica «Brian», Speechma): l'ho clonato con Qwen3-TTS
+  (Base 1.7B) a partire dal tuo campione di 8 s. È un clone, quindi **non è identico**: per un risultato identico si
+  generano le otto battute su Speechma e si sostituiscono i file in `episodio-01/audio/voce/` (N1–N8), il resto si
+  rifà da solo con `tools/audio.py`.
+- Ogni battuta è generata da sola, in 4 prese. Si scartano le prese con difetti misurabili: testo diverso dal copione
+  (Whisper), parole troppo lunghe per le loro lettere (vocali «bloccate»), tratti sostenuti e immobili, vuoti lunghi
+  dentro la frase. Tra le buone si sceglie quella con il timbro più vicino al campione. Le pause interne più lunghe di
+  0,3 s si accorciano a 0,2 s; tutte le battute hanno lo stesso livello.
+- Risultato: per ognuna delle otto battute esiste una presa senza difetti rilevati; il testo del mix finale,
+  ritrascritto con Whisper, coincide con il copione. **Non posso ascoltare**: naturalezza, pronuncia di «ventun» e di
+  «Mina» e piccoli artefatti vanno giudicati da te. Le misure di ogni presa sono in `audio/verifica_voce.json`.
 
-Testo:
+Testo (invariato):
 
 1. Questo è Luca: ventun anni, studente fuori sede.
 2. La sua giornata parte di corsa.
@@ -98,7 +104,7 @@ Tutto sintetizzato da `tools/audio.py` sulla stessa linea temporale delle immagi
   di Mina e accordo finale;
 - effetti motivati dalle azioni: vibrazione, tocco, spazzolino, acqua, cerniera, passi (dagli appoggi veri dei piedi),
   porta, zaino a terra, frigo, divano, scorrimento, notifica, bolle, coltello, tuffo, sfrigolio, padella, piatto;
-- la musica (−13 dB) e gli effetti (−9 dB) si abbassano sotto la voce; mix finale −14,0 LUFS, picco −1,4 dBTP.
+- la musica (−13 dB) e gli effetti (−9 dB) si abbassano sotto la voce; mix finale −14,1 LUFS, picco −1,0 dBTP.
 
 ## Controlli fatti
 
@@ -121,14 +127,12 @@ braccio non arrivava). Corretti i punti di appoggio e la postura, la scena è st
 avvicinamento alla notifica e tocco, mani sulla padella, salto della pasta). **Non ho potuto guardare il video in
 movimento né ascoltarlo**: ritmo, recitazione e suono vanno giudicati da te.
 
-**Voce**: tre prese, tutte con il testo esatto secondo Whisper; scelta la presa 2, quella che entra meglio negli
-spazi. Durata delle battute dopo l'accorciamento delle pause: 3,6 · 2,4 · 4,7 · 4,5 · 5,0 · 3,3 · 3,2 · 3,7 s.
-Una seconda serie di prese con un ritmo più veloce è stata fermata dopo oltre un'ora senza risultati.
+**Voce**: vedi la sezione «Voce narrante». Durata delle battute: 3,1 · 2,0 · 5,2 · 4,1 · 4,7 · 2,5 · 2,7 · 2,8 s.
 
 **Mix**: trascritto di nuovo con Whisper per verificare che la voce si capisca sopra musica ed effetti. Al primo
 tentativo due parole erano coperte («fuori sede» dal soffio dello sbadiglio, «di corsa» dall'attacco dell'acqua):
 abbassati musica ed effetti sotto la voce, resa la voce più presente e fatto entrare l'acqua più piano. Ora tutta la
-narrazione è riconosciuta esatta. Volume integrato −14,0 LUFS, picco −1,4 dBTP.
+narrazione è riconosciuta esatta. Volume integrato −14,1 LUFS, picco −1,0 dBTP.
 
 ## Limiti noti
 
