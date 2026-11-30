@@ -1,0 +1,103 @@
+{
+  "nota": "I tempi 'ancora' sono istanti d'inizio di ogni frase nel video (secondi), scelti sui tagli e sulle azioni reali, non sulle finestre indicative del brief.",
+  "voce_base": "Voce maschile italiana di circa trent'anni, timbro caldo e leggermente roco, tono confidenziale e amichevole, come un amico che commenta ad alta voce quello che vede. Pronuncia italiana nativa, naturale e spontanea, mai da doppiatore, da documentario o da televendita.",
+  "stili": {
+    "naturale": "Parlata naturale e quotidiana, ritmo scorrevole, emozione credibile e sobria.",
+    "espressiva": "Molto espressiva: forti variazioni di intonazione, enfasi marcata sulle parole chiave, emozione ben udibile ma sincera.",
+    "ironica": "Tono colloquiale e scherzoso, con ironia affettuosa, piccole pause comiche e inflessioni da chiacchiera tra amici."
+  },
+  "blocchi": [
+    {
+      "id": "B1", "finestra": "00:00-00:09", "finestra_video": "2,65-7,6 (parte dopo la sveglia: vedi Luca sul letto)",
+      "regia": "Partenza vivace e sorridente, enfasi su «sette» e «Dai, Luca».",
+      "testo": "Sveglia alle sette! Dai, Luca, che oggi non abbiamo un minuto da perdere!",
+      "frasi": [
+        { "testo": "Sveglia alle sette!", "ancora": 2.65, "enfasi": ["sette"] },
+        { "testo": "Dai, Luca, che oggi non abbiamo un minuto da perdere!", "dopo": 0.3, "enfasi": ["dai"] }
+      ]
+    },
+    {
+      "id": "B2", "finestra": "00:09-00:17",
+      "regia": "Elenco con ritmo crescente, breve pausa, domanda spontanea con una sfumatura di incredulità.",
+      "testo": "Lezioni, laboratorio, mille impegni… Ma come fa a starci dietro a tutto?",
+      "frasi": [
+        { "testo": "Lezioni, laboratorio, mille impegni…", "ancora": 10.95 },
+        { "testo": "Ma come fa a starci dietro a tutto?", "ancora": 13.35, "domanda": true }
+      ]
+    },
+    {
+      "id": "B3", "finestra": "00:17-00:26",
+      "regia": "«Finalmente a casa» è sollievo; «E adesso?» introduce di colpo il problema; «Cosa mangiamo stasera?» è una vera domanda; la frase finale diventa sempre meno sicura; «no?» è sconsolato.",
+      "testo": "Finalmente a casa! E adesso? Cosa mangiamo stasera? Dai, qualcosa in quel frigorifero ci sarà… no?",
+      "frasi": [
+        { "testo": "Finalmente a casa!", "ancora": 16.95 },
+        { "testo": "E adesso?", "ancora": 19.05, "domanda": true },
+        { "testo": "Cosa mangiamo stasera?", "ancora": 19.9, "domanda": true },
+        { "testo": "Dai, qualcosa in quel frigorifero ci sarà…", "ancora": 21.35 },
+        { "testo": "no?", "ancora": 23.95, "domanda": true }
+      ]
+    },
+    {
+      "id": "B4", "finestra": "00:26-00:34",
+      "regia": "Le prime due frasi annoiate ed esasperate; piccola pausa; «Luca!» per richiamarlo; la domanda sulla seconda laurea è una battuta, mai neutra; poi spazio per la reazione.",
+      "testo": "Una ricetta troppo lunga… questa troppo complicata… Luca! Stai cercando la cena o una seconda laurea?",
+      "frasi": [
+        { "testo": "Una ricetta troppo lunga…", "ancora": 27.4 },
+        { "testo": "questa troppo complicata…", "ancora": 28.95 },
+        { "testo": "Luca!", "ancora": 30.45 },
+        { "testo": "Stai cercando la cena o una seconda laurea?", "ancora": 30.95, "domanda": true }
+      ]
+    },
+    {
+      "id": "B5", "finestra": "00:34-00:40",
+      "regia": "Dopo il suono della notifica. «Aspetta!» è una vera sorpresa; poi entusiasmo e sollievo, senza tono da venditore: ha appena ricordato qualcosa di utile.",
+      "testo": "Aspetta! Ma certo, Mina! Pasta e broccoli, venti minuti. Ecco cosa avevi programmato!",
+      "frasi": [
+        { "testo": "Aspetta!", "ancora": 34.4, "sorpresa": true },
+        { "testo": "Ma certo, Mina!", "dopo": 0.25 },
+        { "testo": "Pasta e broccoli, venti minuti.", "ancora": 36.55 },
+        { "testo": "Ecco cosa avevi programmato!", "dopo": 0.2 }
+      ]
+    },
+    {
+      "id": "B6", "finestra": "00:40-00:48",
+      "regia": "Ritmo allegro e naturale sul montaggio della cucina; gli effetti respirano; «Oh!» è una piccola sorpresa positiva; l'ultima frase è un commento simpatico a Luca.",
+      "testo": "Acqua sul fuoco, pochi ingredienti, segui la ricetta… Oh! Ma guarda che non era poi così difficile!",
+      "frasi": [
+        { "testo": "Acqua sul fuoco,", "ancora": 40.25 },
+        { "testo": "pochi ingredienti,", "ancora": 41.35 },
+        { "testo": "segui la ricetta…", "ancora": 42.65 },
+        { "testo": "Oh!", "ancora": 44.85, "sorpresa": true },
+        { "testo": "Ma guarda che non era poi così difficile!", "dopo": 0.15 }
+      ]
+    },
+    {
+      "id": "B7", "finestra": "00:48-00:53",
+      "regia": "Voce soddisfatta e rilassata, ritmo più lento: la tensione della giornata è calata.",
+      "testo": "Finalmente si mangia! E senza passare un'altra serata a chiedersi cosa cucinare.",
+      "frasi": [
+        { "testo": "Finalmente si mangia!", "ancora": 48.7 },
+        { "testo": "E senza passare un'altra serata a chiedersi cosa cucinare.", "ancora": 50.15 }
+      ]
+    },
+    {
+      "id": "B8", "finestra": "00:53-00:56,4",
+      "regia": "Voce calda e sorridente, piccola pausa dopo «Mina», mai da spot.",
+      "testo": "Mina. La tua settimana, già in tavola.",
+      "frasi": [
+        { "testo": "Mina.", "ancora": 53.0 },
+        { "testo": "La tua settimana, già in tavola.", "dopo": 0.55 }
+      ]
+    }
+  ],
+  "regia_per_blocco": {
+    "B1": "vivace e sorridente, energia del mattino, enfasi su 'sette' e su 'Dai, Luca'",
+    "B2": "elenco con ritmo crescente, poi una breve pausa e una domanda spontanea con una sfumatura di incredulità",
+    "B3": "prima sollievo, poi di colpo la preoccupazione, domande vere con intonazione che sale, l'ultima frase sempre meno sicura e il 'no?' finale sconsolato",
+    "B4": "prima annoiato ed esasperato, una piccola pausa, 'Luca!' per richiamarlo, poi una battuta ironica sulla seconda laurea",
+    "B5": "'Aspetta!' è una vera sorpresa, poi sempre più entusiasmo e sollievo, senza tono da venditore",
+    "B6": "allegro e naturale, ritmo vivace, 'Oh!' di piacevole sorpresa, e un commento simpatico finale rivolto a Luca",
+    "B7": "soddisfatto e rilassato, ritmo lento e disteso",
+    "B8": "caldo e sorridente, una piccola pausa dopo 'Mina', mai pubblicitario"
+  }
+}
