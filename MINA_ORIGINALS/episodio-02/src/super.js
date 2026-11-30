@@ -376,12 +376,19 @@ function fillBay(ctx, m, X0, bw, seed, opts = {}) {
  * Corsia: parete di fondo con scaffali a campate, soffitto con plafoniere, pavimento a piastrelle. Dipinta una volta
  * su un livello (con margini per la camera). `from..to` in cm, `shot` = inquadratura base del livello.
  */
-export function buildAisle(shot, from = -400, to = 400, opts = {}) {
+export function buildAisle(shot0, from = -400, to = 400, opts = {}) {
+  // gli scaffali stanno 30 cm dietro il piano dell'azione: la loro base è più alta sullo schermo del piano di Luca
+  const shot = { ...shot0, gy: shot0.gy - (opts.back ?? 30) * shot0.S0 };
+  const m0 = baseMap(shot);
+  const extraL = Math.max(0, Math.ceil(-m0.x(from - 60)));
+  const extraR = Math.max(0, Math.ceil(m0.x(to + 60) - W));
   return makeLayer((ctx) => {
     const m = baseMap(shot);
     const top = -260;
+    const L0 = -260 - extraL;
+    const LW = W + 520 + extraL + extraR;
     ctx.fillStyle = vgrad(ctx, top, m.y(0), [[0, SUP.ceiling], [0.25, SUP.wall], [1, SUP.wallLow]]);
-    ctx.fillRect(-260, top, W + 520, m.y(0) + 260);
+    ctx.fillRect(L0, top, LW, m.y(0) + 260);
     // plafoniere
     for (let X = from; X <= to; X += 160) {
       const x = m.x(X);
@@ -428,25 +435,25 @@ export function buildAisle(shot, from = -400, to = 400, opts = {}) {
     }
     ctx.fillStyle = SUP.metal;
     ctx.fillRect(m.x(from), m.y(200), (to - from) * m.S, 4 * m.S);
-    floorTiles(ctx, m, 0, 140);
-  });
+    floorTiles(ctx, m, 0, 140, L0, LW);
+  }, 0, extraL, extraR);
 }
 
 /** Pavimento a piastrelle visto in leggera plongée (le righe si stringono verso il fondo). */
-export function floorTiles(ctx, m, Yback = 0, depth = 140) {
+export function floorTiles(ctx, m, Yback = 0, depth = 140, L0 = -300, LW = W + 600) {
   const y0 = m.y(Yback);
   ctx.fillStyle = vgrad(ctx, y0, H + 300, [[0, '#DCD2C1'], [1, SUP.floor]]);
-  ctx.fillRect(-300, y0, W + 600, H + 600);
+  ctx.fillRect(L0, y0, LW, H + 600);
   ctx.strokeStyle = SUP.floorLine;
   ctx.lineWidth = 2;
   for (let i = 1; i < 14; i++) {
     const y = y0 + Math.pow(i / 14, 1.6) * depth * m.S * 1.6;
     ctx.beginPath();
-    ctx.moveTo(-300, y);
-    ctx.lineTo(W + 300, y);
+    ctx.moveTo(L0, y);
+    ctx.lineTo(L0 + LW, y);
     ctx.stroke();
   }
-  for (let i = -30; i <= 30; i++) {
+  for (let i = Math.floor((L0 - W / 2) / (40 * m.S)) - 2; i <= Math.ceil((L0 + LW - W / 2) / (40 * m.S)) + 2; i++) {
     const x = W / 2 + i * 40 * m.S;
     ctx.beginPath();
     ctx.moveTo(x, y0);
@@ -454,7 +461,7 @@ export function floorTiles(ctx, m, Yback = 0, depth = 140) {
     ctx.stroke();
   }
   ctx.fillStyle = 'rgba(0,0,0,0.08)';
-  ctx.fillRect(-300, y0 - 2, W + 600, 6);
+  ctx.fillRect(L0, y0 - 2, LW, 6);
 }
 
 // ─────────────────────────────── testata delle offerte (di lato) ───────────────────────────────
@@ -875,3 +882,39 @@ export function drawBag(ctx, x, y, s, fill = 1, opts = {}) {
 }
 
 export { clamp, lerp };
+
+// ─────────────────────────────── banco della verdura (di lato) ───────────────────────────────
+
+/**
+ * Banco della verdura visto di lato: la faccia guarda verso −X (Luca arriva da sinistra), cassetta inclinata.
+ * `X` = bordo anteriore. `n` = broccoli rimasti. Restituisce il punto di presa del broccolo più vicino.
+ */
+export function drawProduceSide(ctx, m, X, n = 4, kind = 'broccolo') {
+  const d = 60;
+  // mobile in legno
+  rr(ctx, m.x(X), m.y(82), d * m.S, 82 * m.S, 2 * m.S);
+  ctx.fillStyle = '#B98C62';
+  ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,0.1)';
+  for (let i = 0; i < 5; i++) ctx.fillRect(m.x(X), m.y(70 - i * 14), d * m.S, 1.2 * m.S);
+  // cassetta inclinata (più alta dietro)
+  ctx.beginPath();
+  ctx.moveTo(m.x(X - 2), m.y(84));
+  ctx.lineTo(m.x(X + d), m.y(104));
+  ctx.lineTo(m.x(X + d), m.y(88));
+  ctx.lineTo(m.x(X - 2), m.y(82));
+  ctx.closePath();
+  ctx.fillStyle = '#D6B48A';
+  ctx.fill();
+  for (let i = n - 1; i >= 0; i--) {
+    const Xp = X + 8 + i * 13;
+    drawProduct(ctx, kind, m.x(Xp), m.y(86 + (Xp - X) * 0.32), m.S, -0.32 + (rand(i) - 0.5) * 0.2);
+  }
+  // bordo anteriore della cassetta e cartellino
+  rr(ctx, m.x(X - 3), m.y(92), 5 * m.S, 10 * m.S, 1 * m.S);
+  ctx.fillStyle = '#C79D6E';
+  ctx.fill();
+  priceTag(ctx, m.x(X - 1), m.y(80), m.S, PROD[kind].prezzo);
+  // cartello del reparto
+  return [X + 8, 86 + 8 * 0.32 + PROD[kind].h * 0.55];
+}

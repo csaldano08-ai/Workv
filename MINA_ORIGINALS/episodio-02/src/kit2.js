@@ -18,20 +18,27 @@ export const MARGIN = 260;
 /** Zone sicure dei social (Reels/TikTok): niente di importante qui. */
 export const SAFE = { top: 220, bottom: 1920 - 420, right: 1080 - 150, left: 60 };
 
-export function makeLayer(draw, blur = 0, w = W, h = H) {
+/**
+ * Livello dipinto una volta sola. `extraL` / `extraR` = pixel in più a sinistra e a destra (per le carrellate
+ * lunghe): il livello ricorda lo spostamento in `ox` e `drawLayer` ne tiene conto.
+ */
+export function makeLayer(draw, blur = 0, extraL = 0, extraR = 0) {
   const raw = document.createElement('canvas');
-  raw.width = w + MARGIN * 2;
-  raw.height = h + MARGIN * 2;
+  raw.width = W + MARGIN * 2 + extraL + extraR;
+  raw.height = H + MARGIN * 2;
   const c = raw.getContext('2d');
-  c.translate(MARGIN, MARGIN);
+  c.translate(MARGIN + extraL, MARGIN);
   draw(c);
-  if (!blur) return raw;
-  const out = document.createElement('canvas');
-  out.width = raw.width;
-  out.height = raw.height;
-  const o = out.getContext('2d');
-  o.filter = `blur(${blur}px)`;
-  o.drawImage(raw, 0, 0);
+  let out = raw;
+  if (blur) {
+    out = document.createElement('canvas');
+    out.width = raw.width;
+    out.height = raw.height;
+    const o = out.getContext('2d');
+    o.filter = `blur(${blur}px)`;
+    o.drawImage(raw, 0, 0);
+  }
+  out.ox = extraL;
   return out;
 }
 
@@ -61,7 +68,7 @@ export function drawLayer(ctx, layer, shot, cam, par = 1) {
   const m = mapper(shot, cam, par);
   ctx.save();
   m.apply(ctx);
-  ctx.drawImage(layer, -MARGIN, -MARGIN);
+  ctx.drawImage(layer, -MARGIN - (layer.ox ?? 0), -MARGIN);
   ctx.restore();
 }
 
