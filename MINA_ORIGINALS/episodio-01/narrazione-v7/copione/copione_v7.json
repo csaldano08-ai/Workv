@@ -5,10 +5,10 @@
   {
    "id": "B1",
    "recitazione": "vivace, confidenziale e naturale: presenta una persona che conosce",
-   "testo": "Luca è un universitario fuori sede. Ha un talento particolare: riesce a incastrare mille impegni in una sola giornata.",
+   "testo": "Luca è un universitario fuori sede. Ha un talento particolare: incastra mille impegni in una sola giornata.",
    "frasi": [
     {
-     "testo": "Luca è un universitario fuori sede. Ha un talento particolare: riesce a incastrare mille impegni in una sola giornata.",
+     "testo": "Luca è un universitario fuori sede. Ha un talento particolare: incastra mille impegni in una sola giornata.",
      "ancora": 2.65
     }
    ]
@@ -46,14 +46,14 @@
   {
    "id": "B4",
    "recitazione": "leggera esasperazione comica, battuta finale spontanea e ironica, non aggressiva",
-   "testo": "Questa richiede un'ora, quella mezzo supermercato… Luca, a questo punto cercare una ricetta è diventato un secondo lavoro!",
+   "testo": "Questa richiede un'ora, quella mezzo supermercato… Luca, ormai cercare una ricetta è diventato un secondo lavoro!",
    "frasi": [
     {
      "testo": "Questa richiede un'ora, quella mezzo supermercato…",
      "ancora": 27.0
     },
     {
-     "testo": "Luca, a questo punto cercare una ricetta è diventato un secondo lavoro!",
+     "testo": "Luca, ormai cercare una ricetta è diventato un secondo lavoro!",
      "ancora": 30.1
     }
    ]
@@ -84,10 +84,10 @@
   {
    "id": "B6",
    "recitazione": "allegro, un po' sarcastico nella parte finale, mai tono da pubblicità",
-   "testo": "Pochi ingredienti, una ricetta da seguire e finalmente Luca sta cucinando, invece di guardare qualcuno cucinare.",
+   "testo": "Pochi ingredienti, una ricetta da seguire e finalmente Luca cucina, invece di guardare qualcuno cucinare.",
    "frasi": [
     {
-     "testo": "Pochi ingredienti, una ricetta da seguire e finalmente Luca sta cucinando, invece di guardare qualcuno cucinare.",
+     "testo": "Pochi ingredienti, una ricetta da seguire e finalmente Luca cucina, invece di guardare qualcuno cucinare.",
      "ancora": 40.45
     }
    ]
@@ -95,10 +95,10 @@
   {
    "id": "B7",
    "recitazione": "calda e soddisfatta, rallenta, lascia sentire il sollievo",
-   "testo": "La cena è pronta. E il resto della serata è ancora suo.",
+   "testo": "La cena è pronta. E la serata è ancora tutta sua.",
    "frasi": [
     {
-     "testo": "La cena è pronta. E il resto della serata è ancora suo.",
+     "testo": "La cena è pronta. E la serata è ancora tutta sua.",
      "ancora": 48.8
     }
    ]
