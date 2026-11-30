@@ -1,0 +1,32 @@
+1
+00:00:00,300 --> 00:00:04,170
+Questo è Luca: ventun anni, studente fuori sede.
+
+2
+00:00:04,300 --> 00:00:07,040
+La sua giornata parte di corsa.
+
+3
+00:00:10,850 --> 00:00:15,830
+Lezioni, laboratorio, biblioteca. E alle otto e mezza, il gruppo di studio.
+
+4
+00:00:20,000 --> 00:00:24,800
+Poi, davanti al frigo, la domanda di sempre: cosa mangio stasera?
+
+5
+00:00:27,700 --> 00:00:33,030
+Una ricetta, un video, un'altra ricetta… e intanto, il tempo passa.
+
+6
+00:00:36,750 --> 00:00:40,370
+Ma stasera, la cena era già decisa.
+
+7
+00:00:48,200 --> 00:00:51,720
+E alle otto e mezza, Luca è puntuale.
+
+8
+00:00:52,300 --> 00:00:56,270
+Mina. La tua settimana, già in tavola.
+

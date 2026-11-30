@@ -12,11 +12,11 @@ export const SHOTS = {
   divano: { x0: 0, S0: 5.2, gy: 1007, cy: H * 0.45 },
 };
 
-const full = (ctx, fill) => {
+export const full = (ctx, fill) => {
   ctx.fillStyle = fill;
   ctx.fillRect(-MARGIN, -MARGIN, W + MARGIN * 2, H + MARGIN * 2);
 };
-function floor(ctx, m, Yback, c0, c1, x0) {
+export function floor(ctx, m, Yback, c0, c1, x0) {
   const y = m.y(Yback);
   ctx.fillStyle = vgrad(ctx, y, H + MARGIN, [[0, c0], [1, c1]]);
   ctx.fillRect(-MARGIN, y, W + MARGIN * 2, H + MARGIN - y);
@@ -29,12 +29,12 @@ function floor(ctx, m, Yback, c0, c1, x0) {
     ctx.stroke();
   }
 }
-function frame(ctx, m, X, Y, w, h, art) {
+export function frame(ctx, m, X, Y, w, h, art) {
   box(ctx, m, X - 3, Y - 3, w + 6, h + 6, 1, '#7A5A40');
   box(ctx, m, X, Y, w, h, 0.5, '#F3EADB');
   art?.(m.x(X), m.y(Y + h), w * m.S, h * m.S);
 }
-function plant(ctx, m, X, Y, s = 1, dark = false) {
+export function plant(ctx, m, X, Y, s = 1, dark = false) {
   ctx.fillStyle = dark ? '#3F6B45' : '#6E9A62';
   for (const [dx, dy, rx, ry, rot] of [
     [0, 30, 9, 26, 0],
@@ -53,8 +53,8 @@ function plant(ctx, m, X, Y, s = 1, dark = false) {
 // ─────────────────────────────── 1 · ingresso ───────────────────────────────
 
 /** Parete laterale in obliquo: la profondità q (cm verso la camera, dal muro di fondo) sposta di (−0,6·q, −0,3·q). */
-const WALL_X = 40;
-const BACK_Y = 22;
+export const WALL_X = 40;
+export const BACK_Y = 22;
 const obl = (q, h = 0) => [WALL_X - 0.6 * q, BACK_Y - 0.3 * q + h];
 export const DOOR = { hinge: 30, width: 80, height: 208, split: WALL_X - 0.6 * 70 };
 
@@ -81,7 +81,15 @@ function sideWall(ctx, m, withHall) {
   ctx.stroke();
 }
 
-export function buildIngresso() {
+/** Luce dell'ingresso per ora del giorno: cielo nella finestra, lampada, velatura della stanza. */
+const MOODS = {
+  mattina: { sky: ['#8FB8E0', '#C6DDF0', '#F4E6C4'], lamp: 0, sun: ['rgba(255,236,200,0.6)', 0.75], tint: 'rgba(196,214,236,0.18)' },
+  sera: { sky: ['#6C7FB0', '#E9A27A', '#F6C98A'], lamp: 0.8, sun: ['rgba(255,190,130,0.55)', 0.7], tint: null },
+  notte: { sky: ['#1C2340', '#2C3762', '#46507E'], lamp: 1, sun: ['rgba(120,140,220,0.25)', 0.4], tint: 'rgba(52,58,100,0.42)' },
+};
+
+export function buildIngresso(mood = 'sera') {
+  const L = MOODS[mood];
   const shot = SHOTS.ingresso;
   const m = baseMap(shot);
   const bg = makeLayer((ctx) => {
@@ -103,7 +111,7 @@ export function buildIngresso() {
     // finestra con la luce della sera
     const wx = 428;
     box(ctx, m, wx - 5, 88, 130, 134, 2, '#F4EBDC');
-    ctx.fillStyle = vgrad(ctx, m.y(217), m.y(93), [[0, '#6C7FB0'], [0.55, '#E9A27A'], [1, '#F6C98A']]);
+    ctx.fillStyle = vgrad(ctx, m.y(217), m.y(93), [[0, L.sky[0]], [0.55, L.sky[1]], [1, L.sky[2]]]);
     ctx.fillRect(m.x(wx), m.y(217), 120 * m.S, 124 * m.S);
     box(ctx, m, wx + 57, 93, 5, 124, 0, '#F4EBDC');
     box(ctx, m, wx, 150, 120, 4, 0, '#F4EBDC');
@@ -133,9 +141,25 @@ export function buildIngresso() {
       ctx.fillStyle = '#7E98A8';
       ctx.fillRect(x, y + h * 0.62, w, h * 0.38);
     });
-    glow(ctx, m.x(376), m.y(116), 170 * m.S, 'rgba(255,214,150,0.75)', 0.8);
-    glow(ctx, m.x(488), m.y(150), 230 * m.S, 'rgba(255,190,130,0.55)', 0.7);
+    if (L.tint) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = L.tint;
+      ctx.fillRect(-MARGIN, -MARGIN, W + MARGIN * 2, H + MARGIN * 2);
+      ctx.restore();
+    }
+    if (L.lamp) glow(ctx, m.x(376), m.y(116), 170 * m.S, 'rgba(255,214,150,0.75)', 0.8 * L.lamp);
+    glow(ctx, m.x(488), m.y(150), 230 * m.S, L.sun[0], L.sun[1]);
     sideWall(ctx, m, true);
+    if (L.tint) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = L.tint;
+      ctx.beginPath();
+      [[WALL_X, BACK_Y], [WALL_X, 420], [-200, 420], [-200, BACK_Y - 120]].forEach(([X, Y], i) => (i ? ctx.lineTo(m.x(X), m.y(Y)) : ctx.moveTo(m.x(X), m.y(Y))));
+      ctx.fill();
+      ctx.restore();
+    }
   }, 2.2);
   /** La parte di parete più vicina di Luca: lo copre finché è ancora fuori, lasciandolo vedere solo dal vano. */
   const near = makeLayer((ctx) => {
@@ -144,6 +168,11 @@ export function buildIngresso() {
     ctx.rect(-MARGIN, -MARGIN, m.x(DOOR.split) + MARGIN, H + MARGIN * 2);
     ctx.clip();
     sideWall(ctx, m, false);
+    if (L.tint) {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = L.tint;
+      ctx.fillRect(-MARGIN, -MARGIN, m.x(DOOR.split) + MARGIN, H + MARGIN * 2);
+    }
     ctx.restore();
   }, 1.2);
   const fg = makeLayer((ctx) => {

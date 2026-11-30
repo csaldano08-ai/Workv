@@ -1,0 +1,50 @@
+[
+ {
+  "id": "N1",
+  "inizio": 0.3,
+  "fine": 3.87,
+  "previsto": 0.3
+ },
+ {
+  "id": "N2",
+  "inizio": 4.3,
+  "fine": 6.74,
+  "previsto": 4.3
+ },
+ {
+  "id": "N3",
+  "inizio": 10.85,
+  "fine": 15.53,
+  "previsto": 10.85
+ },
+ {
+  "id": "N4",
+  "inizio": 20,
+  "fine": 24.5,
+  "previsto": 20
+ },
+ {
+  "id": "N5",
+  "inizio": 27.7,
+  "fine": 32.73,
+  "previsto": 27.7
+ },
+ {
+  "id": "N6",
+  "inizio": 36.75,
+  "fine": 40.07,
+  "previsto": 36.75
+ },
+ {
+  "id": "N7",
+  "inizio": 48.2,
+  "fine": 51.42,
+  "previsto": 48.2
+ },
+ {
+  "id": "N8",
+  "inizio": 52.3,
+  "fine": 55.97,
+  "previsto": 52.3
+ }
+]

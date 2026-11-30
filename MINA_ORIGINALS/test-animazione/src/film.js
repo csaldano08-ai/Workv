@@ -526,3 +526,6 @@ export function render(t) {
   ctx.clearRect(0, 0, W, H);
   [shot1, shot2, shot3][shotOf(tt)](tt);
 }
+
+/** Per l'episodio: gli stati delle tre inquadrature, riutilizzabili con altre camere. */
+export { S1, S2, S3 };

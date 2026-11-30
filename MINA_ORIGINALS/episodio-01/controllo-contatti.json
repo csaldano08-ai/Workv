@@ -1,0 +1,127 @@
+{
+  "fotogrammi": 1692,
+  "inquadrature": {
+    "sveglia": {
+      "fotogrammi": 72
+    },
+    "letto": {
+      "fotogrammi": 54,
+      "footL_scivolamento_max_cm": 0.002,
+      "footL_distacco_max_cm": 0.008,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.008,
+      "ik_piedi_scarto_max_cm": 0.01
+    },
+    "denti": {
+      "fotogrammi": 54,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "acqua": {
+      "fotogrammi": 36
+    },
+    "zaino": {
+      "fotogrammi": 36
+    },
+    "uscita": {
+      "fotogrammi": 72,
+      "footL_scivolamento_max_cm": 0.002,
+      "footL_distacco_max_cm": 0.009,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.009,
+      "ik_piedi_scarto_max_cm": 0.531
+    },
+    "giornata": {
+      "fotogrammi": 72,
+      "footL_scivolamento_max_cm": 0,
+      "footL_distacco_max_cm": 0.003,
+      "footR_scivolamento_max_cm": 0,
+      "footR_distacco_max_cm": 0.004,
+      "ik_piedi_scarto_max_cm": 0.005,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "strada": {
+      "fotogrammi": 72,
+      "footL_scivolamento_max_cm": 0.001,
+      "footL_distacco_max_cm": 0.009,
+      "footR_scivolamento_max_cm": 0.001,
+      "footR_distacco_max_cm": 0.009,
+      "ik_piedi_scarto_max_cm": 0.647
+    },
+    "ingresso": {
+      "fotogrammi": 126,
+      "footL_scivolamento_max_cm": 0.002,
+      "footL_distacco_max_cm": 0.043,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.043,
+      "ik_piedi_scarto_max_cm": 0.385,
+      "mano_zaino_scarto_max_cm": 0,
+      "zaino_sotto_pavimento_max_cm": 0
+    },
+    "frigo": {
+      "fotogrammi": 144,
+      "footL_scivolamento_max_cm": 0.003,
+      "footL_distacco_max_cm": 0.026,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.01,
+      "ik_piedi_scarto_max_cm": 0.026,
+      "mano_maniglia_frigo_scarto_max_cm": 0.008,
+      "mano_bordo_frigo_scarto_max_cm": 0.009,
+      "mano_sportello_scarto_max_cm": 0.01
+    },
+    "divano": {
+      "fotogrammi": 90,
+      "footL_scivolamento_max_cm": 0.003,
+      "footL_distacco_max_cm": 0.008,
+      "footR_scivolamento_max_cm": 0.003,
+      "footR_distacco_max_cm": 0.008,
+      "ik_piedi_scarto_max_cm": 0.01,
+      "bacino_cuscino_max_cm": 0
+    },
+    "ricerca": {
+      "fotogrammi": 108
+    },
+    "volto": {
+      "fotogrammi": 54
+    },
+    "notifica": {
+      "fotogrammi": 108
+    },
+    "app": {
+      "fotogrammi": 90
+    },
+    "pentola": {
+      "fotogrammi": 36
+    },
+    "tagliere": {
+      "fotogrammi": 36
+    },
+    "pasta": {
+      "fotogrammi": 36
+    },
+    "fornello": {
+      "fotogrammi": 72,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "padella": {
+      "fotogrammi": 36
+    },
+    "piatto": {
+      "fotogrammi": 36
+    },
+    "tavola": {
+      "fotogrammi": 72,
+      "ik_mani_scarto_max_cm": 0.006
+    },
+    "esce": {
+      "fotogrammi": 54,
+      "footL_scivolamento_max_cm": 0.002,
+      "footL_distacco_max_cm": 0.009,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.009,
+      "ik_piedi_scarto_max_cm": 0.531
+    },
+    "finale": {
+      "fotogrammi": 126
+    }
+  }
+}

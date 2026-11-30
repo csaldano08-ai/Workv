@@ -1,0 +1,38 @@
+{
+  "voce": "Voce narrante sintetica progettata da descrizione (nessuna clonazione di persone reali).",
+  "istruzione": "Voce maschile italiana adulta, sui trentacinque anni, calda e pacata, da narratore di uno spot: dizione chiara, ritmo naturale, un leggero sorriso nella voce, mai enfatico.",
+  "battute": [
+    {
+      "id": "N1",
+      "testo": "Questo è Luca: ventun anni, studente fuori sede."
+    },
+    {
+      "id": "N2",
+      "testo": "La sua giornata parte di corsa."
+    },
+    {
+      "id": "N3",
+      "testo": "Lezioni, laboratorio, biblioteca. E alle otto e mezza, il gruppo di studio."
+    },
+    {
+      "id": "N4",
+      "testo": "Poi, davanti al frigo, la domanda di sempre: cosa mangio stasera?"
+    },
+    {
+      "id": "N5",
+      "testo": "Una ricetta, un video, un'altra ricetta… e intanto, il tempo passa."
+    },
+    {
+      "id": "N6",
+      "testo": "Ma stasera, la cena era già decisa."
+    },
+    {
+      "id": "N7",
+      "testo": "E alle otto e mezza, Luca è puntuale."
+    },
+    {
+      "id": "N8",
+      "testo": "Mina. La tua settimana, già in tavola."
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+ "BPM": 100,
+ "BEAT": 0.6,
+ "BAR": 2.4,
+ "DUR": 56.4,
+ "SHOTS": [
+  {
+   "id": "sveglia",
+   "what": "Macro: la sveglia sul comodino, la mano la spegne",
+   "t0": 0,
+   "t1": 2.4
+  },
+  {
+   "id": "letto",
+   "what": "Luca seduto sul letto si stira e sbadiglia",
+   "t0": 2.4,
+   "t1": 4.2
+  },
+  {
+   "id": "denti",
+   "what": "Allo specchio: lavaggio dei denti",
+   "t0": 4.2,
+   "t1": 6
+  },
+  {
+   "id": "acqua",
+   "what": "Macro: il bicchiere si riempie",
+   "t0": 6,
+   "t1": 7.2
+  },
+  {
+   "id": "zaino",
+   "what": "Macro: libro e portatile nello zaino, cerniera",
+   "t0": 7.2,
+   "t1": 8.4
+  },
+  {
+   "id": "uscita",
+   "what": "Esce di casa: la porta si chiude (stessa inquadratura del rientro)",
+   "t0": 8.4,
+   "t1": 10.8
+  },
+  {
+   "id": "giornata",
+   "what": "Compressione del tempo: lezioni, laboratorio, biblioteca",
+   "t0": 10.8,
+   "t1": 13.2
+  },
+  {
+   "id": "strada",
+   "what": "Torna a casa al tramonto, si accendono i lampioni",
+   "t0": 13.2,
+   "t1": 15.6
+  },
+  {
+   "id": "ingresso",
+   "what": "Sera: rientra e appoggia lo zaino (test Fase 2)",
+   "t0": 15.6,
+   "t1": 19.8
+  },
+  {
+   "id": "frigo",
+   "what": "Frigo: guarda, esita, richiude (test Fase 2)",
+   "t0": 19.8,
+   "t1": 24.6
+  },
+  {
+   "id": "divano",
+   "what": "Si lascia cadere sul divano (test Fase 2)",
+   "t0": 24.6,
+   "t1": 27.6
+  },
+  {
+   "id": "ricerca",
+   "what": "Schermo: ricette, video, altre ricette; il tempo passa",
+   "t0": 27.6,
+   "t1": 31.2
+  },
+  {
+   "id": "volto",
+   "what": "Primo piano: la luce del telefono, lo sguardo che scorre",
+   "t0": 31.2,
+   "t1": 33
+  },
+  {
+   "id": "notifica",
+   "what": "Arriva la notifica vera di Mina",
+   "t0": 33,
+   "t1": 36.6
+  },
+  {
+   "id": "app",
+   "what": "Si apre la ricetta pianificata nell'app",
+   "t0": 36.6,
+   "t1": 39.6
+  },
+  {
+   "id": "pentola",
+   "what": "Macro: l'acqua bolle, il telefono in Modalità Cucina",
+   "t0": 39.6,
+   "t1": 40.8
+  },
+  {
+   "id": "tagliere",
+   "what": "Macro: le cimette di broccolo",
+   "t0": 40.8,
+   "t1": 42
+  },
+  {
+   "id": "pasta",
+   "what": "Macro: pasta e cimette nella pentola",
+   "t0": 42,
+   "t1": 43.2
+  },
+  {
+   "id": "fornello",
+   "what": "Luca ai fornelli, contento",
+   "t0": 43.2,
+   "t1": 45.6
+  },
+  {
+   "id": "padella",
+   "what": "Macro: la padella, la crema verde",
+   "t0": 45.6,
+   "t1": 46.8
+  },
+  {
+   "id": "piatto",
+   "what": "Macro: il piatto servito",
+   "t0": 46.8,
+   "t1": 48
+  },
+  {
+   "id": "tavola",
+   "what": "Mangia, guarda l’ora: 20:14",
+   "t0": 48,
+   "t1": 50.4
+  },
+  {
+   "id": "esce",
+   "what": "Esce per il gruppo di studio: la porta si chiude",
+   "t0": 50.4,
+   "t1": 52.2
+  },
+  {
+   "id": "finale",
+   "what": "Chiusura: Mina e lo slogan",
+   "t0": 52.2,
+   "t1": 56.4
+  }
+ ],
+ "SFX": [
+  {
+   "t": 0.15,
+   "name": "vibra",
+   "dur": 0.42
+  },
+  {
+   "t": 0.75,
+   "name": "vibra",
+   "dur": 0.42
+  },
+  {
+   "t": 1.35,
+   "name": "vibra",
+   "dur": 0.42
+  },
+  {
+   "t": 1.89,
+   "name": "tocco"
+  },
+  {
+   "t": 3.18,
+   "name": "sbadiglio_aria",
+   "dur": 0.9
+  },
+  {
+   "t": 4.38,
+   "name": "spazzolino",
+   "dur": 0.26
+  },
+  {
+   "t": 4.68,
+   "name": "spazzolino",
+   "dur": 0.26
+  },
+  {
+   "t": 4.98,
+   "name": "spazzolino",
+   "dur": 0.26
+  },
+  {
+   "t": 5.28,
+   "name": "spazzolino",
+   "dur": 0.26
+  },
+  {
+   "t": 5.58,
+   "name": "spazzolino",
+   "dur": 0.26
+  },
+  {
+   "t": 6,
+   "name": "acqua",
+   "dur": 1.15
+  },
+  {
+   "t": 7.35,
+   "name": "libro"
+  },
+  {
+   "t": 7.75,
+   "name": "cerniera",
+   "dur": 0.5
+  },
+  {
+   "t": 10.55,
+   "name": "porta_chiude"
+  },
+  {
+   "t": 10.8,
+   "name": "pop",
+   "k": 0
+  },
+  {
+   "t": 11.4,
+   "name": "pop",
+   "k": 1
+  },
+  {
+   "t": 12,
+   "name": "pop",
+   "k": 2
+  },
+  {
+   "t": 12.6,
+   "name": "pop",
+   "k": 3
+  },
+  {
+   "t": 15.65,
+   "name": "porta_apre"
+  },
+  {
+   "t": 19.15,
+   "name": "zaino_terra"
+  },
+  {
+   "t": 20.4,
+   "name": "frigo_apre"
+  },
+  {
+   "t": 24.35,
+   "name": "frigo_chiude"
+  },
+  {
+   "t": 25.2,
+   "name": "divano"
+  },
+  {
+   "t": 27.95,
+   "name": "scorri"
+  },
+  {
+   "t": 28.55,
+   "name": "scorri"
+  },
+  {
+   "t": 29.15,
+   "name": "scorri"
+  },
+  {
+   "t": 29.75,
+   "name": "scorri"
+  },
+  {
+   "t": 30.35,
+   "name": "scorri"
+  },
+  {
+   "t": 30.95,
+   "name": "scorri"
+  },
+  {
+   "t": 33.2,
+   "name": "scorri"
+  },
+  {
+   "t": 33.65,
+   "name": "scorri"
+  },
+  {
+   "t": 34.1,
+   "name": "scorri"
+  },
+  {
+   "t": 33.6,
+   "name": "notifica_mina"
+  },
+  {
+   "t": 36.3,
+   "name": "tocco"
+  },
+  {
+   "t": 39.15,
+   "name": "tocco"
+  },
+  {
+   "t": 39.6,
+   "name": "bolle",
+   "dur": 1.2
+  },
+  {
+   "t": 40.85,
+   "name": "taglio"
+  },
+  {
+   "t": 41.45,
+   "name": "taglio"
+  },
+  {
+   "t": 42.2,
+   "name": "tuffo"
+  },
+  {
+   "t": 43.2,
+   "name": "sfrigola",
+   "dur": 2.4
+  },
+  {
+   "t": 45.85,
+   "name": "salto_padella"
+  },
+  {
+   "t": 47,
+   "name": "piatto"
+  },
+  {
+   "t": 48.9,
+   "name": "forchetta"
+  },
+  {
+   "t": 51.7,
+   "name": "porta_chiude"
+  },
+  {
+   "t": 52.3,
+   "name": "firma_mina"
+  },
+  {
+   "t": 8.7,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 9.2,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 9.7,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 13.4,
+   "name": "passo",
+   "strada": true
+  },
+  {
+   "t": 13.9,
+   "name": "passo",
+   "strada": true
+  },
+  {
+   "t": 14.4,
+   "name": "passo",
+   "strada": true
+  },
+  {
+   "t": 14.9,
+   "name": "passo",
+   "strada": true
+  },
+  {
+   "t": 15.4,
+   "name": "passo",
+   "strada": true
+  },
+  {
+   "t": 15.8,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 16.3,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 16.8,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 17.3,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 17.8,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 50.7,
+   "name": "passo",
+   "strada": false
+  },
+  {
+   "t": 51.2,
+   "name": "passo",
+   "strada": false
+  }
+ ],
+ "VO": [
+  {
+   "id": "N1",
+   "t": 0.3
+  },
+  {
+   "id": "N2",
+   "t": 4.3
+  },
+  {
+   "id": "N3",
+   "t": 10.85
+  },
+  {
+   "id": "N4",
+   "t": 20
+  },
+  {
+   "id": "N5",
+   "t": 27.7
+  },
+  {
+   "id": "N6",
+   "t": 36.75
+  },
+  {
+   "id": "N7",
+   "t": 48.2
+  },
+  {
+   "id": "N8",
+   "t": 52.3
+  }
+ ]
+}

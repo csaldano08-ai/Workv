@@ -45,6 +45,14 @@ function trace(ctx, s) {
     ctx.moveTo(s.pts[0][0], s.pts[0][1]);
     for (let i = 1; i < 4; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
     ctx.closePath();
+  } else if (s.t === 'mesh') {
+    // più tasselli con lo stesso verso in un solo tracciato: riempiti insieme non lasciano fessure tra loro
+    ctx.beginPath();
+    for (const q of s.polys) {
+      ctx.moveTo(q[0][0], q[0][1]);
+      for (let i = 1; i < q.length; i++) ctx.lineTo(q[i][0], q[i][1]);
+      ctx.closePath();
+    }
   } else if (s.t === 'rr') {
     ctx.save();
     ctx.translate(s.x, s.y);
@@ -600,6 +608,51 @@ export function drawLuca(R, opts) {
     }
   }
   const headShape = hullPts(headPts);
+  // Calotta di capelli: la superficie della testa sopra l'attaccatura (piano inclinato, più bassa dietro), un poco
+  // più grande del cranio. Se ne disegnano solo i tasselli rivolti verso la camera, uniti in un'unica forma: copre il
+  // cuoio capelluto da qualunque angolo (a testa china restava una «pelata») senza mai coprire il viso.
+  const egg = (v, u, k = 1.06) => {
+    const sy = Math.cos(v);
+    const t = Math.pow(Math.max(0, -sy), 1.5);
+    return [Math.sin(v) * Math.cos(u) * (1 - 0.12 * t) * 12.6 * k, 11.2 + sy * (sy < 0 ? 13.4 : 15.4) * k, 1 + Math.sin(v) * Math.sin(u) * (1 - 0.1 * t) * 13.4 * k];
+  };
+  const above = (q) => q[1] - (13.5 + 0.43 * q[2]);
+  const NU = 48;
+  const NW = 10;
+  const edge = [];
+  for (let j = 0; j <= NU; j++) {
+    const u = (j / NU) * Math.PI * 2;
+    let lo = 0;
+    let hi = Math.PI;
+    for (let it = 0; it < 18; it++) {
+      const mid = (lo + hi) / 2;
+      if (above(egg(mid, u)) > 0) lo = mid;
+      else hi = mid;
+    }
+    edge.push(lo);
+  }
+  const grid = [];
+  for (let j = 0; j <= NU; j++) {
+    const u = (j / NU) * Math.PI * 2;
+    const col = [];
+    for (let i = 0; i <= NW; i++) col.push(egg((i / NW) * edge[j], u));
+    grid.push(col);
+  }
+  const mw = H.matrixWorld;
+  const polys = [];
+  const capPts = [];
+  for (let j = 0; j < NU; j++) {
+    for (let i = 0; i < NW; i++) {
+      const q = [grid[j][i], grid[j + 1][i], grid[j + 1][i + 1], grid[j][i + 1]];
+      const c = [0, 1, 2].map((k) => (q[0][k] + q[1][k] + q[2][k] + q[3][k]) / 4);
+      const n = V(c[0] / (12.6 * 12.6), (c[1] - 11.2) / (15.4 * 15.4), (c[2] - 1) / (13.4 * 13.4)).transformDirection(mw);
+      if (n.z <= -0.02) continue;
+      const poly = q.map((v) => P.pt(H, v).slice(0, 2));
+      polys.push(poly);
+      capPts.push(...poly);
+    }
+  }
+  const hairCap = polys.length ? { t: 'mesh', pts: capPts, polys } : null;
   const nose = P.ell(H, [0, 9.2, 13.9], [1.8, 2.2, 2.6]);
   add(Math.max(torsoZ + 1, headZ + 4), () => {
     const hairOpts = { shadeColor: PAL.hairDark, lightColor: PAL.hairLight };
@@ -608,7 +661,8 @@ export function drawLuca(R, opts) {
     const nearEars = ears.filter((e) => e.z >= headZ + 2);
     G([...farEars, headShape, nose], PAL.skin, { shadeColor: PAL.skinShade, lightColor: PAL.skinLight });
     drawFace(R, P, H, ex, [headShape, nose]);
-    if (hairFront.length) G(hairFront, PAL.hair, { ...hairOpts, contact: style.contact ? undefined : false });
+    const front = hairCap ? [hairCap, ...hairFront] : hairFront;
+    if (front.length) G(front, PAL.hair, { ...hairOpts, contact: style.contact ? undefined : false });
     if (nearEars.length) G(nearEars, PAL.skin, { shadeColor: PAL.skinShade, shadeScale: 0.4 });
     if (ex.mark === '?' && opts.mark !== false) {
       const m = P.pt(H, [17, 31, 0]);

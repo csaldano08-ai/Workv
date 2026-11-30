@@ -1,15 +1,16 @@
 # Mina Originals
 
-Cortometraggi animati di Mina. Stile proprietario in costruzione: `mina-cinematic-slice-of-life`.
+Cortometraggi animati di Mina. Stile proprietario: `mina-cinematic-slice-of-life` (concept B, 2.5D).
 
-Stato: **Fase 2 consegnata** (test di animazione nel concept B, 2.5D), in attesa di giudizio. Nessun episodio prodotto.
+Stato: **Episodio 1 consegnato**, in attesa di giudizio.
 
 - `docs/FASE-1-PROPOSTA.md` — concept, motore proposto, tecniche scelte, confronto dei rig, proposta di stile.
-- `docs/FASE-2-TEST.md` — test di animazione: cosa si vede, come è fatto, controllo dei contatti, limiti.
-- `luca-concepts/tavole/` — le tre tavole di Luca (A 2D cel, B 2.5D, C 3D).
-- `luca-concepts/src/` — rig: scheletro, pose ed espressioni (`model.js`), disegno 2D (`draw2d.js`), modello 3D.
-- `test-animazione/` — il test della Fase 2: `src/` (animazione, ambienti, camera), `tools/` (resa e controlli),
-  `video/luca-test-fase2.mp4`.
+- `docs/FASE-2-TEST.md` — test di animazione: come è fatto, controllo dei contatti, limiti.
+- `docs/EPISODIO-01.md` — l'episodio: storia, inquadrature, interfaccia vera di Mina, voce, musica, controlli.
+- `luca-concepts/` — rig di Luca: scheletro, pose, espressioni (`src/model.js`), disegno 2D (`src/draw2d.js`), tavole.
+- `test-animazione/` — il test della Fase 2 (riusato dall'episodio per il rientro serale).
+- `episodio-01/` — l'episodio: `src/` (scene e linea temporale), `tools/` (resa, voce, audio, controlli),
+  `assets/ui/` (schermate vere dell'app), `audio/` (voce, musica, effetti, mix), `video/`.
 
 ## Avvio
 
@@ -23,7 +24,8 @@ npm install
 python3 -m http.server 8140
 ```
 
-- Tavole: `http://localhost:8140/luca-concepts/sheet.html?c=A` (oppure `c=B`, `c=C`; il concept C usa WebGL).
+- Episodio: `http://localhost:8140/episodio-01/index.html?play=1` (anteprima senza audio).
 - Test di animazione: `http://localhost:8140/test-animazione/index.html?play=1`.
+- Tavole: `http://localhost:8140/luca-concepts/sheet.html?c=B` (oppure `c=A`, `c=C`; il concept C usa WebGL).
 
-L'app non è stata modificata: questa cartella è indipendente da `spesora/`.
+L'app non è stata modificata: questa cartella è indipendente da `spesora/` (ne legge solo la mascotte V3 e il logo).
