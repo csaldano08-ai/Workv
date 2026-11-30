@@ -1,0 +1,133 @@
+{
+ "regola": "Un solo narratore (voce ufficiale VoxCPM2 dell'EP01). Le note di recitazione NON vanno al TTS.",
+ "blocchi": [
+  {
+   "id": "S1",
+   "testo": "Ti è mai capitato di entrare al supermercato per comprare due cose… e uscire con mezzo supermercato?",
+   "recitazione": "domanda spontanea a un amico; «due cose» tranquillo, breve pausa, «mezzo supermercato» ironico",
+   "frasi": [
+    {
+     "testo": "Ti è mai capitato di entrare al supermercato per comprare due cose…"
+    },
+    {
+     "testo": "e uscire con mezzo supermercato?"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "testo": "Eh, ma questi sono in offerta! Anche questi? Ah, beh… allora prendiamo pure quelli!",
+   "recitazione": "entusiasmo leggermente ironico; «Anche questi?» domanda sorpresa; esitazione prima di «Ah, beh»; finale comico",
+   "frasi": [
+    {
+     "testo": "Eh, ma questi sono in offerta!"
+    },
+    {
+     "testo": "Anche questi?"
+    },
+    {
+     "testo": "Ah, beh…"
+    },
+    {
+     "testo": "allora prendiamo pure quelli!"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "testo": "Tutto molto conveniente… finché non arrivi alla cassa. Ah! Conveniente, insomma.",
+   "recitazione": "sicuro, rallenta su «finché non arrivi alla cassa»; «Ah!» sorpresa vera; pausa comica; ironia contenuta",
+   "frasi": [
+    {
+     "testo": "Tutto molto conveniente…"
+    },
+    {
+     "testo": "finché non arrivi alla cassa."
+    },
+    {
+     "testo": "Ah!"
+    },
+    {
+     "testo": "Conveniente, insomma."
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "testo": "E la cosa più bella? Torni a casa, apri le borse e ti accorgi che non hai comprato niente di quello che ti serviva per cena!",
+   "recitazione": "domanda ironicamente ottimista, poi colloquiale, incredulità crescente, enfasi su «per cena»",
+   "frasi": [
+    {
+     "testo": "E la cosa più bella?"
+    },
+    {
+     "testo": "Torni a casa, apri le borse"
+    },
+    {
+     "testo": "e ti accorgi che non hai comprato niente di quello che ti serviva per cena!"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "testo": "E se invece sapessi già cosa cucinare, prima ancora di andare a fare la spesa?",
+   "recitazione": "energia diversa: curioso, positivo, propositivo; mai commerciale",
+   "frasi": [
+    {
+     "testo": "E se invece sapessi già cosa cucinare,"
+    },
+    {
+     "testo": "prima ancora di andare a fare la spesa?"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "testo": "Sai cosa ti serve, sai quanto comprarne. Prendi, spunti… fatto! Senza dover improvvisare ogni volta.",
+   "recitazione": "allegro e soddisfatto; «Prendi, spunti» sulle azioni; «Fatto!» piccola soddisfazione; ultima frase rilassata",
+   "frasi": [
+    {
+     "testo": "Sai cosa ti serve, sai quanto comprarne."
+    },
+    {
+     "testo": "Prendi,"
+    },
+    {
+     "testo": "spunti…"
+    },
+    {
+     "testo": "fatto!"
+    },
+    {
+     "testo": "Senza dover improvvisare ogni volta."
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "testo": "E stavolta, quando torni a casa, hai persino qualcosa da cucinare. Incredibile, vero?",
+   "recitazione": "caldo e soddisfatto, lieve ironia, battuta complice finale",
+   "frasi": [
+    {
+     "testo": "E stavolta, quando torni a casa, hai persino qualcosa da cucinare."
+    },
+    {
+     "testo": "Incredibile, vero?"
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "testo": "Mina. Un pensiero in meno.",
+   "recitazione": "caldo, sorridente, rilassato; piccola pausa dopo «Mina»",
+   "frasi": [
+    {
+     "testo": "Mina."
+    },
+    {
+     "testo": "Un pensiero in meno."
+    }
+   ]
+  }
+ ]
+}

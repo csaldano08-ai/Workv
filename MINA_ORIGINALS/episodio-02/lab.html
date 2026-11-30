@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>EP02 · prova oggetti</title>
+<style>
+  @font-face { font-family: Nunito; src: url(../luca-concepts/fonts/Nunito_800ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: Nunito; src: url(../luca-concepts/fonts/Nunito_700Bold.ttf); font-weight: 700; }
+  html, body { margin: 0; background: #111; }
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { makeRenderer, W, H, mapper, drawLayer } from './src/kit2.js';
+import { PROD, drawProduct, buildAisle, drawPromo, drawProduce, drawCart, drawDoors, drawCheckout, drawBag, priceTag } from './src/super.js';
+await Promise.all(['800 20px Nunito', '700 20px Nunito'].map((f) => document.fonts.load(f)));
+const R = makeRenderer(document.getElementById('c'), 'soft', W, H, 1);
+const { ctx } = R;
+const q = new URLSearchParams(location.search);
+const what = q.get('w') ?? 'prodotti';
+ctx.fillStyle = '#F3ECE0';
+ctx.fillRect(0, 0, W, H);
+if (what === 'prodotti') {
+  const ks = Object.keys(PROD);
+  ks.forEach((k, i) => {
+    const x = 140 + (i % 4) * 260;
+    const y = 380 + Math.floor(i / 4) * 420;
+    drawProduct(ctx, k, x, y, 7);
+    ctx.fillStyle = '#333';
+    ctx.font = '700 26px Nunito';
+    ctx.textAlign = 'center';
+    ctx.fillText(k, x, y + 40);
+  });
+  priceTag(ctx, 540, 1700, 9, 1.49, true, 2.29);
+} else if (what === 'corsia') {
+  const shot = { x0: 0, S0: 4.2, gy: 1380 };
+  const L = buildAisle(shot, -300, 300, { sign: 'Dolci e snack' });
+  drawLayer(ctx, L, shot, { dx: 0, z: 1 });
+  const m = mapper(shot, {});
+  drawPromo(ctx, m, 70, [3, 3, 3, 3]);
+  drawCart(ctx, m, -90, 1, 30, [{ kind: 'biscotti', slot: 0 }, { kind: 'patatine', slot: 1 }, { kind: 'bibita', slot: 2 }, { kind: 'cereali', slot: 3 }]);
+} else if (what === 'porte') {
+  const m = mapper({ x0: 0, S0: 4.2, gy: 1500 }, {});
+  drawDoors(ctx, m, 0, +(q.get('o') ?? 0.5));
+} else if (what === 'cassa') {
+  const m = mapper({ x0: 100, S0: 4, gy: 1500 }, {});
+  drawCheckout(ctx, m, 0, 20, { beep: 1, total: '47,83 €', receipt: 18 });
+  drawBag(ctx, 300, 900, 6, 1, { peek: ['patatine', 'bibita', 'biscotti'] });
+  const m2 = mapper({ x0: 0, S0: 4, gy: 1850 }, {});
+  drawProduce(ctx, m2, 0, {});
+}
+window.READY = true;
+</script>
