@@ -8,85 +8,185 @@
   },
   "blocchi": [
     {
-      "id": "B1", "finestra": "00:00-00:09", "finestra_video": "2,65-7,6 (parte dopo la sveglia: vedi Luca sul letto)",
+      "id": "B1",
+      "finestra": "00:00-00:09",
+      "finestra_video": "2,65-7,6 (parte dopo la sveglia: vedi Luca sul letto)",
       "regia": "Partenza vivace e sorridente, enfasi su «sette» e «Dai, Luca».",
       "testo": "Sveglia alle sette! Dai, Luca, che oggi non abbiamo un minuto da perdere!",
       "frasi": [
-        { "testo": "Sveglia alle sette!", "ancora": 2.65, "enfasi": ["sette"] },
-        { "testo": "Dai, Luca, che oggi non abbiamo un minuto da perdere!", "dopo": 0.3, "enfasi": ["dai"] }
+        {
+          "testo": "Sveglia alle sette!",
+          "ancora": 2.65,
+          "enfasi": [
+            "sette"
+          ]
+        },
+        {
+          "testo": "Dai, Luca, che oggi non abbiamo un minuto da perdere!",
+          "dopo": 0.3,
+          "enfasi": [
+            "dai"
+          ]
+        }
       ]
     },
     {
-      "id": "B2", "finestra": "00:09-00:17",
+      "id": "B2",
+      "finestra": "00:09-00:17",
       "regia": "Elenco con ritmo crescente, breve pausa, domanda spontanea con una sfumatura di incredulità.",
       "testo": "Lezioni, laboratorio, mille impegni… Ma come fa a starci dietro a tutto?",
       "frasi": [
-        { "testo": "Lezioni, laboratorio, mille impegni…", "ancora": 10.95 },
-        { "testo": "Ma come fa a starci dietro a tutto?", "ancora": 13.35, "domanda": true }
+        {
+          "testo": "Lezioni, laboratorio, mille impegni…",
+          "ancora": 10.95
+        },
+        {
+          "testo": "Ma come fa a starci dietro a tutto?",
+          "ancora": 13.35,
+          "domanda": true
+        }
       ]
     },
     {
-      "id": "B3", "finestra": "00:17-00:26",
+      "id": "B3",
+      "finestra": "00:17-00:26",
       "regia": "«Finalmente a casa» è sollievo; «E adesso?» introduce di colpo il problema; «Cosa mangiamo stasera?» è una vera domanda; la frase finale diventa sempre meno sicura; «no?» è sconsolato.",
       "testo": "Finalmente a casa! E adesso? Cosa mangiamo stasera? Dai, qualcosa in quel frigorifero ci sarà… no?",
       "frasi": [
-        { "testo": "Finalmente a casa!", "ancora": 16.95 },
-        { "testo": "E adesso?", "ancora": 19.05, "domanda": true },
-        { "testo": "Cosa mangiamo stasera?", "ancora": 19.9, "domanda": true },
-        { "testo": "Dai, qualcosa in quel frigorifero ci sarà…", "ancora": 21.35 },
-        { "testo": "no?", "ancora": 23.95, "domanda": true }
+        {
+          "testo": "Finalmente a casa!",
+          "ancora": 16.95
+        },
+        {
+          "testo": "E adesso?",
+          "ancora": 19.05,
+          "domanda": true
+        },
+        {
+          "testo": "Cosa mangiamo stasera?",
+          "ancora": 19.9,
+          "domanda": true
+        },
+        {
+          "testo": "Dai, qualcosa in quel frigorifero ci sarà…",
+          "ancora": 21.35
+        },
+        {
+          "testo": "no?",
+          "ancora": 23.95,
+          "domanda": true
+        }
       ]
     },
     {
-      "id": "B4", "finestra": "00:26-00:34",
+      "id": "B4",
+      "finestra": "00:26-00:34",
       "regia": "Le prime due frasi annoiate ed esasperate; piccola pausa; «Luca!» per richiamarlo; la domanda sulla seconda laurea è una battuta, mai neutra; poi spazio per la reazione.",
       "testo": "Una ricetta troppo lunga… questa troppo complicata… Luca! Stai cercando la cena o una seconda laurea?",
       "frasi": [
-        { "testo": "Una ricetta troppo lunga…", "ancora": 27.4 },
-        { "testo": "questa troppo complicata…", "ancora": 28.95 },
-        { "testo": "Luca!", "ancora": 30.45 },
-        { "testo": "Stai cercando la cena o una seconda laurea?", "ancora": 30.95, "domanda": true }
+        {
+          "testo": "Una ricetta troppo lunga…",
+          "ancora": 27.4
+        },
+        {
+          "testo": "questa troppo complicata…",
+          "ancora": 28.95
+        },
+        {
+          "testo": "Luca!",
+          "ancora": 30.45
+        },
+        {
+          "testo": "Stai cercando la cena o una seconda laurea?",
+          "ancora": 30.95,
+          "domanda": true
+        }
       ]
     },
     {
-      "id": "B5", "finestra": "00:34-00:40",
+      "id": "B5",
+      "finestra": "00:34-00:40",
       "regia": "Dopo il suono della notifica. «Aspetta!» è una vera sorpresa; poi entusiasmo e sollievo, senza tono da venditore: ha appena ricordato qualcosa di utile.",
       "testo": "Aspetta! Ma certo, Mina! Pasta e broccoli, venti minuti. Ecco cosa avevi programmato!",
       "frasi": [
-        { "testo": "Aspetta!", "ancora": 34.4, "sorpresa": true },
-        { "testo": "Ma certo, Mina!", "dopo": 0.25 },
-        { "testo": "Pasta e broccoli, venti minuti.", "ancora": 36.55 },
-        { "testo": "Ecco cosa avevi programmato!", "dopo": 0.2 }
+        {
+          "testo": "Aspetta!",
+          "ancora": 34.4,
+          "sorpresa": true
+        },
+        {
+          "testo": "Ma certo, Mina!",
+          "dopo": 0.25
+        },
+        {
+          "testo": "Pasta e broccoli, venti minuti.",
+          "ancora": 36.55
+        },
+        {
+          "testo": "Ecco cosa avevi programmato!",
+          "dopo": 0.2
+        }
       ]
     },
     {
-      "id": "B6", "finestra": "00:40-00:48",
+      "id": "B6",
+      "finestra": "00:40-00:48",
       "regia": "Ritmo allegro e naturale sul montaggio della cucina; gli effetti respirano; «Oh!» è una piccola sorpresa positiva; l'ultima frase è un commento simpatico a Luca.",
       "testo": "Acqua sul fuoco, pochi ingredienti, segui la ricetta… Oh! Ma guarda che non era poi così difficile!",
       "frasi": [
-        { "testo": "Acqua sul fuoco,", "ancora": 40.25 },
-        { "testo": "pochi ingredienti,", "ancora": 41.35 },
-        { "testo": "segui la ricetta…", "ancora": 42.65 },
-        { "testo": "Oh!", "ancora": 44.85, "sorpresa": true },
-        { "testo": "Ma guarda che non era poi così difficile!", "dopo": 0.15 }
+        {
+          "testo": "Acqua sul fuoco,",
+          "ancora": 40.25
+        },
+        {
+          "testo": "pochi ingredienti,",
+          "ancora": 41.35
+        },
+        {
+          "testo": "segui la ricetta…",
+          "ancora": 42.65
+        },
+        {
+          "testo": "Oh!",
+          "ancora": 44.85,
+          "sorpresa": true
+        },
+        {
+          "testo": "Ma guarda che non era poi così difficile!",
+          "dopo": 0.15
+        }
       ]
     },
     {
-      "id": "B7", "finestra": "00:48-00:53",
+      "id": "B7",
+      "finestra": "00:48-00:53",
       "regia": "Voce soddisfatta e rilassata, ritmo più lento: la tensione della giornata è calata.",
       "testo": "Finalmente si mangia! E senza passare un'altra serata a chiedersi cosa cucinare.",
       "frasi": [
-        { "testo": "Finalmente si mangia!", "ancora": 48.7 },
-        { "testo": "E senza passare un'altra serata a chiedersi cosa cucinare.", "ancora": 50.15 }
+        {
+          "testo": "Finalmente si mangia!",
+          "ancora": 48.7
+        },
+        {
+          "testo": "E senza passare un'altra serata a chiedersi cosa cucinare.",
+          "ancora": 50.15
+        }
       ]
     },
     {
-      "id": "B8", "finestra": "00:53-00:56,4",
+      "id": "B8",
+      "finestra": "00:53-00:56,4",
       "regia": "Voce calda e sorridente, piccola pausa dopo «Mina», mai da spot.",
       "testo": "Mina. La tua settimana, già in tavola.",
       "frasi": [
-        { "testo": "Mina.", "ancora": 53.0 },
-        { "testo": "La tua settimana, già in tavola.", "dopo": 0.55 }
+        {
+          "testo": "Mina.",
+          "ancora": 53.0
+        },
+        {
+          "testo": "La tua settimana, già in tavola.",
+          "dopo": 0.55
+        }
       ]
     }
   ],
@@ -99,5 +199,91 @@
     "B6": "allegro e naturale, ritmo vivace, 'Oh!' di piacevole sorpresa, e un commento simpatico finale rivolto a Luca",
     "B7": "soddisfatto e rilassato, ritmo lento e disteso",
     "B8": "caldo e sorridente, una piccola pausa dopo 'Mina', mai pubblicitario"
-  }
+  },
+  "inserti": [
+    {
+      "id": "IB2q",
+      "blocco": "B2",
+      "testo": "Ma come fa a starci dietro a tutto?",
+      "frasi": [
+        {
+          "testo": "Ma come fa a starci dietro a tutto?",
+          "domanda": true
+        }
+      ],
+      "regia": "È una domanda vera e spontanea, con una sfumatura di incredulità: la voce sale con chiarezza sull'ultima parola e non cade mai"
+    },
+    {
+      "id": "IB3a",
+      "blocco": "B3",
+      "testo": "E adesso?",
+      "frasi": [
+        {
+          "testo": "E adesso?",
+          "domanda": true
+        }
+      ],
+      "regia": "Improvvisa preoccupazione, dopo il sollievo: è una domanda vera, la voce sale chiaramente sull'ultima sillaba"
+    },
+    {
+      "id": "IB3b",
+      "blocco": "B3",
+      "testo": "Cosa mangiamo stasera?",
+      "frasi": [
+        {
+          "testo": "Cosa mangiamo stasera?",
+          "domanda": true
+        }
+      ],
+      "regia": "Domanda autentica e un po' in ansia: l'intonazione sale sull'ultima parola, come quando si chiede davvero qualcosa a qualcuno"
+    },
+    {
+      "id": "IB3c",
+      "blocco": "B3",
+      "testo": "no?",
+      "frasi": [
+        {
+          "testo": "no?",
+          "domanda": true
+        }
+      ],
+      "regia": "Una sola sillaba esitante e sconsolata, speranzosa ma senza convinzione: sale appena e si spegne"
+    },
+    {
+      "id": "IB4q",
+      "blocco": "B4",
+      "testo": "Stai cercando la cena o una seconda laurea?",
+      "frasi": [
+        {
+          "testo": "Stai cercando la cena o una seconda laurea?",
+          "domanda": true
+        }
+      ],
+      "regia": "È una battuta ironica e affettuosa a un amico: l'intonazione sale con malizia sull'ultima parola, mai neutra, con un sorriso nella voce"
+    },
+    {
+      "id": "IB5a",
+      "blocco": "B5",
+      "testo": "Aspetta!",
+      "frasi": [
+        {
+          "testo": "Aspetta!",
+          "sorpresa": true
+        }
+      ],
+      "regia": "Sorpresa genuina e improvvisa, come quando ci si ricorda di colpo di qualcosa: la voce scatta verso l'alto"
+    },
+    {
+      "id": "IB6o",
+      "blocco": "B6",
+      "testo": "Oh!",
+      "frasi": [
+        {
+          "testo": "Oh!",
+          "sorpresa": true
+        }
+      ],
+      "regia": "Piccola sorpresa positiva e spontanea, un 'oh' sorridente che sale"
+    }
+  ]
 }

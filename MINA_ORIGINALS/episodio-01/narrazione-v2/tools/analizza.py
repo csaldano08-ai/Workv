@@ -21,7 +21,7 @@ sv = WavLMForXVector.from_pretrained("microsoft/wavlm-base-plus-sv").eval()
 def norm(s):
     s = unicodedata.normalize("NFKD", s.lower()); s = "".join(c for c in s if not unicodedata.combining(c))
     s = s.replace("'", " ").replace("’", " ")
-    return re.findall(r"[a-z0-9]+", s)
+    return [{"20": "venti", "21": "ventun", "ho": "o"}.get(w, w) for w in re.findall(r"[a-z0-9]+", s)]
 
 def st(a, b): return 12 * np.log2(a / b)
 
@@ -111,10 +111,11 @@ def analyze(path, blocco):
     return r
 
 res = {}
-for b in cop["blocchi"]:
+done = set()
+for b in cop["blocchi"] + cop.get("inserti", []):
     res[b["id"]] = {}
     for f in sorted(os.listdir(TAKES)):
-        if f.startswith(b["id"] + "_") and f.endswith(".wav"):
+        if f.startswith(b["id"] + "_") and f.endswith(".wav") and (f[:-4] not in done):
             res[b["id"]][f[:-4]] = analyze(os.path.join(TAKES, f), b)
             r = res[b["id"]][f[:-4]]
             print(f[:-4], "testo ok" if r["testo_ok"] else "TESTO≠", r["difetti"], "esc", r["escursione_st"], r["domande"], r["sorprese"], flush=True)
