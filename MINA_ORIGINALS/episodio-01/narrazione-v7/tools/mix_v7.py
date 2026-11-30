@@ -14,6 +14,7 @@ import soundfile as sf
 from scipy.signal import butter, lfilter, sosfilt
 
 TL, NARRATORE, TEMPI, COPIONE, OUT = sys.argv[1:6]
+FX_GAIN = float(os.environ.get("FX_GAIN", "1.3"))  # volume degli effetti (1.3 = V7 originale)
 os.makedirs(OUT, exist_ok=True)
 tl = json.load(open(TL))
 SR = 48000
@@ -468,7 +469,7 @@ fx_d = room(fx_d, 0.08)
 # voce un po' più presente (+3 dB tra 2 e 5 kHz) per la comprensione sopra musica ed effetti
 vo = vo + 0.41 * bp(vo, 2000, 5000).astype(np.float32)
 vo_r = room(vo, 0.04)
-mix = mus_d * 0.5 + fx_d * 1.3 + vo_r * 1.15
+mix = mus_d * 0.5 + fx_d * FX_GAIN + vo_r * 1.15
 end = int(DUR * SR)
 mix = mix[:end]
 # loudness approssimata (RMS a finestre) poi limitatore morbido
