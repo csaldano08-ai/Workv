@@ -26,6 +26,8 @@ const it = {
     lead: 'Organizza i tuoi pasti, semplifica la spesa e cucina secondo i tuoi ritmi.',
     mockAlt1: 'La schermata «La tua settimana» dell’app Mina con i pasti del 1–7 dicembre',
     mockAlt2: 'La schermata «Oggi» dell’app Mina con la cena di stasera, pasta e broccoli',
+    chips: ['Pianifica i pasti', 'Fai la spesa', 'Cucina con facilità'],
+    note: ['Pianifica', 'Spesa', 'Cucina'],
   },
   form: {
     title: 'Avvisami al lancio',
@@ -69,7 +71,7 @@ const it = {
       { title: 'Ricette da seguire passo dopo passo.', text: 'La Modalità Cucina ti accompagna un passaggio alla volta, con il timer quando serve.', shot: 'cucina', alt: 'La Modalità Cucina dell’app Mina al passaggio 2 di 5' },
     ],
   },
-  closing: { slogan: 'Mina. Un pensiero in meno.', cta: 'Iscriviti alla lista d’attesa' },
+  closing: { slogan: 'Mina. Un pensiero in meno.', line1: 'Mina.', line2: 'Un pensiero in meno.', sub: 'La tua settimana sta per diventare più semplice.', cta: 'Iscriviti alla lista d’attesa' },
   footer: { privacy: 'Informativa privacy', contacts: 'Contatti', social: 'Social', rights: 'Mina' },
   confirmed: {
     title: 'Ci sei!',
@@ -96,6 +98,8 @@ const en: typeof it = {
     lead: 'Plan your meals, simplify your shopping and cook at your own pace.',
     mockAlt1: 'The “Your week” screen of the Mina app with the meals for 1–7 December',
     mockAlt2: 'The “Today” screen of the Mina app with tonight’s dinner, pasta with broccoli',
+    chips: ['Plan your meals', 'Shop with a list', 'Cook with ease'],
+    note: ['Plan', 'Shop', 'Cook'],
   },
   form: {
     title: 'Notify me at launch',
@@ -139,7 +143,7 @@ const en: typeof it = {
       { title: 'Recipes to follow step by step.', text: 'Each recipe shows the ingredients and the method, in the right amounts for your table.', shot: 'ricetta', alt: 'A recipe in the Mina app with its ingredients' },
     ],
   },
-  closing: { slogan: 'Mina. One less thing to think about.', cta: 'Join the waitlist' },
+  closing: { slogan: 'Mina. One less thing to think about.', line1: 'Mina.', line2: 'One less thing to think about.', sub: 'Your week is about to get simpler.', cta: 'Join the waitlist' },
   footer: { privacy: 'Privacy notice', contacts: 'Contact', social: 'Social', rights: 'Mina' },
   confirmed: {
     title: 'You’re in!',

@@ -4,7 +4,7 @@ Sito statico della lista d'attesa di Mina, indipendente dall'app (`../spesora/`)
 
 - **Guida completa (italiano, passo passo):** [`SETUP_WAITLIST.md`](SETUP_WAITLIST.md)
 - Sicurezza: [`docs/SICUREZZA.md`](docs/SICUREZZA.md) · Privacy: [`docs/PRIVACY.md`](docs/PRIVACY.md) ·
-  Changelog: [`CHANGELOG.md`](CHANGELOG.md) · Screenshot: [`docs/screenshots/`](docs/screenshots/)
+  Changelog: [`CHANGELOG.md`](CHANGELOG.md) · Design V3: [`docs/DESIGN_V3.md`](docs/DESIGN_V3.md) · Screenshot: [`docs/screenshots/`](docs/screenshots/)
 
 | Comando | Cosa fa |
 |---|---|

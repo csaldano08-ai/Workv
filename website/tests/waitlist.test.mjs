@@ -101,7 +101,7 @@ test('larghezze 320–1440: niente scorrimento orizzontale, modulo e campo visib
       const r = await p.evaluate(() => {
         const e = document.getElementById('wl-email').getBoundingClientRect();
         const b = document.querySelector('#waitlist-demo button').getBoundingClientRect();
-        return { sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth, emailTop: e.top, emailH: e.height, btnH: b.height, btnW: b.width };
+        return { sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), vw: document.documentElement.clientWidth, emailTop: e.top, emailH: e.height, btnH: b.height, btnW: b.width };
       });
       assert.ok(r.sw <= r.vw, `${lang} ${w}px: scorrimento orizzontale (${r.sw} > ${r.vw})`);
       assert.ok(r.emailTop < (w < 768 ? 740 : 900), `${lang} ${w}px: campo email non nella prima schermata (${r.emailTop})`);

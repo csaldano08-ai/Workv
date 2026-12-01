@@ -1,44 +1,84 @@
 ---
-/** Landing compatta: hero con modulo subito raggiungibile, tre benefici reali, chiusura. */
+/**
+ * Landing (design V3): hero ricco e ordinato (forme organiche, foglie, ingredienti, foglietto, tovaglia a quadretti
+ * sotto i telefoni con le schermate vere, mascotte V3 davanti), tre schede colorate con dettagli illustrati,
+ * chiusura su fondo verde intenso. Modulo, testi, logica e sicurezza invariati.
+ */
 import Base from '../layouts/Base.astro';
 import WaitlistForm from './WaitlistForm.astro';
 import Phone from './Phone.astro';
+import Deco from './Deco.astro';
 import { T, type Lang } from '../i18n/strings';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
+const ICON = ['calendar', 'basket', 'pot'];
 ---
 <Base lang={lang} skip>
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <Deco name="sprig" cls="sprig-tl sway" />
+    <Deco name="sprig" cls="sprig-tr sway sway-slow" />
+    <Deco name="tuft" cls="tuft-bl sway" />
+  </div>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">{t.hero.eyebrow}</span>
-        <h1>{t.hero.title1} <span class="accent">{t.hero.title2}</span></h1>
+        <h1>
+          {t.hero.title1}
+          <span class="accent">{t.hero.title2.split(' ').slice(0, -1).join(' ')} <span class="last">{t.hero.title2.split(' ').slice(-1)[0]}<Deco name="swoosh" cls="swoosh" /></span></span>
+        </h1>
         <p class="lead">{t.hero.lead}</p>
+        <ul class="chips">
+          {t.hero.chips.map((c, i) => (
+            <li class={`chip chip-${i + 1}`}><Deco name={ICON[i]} cls="chip-icon" /><span>{c}</span></li>
+          ))}
+        </ul>
         <WaitlistForm lang={lang} />
       </div>
-      <div class="stage" aria-hidden="false">
-        <Phone src={`/app/oggi-${lang}.webp`} alt={t.hero.mockAlt2} cls="back" eager />
-        <Phone src={`/app/settimana-${lang}.webp`} alt={t.hero.mockAlt1} cls="front" eager />
+      <div class="stage">
+        <span class="stage-disc" aria-hidden="true"></span>
+        <Deco name="note" cls="note float" labels={t.hero.note} uid={`n${lang}`} />
+        <Deco name="sparkle" cls="spark-stage" />
+        <Deco name="cloth" cls="cloth" uid={`c${lang}`} />
+        <div class="phones">
+          <Phone src={`/app/oggi-${lang}.webp`} alt={t.hero.mockAlt2} cls="back" eager />
+          <Phone src={`/app/settimana-${lang}.webp`} alt={t.hero.mockAlt1} cls="front" eager />
+        </div>
+        <Deco name="tomato" cls="tomato" />
+        <Deco name="tomatoHalf" cls="tomato-half" />
+        <Deco name="basil" cls="basil" />
         <div class="mascot" aria-hidden="true">
+          <Deco name="sparkleLime" cls="spark-mascot" />
           <div class="mascot-inner" id="mina-hero"><img src="/mina/mina-idle.svg" alt="" width="218" height="232" /></div>
         </div>
       </div>
     </div>
+    <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 22S1200 78 1440 30V80H0Z" fill="#FFFCF7"/></svg>
   </section>
 
-  <section class="section" aria-labelledby="benefits-title">
+  <section class="section features" aria-labelledby="benefits-title">
     <div class="wrap">
-      <h2 class="title" id="benefits-title">{t.benefits.title}</h2>
+      <h2 class="title" id="benefits-title">{t.benefits.title}<Deco name="sparkle" cls="spark-title" /></h2>
       <ol class="benefits">
         {t.benefits.items.map((b, i) => (
-          <li class="benefit reveal">
-            <div>
-              <span class="num" aria-hidden="true">{i + 1}</span>
-              <h3>{b.title}</h3>
+          <li class={`benefit benefit-${i + 1} reveal`}>
+            <div class="benefit-text">
+              <div class="benefit-head">
+                <Deco name={ICON[i]} cls="benefit-icon" />
+                <h3>{b.title}</h3>
+              </div>
               <p>{b.text}</p>
             </div>
-            <Phone src={`/app/${b.shot}-${lang}.webp`} alt={b.alt} />
+            <div class="benefit-shot">
+              <Phone src={`/app/${b.shot}-${lang}.webp`} alt={b.alt} />
+            </div>
+            {i === 0 && (<><Deco name="tuft" cls="b-deco b1-tuft sway" /><Deco name="sparkleLime" cls="b-deco b1-spark" /></>)}
+            {i === 1 && (<><Deco name="carrot" cls="b-deco b2-carrot" /><Deco name="basil" cls="b-deco b2-basil" /></>)}
+            {i === 2 && (<><Deco name="hat" cls="b-deco b3-hat" /><Deco name="spoon" cls="b-deco b3-spoon" /><Deco name="pasta" cls="b-deco b3-pasta" /></>)}
           </li>
         ))}
       </ol>
@@ -47,11 +87,21 @@ const t = T[lang];
 
   <section class="closing" aria-label={t.closing.slogan}>
     <div class="wrap">
-      <div class="closing-card reveal">
-        <img class="closing-mascot" src="/mina/mina-idle.svg" alt="" width="218" height="232" loading="lazy" />
-        <img class="closing-logo" src="/brand/mina-logo.svg" alt="Mina" width="150" height="43" loading="lazy" />
-        <p class="slogan">{t.closing.slogan}</p>
-        <a class="btn" href="#iscriviti">{t.closing.cta}</a>
+      <div class="closing-band reveal">
+        <span class="cb-blob cb-blob-a" aria-hidden="true"></span>
+        <span class="cb-blob cb-blob-b" aria-hidden="true"></span>
+        <Deco name="tuft" cls="cb-tuft sway" />
+        <Deco name="carrot" cls="cb-carrot" />
+        <Deco name="tomato" cls="cb-tomato" />
+        <div class="closing-mascot">
+          <Deco name="sparkle" cls="cb-spark" />
+          <img src="/mina/mina-idle.svg" alt="" width="218" height="232" loading="lazy" />
+        </div>
+        <div class="closing-copy">
+          <p class="closing-title"><span>{t.closing.line1}</span> <span>{t.closing.line2}</span></p>
+          <p class="closing-sub">{t.closing.sub}</p>
+          <a class="btn btn-orange" href="#iscriviti">{t.closing.cta}</a>
+        </div>
       </div>
     </div>
   </section>

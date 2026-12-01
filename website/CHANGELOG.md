@@ -1,5 +1,14 @@
 # Changelog — waitlist Mina
 
+## V3 design — 1 dicembre 2026 (stesso branch, in attesa di approvazione)
+
+- Nuova direzione grafica ispirata al concept approvato (dettagli in `docs/DESIGN_V3.md`): meno beige, velatura
+  menta/lime, forme organiche, foglie, ingredienti e tovaglia a quadretti vettoriali, foglietto adesivo, mascotte
+  integrata davanti ai telefoni, schede delle funzioni colorate con dettagli illustrati, chiusura su fondo verde
+  intenso con pulsante arancio.
+- Su smartphone il modulo resta nella prima schermata (etichette delle funzioni sotto il modulo).
+- Logica, modulo, sicurezza, privacy, IT/EN invariati; 15/15 test superati; app non modificata.
+
 ## V1 — 1 dicembre 2026 (branch `mina-waitlist-v1`, in attesa di approvazione)
 
 - Nuovo sito statico indipendente in `website/` (Astro 7, una sola dipendenza, build e test separati dall'app).
