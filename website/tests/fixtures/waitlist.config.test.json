@@ -1,0 +1,25 @@
+{
+ "_nota": "Configurazione NON segreta della waitlist. Ogni voce di 'verifiche' va messa a true SOLO dopo averla fatta davvero (guida: SETUP_WAITLIST.md). Finch\u00e9 una voce \u00e8 false, in produzione il modulo resta chiuso.",
+ "raccoltaAperta": true,
+ "verifiche": {
+  "listeBrevoCreate": true,
+  "moduliBrevoIncollati": true,
+  "doubleOptInAttivo": true,
+  "captchaAttivo": true,
+  "mittenteConfigurato": true,
+  "templateEmailCaricati": true,
+  "tracciamentoDisattivato": true,
+  "testIscrizioneRealeSuperato": true
+ },
+ "lingue": {
+  "it": true,
+  "en": true
+ },
+ "social": {
+  "instagram": "",
+  "tiktok": ""
+ },
+ "contatti": {
+  "email": ""
+ }
+}

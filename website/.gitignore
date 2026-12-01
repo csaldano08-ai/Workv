@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-*/
+.astro/
+src/generated/
+public/_headers
+public/_redirects
+public/brevo/
+# segreti e configurazioni locali: mai nel repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key

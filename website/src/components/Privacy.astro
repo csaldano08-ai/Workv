@@ -1,0 +1,118 @@
+---
+/**
+ * Informativa privacy della waitlist (trattamento separato da quello dell'app). BOZZA: i dati del titolare e il
+ * periodo di conservazione vengono da privacy.config.json e vanno compilati dal titolare. Finché mancano, la
+ * pagina li segnala «da completare» e in produzione il modulo resta chiuso. Non è un parere legale.
+ */
+import Base from '../layouts/Base.astro';
+import { ROUTES, type Lang } from '../i18n/strings';
+import wl from '../generated/waitlist.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (wl as any).privacy.data;
+const missing: string[] = (wl as any).privacy.missing;
+const it = lang === 'it';
+const todo = (v: string | undefined, label: string) => (v && v.trim() ? v : null) ?? `@@TODO@@${label}`;
+const tit = {
+  nome: todo(p.titolare?.nome, it ? 'nome e cognome o ragione sociale del titolare' : 'name or company name of the controller'),
+  indirizzo: todo(p.titolare?.indirizzo, it ? 'indirizzo del titolare' : 'address of the controller'),
+  email: todo(p.titolare?.emailPrivacy, it ? 'email per le richieste privacy' : 'email for privacy requests'),
+  cf: p.titolare?.codiceFiscaleOPartitaIva?.trim() || '',
+};
+const conservazione = todo(p.conservazione?.[lang], it ? 'periodo di conservazione (proposta: fino al lancio e al massimo 6 mesi dopo)' : 'retention period (proposal: until launch and at most 6 months after)');
+const aggiornata = todo(p.ultimoAggiornamento, it ? 'data' : 'date');
+const render = (s: string) => s.replace(/@@TODO@@([^@<]+)/g, (_m, l) => `<span class="todo">[${it ? 'da completare' : 'to be completed'}: ${l}]</span>`);
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const v = (s: string) => render(esc(s));
+---
+<Base lang={lang} title={it ? 'Mina — Informativa privacy della lista d’attesa' : 'Mina — Waitlist privacy notice'} alt={{ it: ROUTES.it.privacy, en: ROUTES.en.privacy }}>
+  <section class="page">
+    <div class="wrap">
+      <article class="prose">
+        {it ? (
+          <>
+            <h1>Informativa privacy della lista d’attesa di Mina</h1>
+            {missing.length > 0 && <p class="notice-todo">Bozza: alcune informazioni devono ancora essere completate dal titolare del trattamento. Finché non lo sono, le iscrizioni restano chiuse.</p>}
+            <p>Questa informativa riguarda solo la lista d’attesa per il lancio dell’app Mina (articoli 13 e 14 del Regolamento UE 2016/679, «GDPR»). L’app ha un’informativa separata.</p>
+            <h2>1. Titolare del trattamento</h2>
+            <p><Fragment set:html={v(tit.nome)} /><br /><Fragment set:html={v(tit.indirizzo)} />{tit.cf && <><br />{tit.cf}</>}<br />Email: <Fragment set:html={v(tit.email)} /></p>
+            {p.dpo?.trim() && <p>Responsabile della protezione dei dati (DPO): {p.dpo}</p>}
+            <h2>2. Quali dati trattiamo</h2>
+            <ul>
+              <li><strong>Il tuo indirizzo email</strong>, che inserisci nel modulo.</li>
+              <li><strong>Il tuo consenso</strong>: la casella spuntata e la conferma tramite il link dell’email (doppia conferma), con data e ora registrate dal servizio di invio come prova del consenso.</li>
+              <li><strong>Dati tecnici della richiesta</strong> (per esempio indirizzo IP, tipo di browser, data e ora), trattati dai fornitori indicati sotto per consegnare il sito, proteggere il modulo dallo spam e documentare la conferma.</li>
+            </ul>
+            <p>Non chiediamo nome, telefono, data di nascita, indirizzo, preferenze alimentari o informazioni sulla salute. La lingua dell’iscrizione dipende solo dalla pagina che usi (italiano o inglese).</p>
+            <h2>3. Perché li trattiamo</h2>
+            <p>Esclusivamente per inviarti l’email di conferma dell’iscrizione e <strong>l’avviso del lancio di Mina</strong>. Non riceverai newsletter o altre comunicazioni commerciali e i tuoi dati non saranno ceduti a terzi.</p>
+            <h2>4. Base giuridica</h2>
+            <p>Il tuo consenso (art. 6, par. 1, lett. a GDPR), che puoi revocare in qualsiasi momento. I dati tecnici necessari alla sicurezza del sito e del modulo sono trattati sulla base del legittimo interesse alla protezione del servizio dagli abusi (art. 6, par. 1, lett. f GDPR).</p>
+            <h2>5. Fornitori che trattano i dati per nostro conto</h2>
+            <ul>
+              <li><strong>Brevo</strong> (Sendinblue SAS, Francia): gestione della lista, modulo di iscrizione, email di conferma e di lancio.</li>
+              <li><strong>Cloudflare</strong> (Cloudflare, Inc., Stati Uniti): pubblicazione del sito (Cloudflare Pages) e protezione antispam del modulo (Cloudflare Turnstile).</li>
+            </ul>
+            <p>Questi fornitori agiscono come responsabili del trattamento sulla base di accordi sul trattamento dei dati.</p>
+            <h2>6. Trasferimenti fuori dall’Unione europea</h2>
+            <p>Alcuni dati tecnici possono essere trattati da Cloudflare anche fuori dall’UE. In questi casi il trasferimento avviene con le garanzie previste dal GDPR (decisione di adeguatezza UE-USA per le società certificate o clausole contrattuali standard). <span class="todo">[da verificare: garanzie indicate negli accordi dei fornitori]</span></p>
+            <h2>7. Per quanto tempo</h2>
+            <p><Fragment set:html={v(conservazione)} /> Se revochi il consenso prima, il tuo indirizzo viene cancellato o disiscritto subito. La prova del consenso può essere conservata per il tempo necessario a dimostrarlo.</p>
+            <h2>8. Revoca del consenso</h2>
+            <p>Puoi revocare il consenso in qualsiasi momento con il link di disiscrizione presente in ogni email o scrivendo a <Fragment set:html={v(tit.email)} />. La revoca non rende illecito il trattamento svolto prima.</p>
+            <h2>9. I tuoi diritti</h2>
+            <p>Puoi chiedere l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità e opporti al trattamento (articoli 15–21 GDPR), scrivendo a <Fragment set:html={v(tit.email)} />.</p>
+            <h2>10. Reclamo</h2>
+            <p>Hai diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">www.garanteprivacy.it</a>) o all’autorità di controllo del Paese UE in cui vivi o lavori.</p>
+            <h2>11. Cookie e strumenti di tracciamento</h2>
+            <p>Questo sito non usa cookie di profilazione, strumenti di analisi o pixel dei social network e non memorizza nulla nel tuo browser. La protezione antispam del modulo può usare strumenti tecnici strettamente necessari al suo funzionamento. <span class="todo">[da verificare dopo il collegamento del modulo Brevo]</span></p>
+            <h2>12. Età</h2>
+            <p>Per iscriverti devi avere almeno 14 anni. <span class="todo">[da verificare dal titolare]</span></p>
+            <p class="fine">Ultimo aggiornamento: <Fragment set:html={v(aggiornata)} /></p>
+          </>
+        ) : (
+          <>
+            <h1>Mina waitlist privacy notice</h1>
+            {missing.length > 0 && <p class="notice-todo">Draft: some information still has to be completed by the data controller. Until then, sign-ups stay closed.</p>}
+            <p>This notice only covers the waitlist for the launch of the Mina app (Articles 13 and 14 of Regulation (EU) 2016/679, “GDPR”). The app has a separate privacy notice.</p>
+            <h2>1. Data controller</h2>
+            <p><Fragment set:html={v(tit.nome)} /><br /><Fragment set:html={v(tit.indirizzo)} />{tit.cf && <><br />{tit.cf}</>}<br />Email: <Fragment set:html={v(tit.email)} /></p>
+            {p.dpo?.trim() && <p>Data protection officer (DPO): {p.dpo}</p>}
+            <h2>2. What data we process</h2>
+            <ul>
+              <li><strong>Your email address</strong>, which you enter in the form.</li>
+              <li><strong>Your consent</strong>: the ticked box and your confirmation through the link in the email (double opt-in), with date and time recorded by the email service as proof of consent.</li>
+              <li><strong>Technical request data</strong> (for example IP address, browser type, date and time), processed by the providers listed below to deliver the site, protect the form from spam and record the confirmation.</li>
+            </ul>
+            <p>We do not ask for your name, phone number, date of birth, address, food preferences or health information. The language of your subscription only depends on the page you use (Italian or English).</p>
+            <h2>3. Why we process it</h2>
+            <p>Only to send you the confirmation email and <strong>the announcement of Mina’s launch</strong>. You will not receive newsletters or other marketing, and your data will not be sold or shared with third parties.</p>
+            <h2>4. Legal basis</h2>
+            <p>Your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. Technical data needed to secure the site and the form is processed on the basis of our legitimate interest in protecting the service from abuse (Art. 6(1)(f) GDPR).</p>
+            <h2>5. Providers processing data on our behalf</h2>
+            <ul>
+              <li><strong>Brevo</strong> (Sendinblue SAS, France): list management, sign-up form, confirmation and launch emails.</li>
+              <li><strong>Cloudflare</strong> (Cloudflare, Inc., United States): website hosting (Cloudflare Pages) and spam protection for the form (Cloudflare Turnstile).</li>
+            </ul>
+            <p>These providers act as processors under data processing agreements.</p>
+            <h2>6. Transfers outside the European Union</h2>
+            <p>Some technical data may be processed by Cloudflare outside the EU. Such transfers rely on the safeguards provided by the GDPR (the EU–US adequacy decision for certified companies or standard contractual clauses). <span class="todo">[to be verified: safeguards stated in the providers’ agreements]</span></p>
+            <h2>7. How long we keep it</h2>
+            <p><Fragment set:html={v(conservazione)} /> If you withdraw your consent earlier, your address is deleted or unsubscribed immediately. Proof of consent may be kept for as long as needed to demonstrate it.</p>
+            <h2>8. Withdrawing consent</h2>
+            <p>You can withdraw your consent at any time through the unsubscribe link in every email or by writing to <Fragment set:html={v(tit.email)} />. Withdrawal does not affect processing carried out before it.</p>
+            <h2>9. Your rights</h2>
+            <p>You can ask for access to your data, rectification, erasure, restriction of processing and data portability, and you can object to processing (Articles 15–21 GDPR), by writing to <Fragment set:html={v(tit.email)} />.</p>
+            <h2>10. Complaints</h2>
+            <p>You have the right to lodge a complaint with a supervisory authority, in particular in the EU country where you live or work (in Italy: Garante per la protezione dei dati personali, <a href="https://www.garanteprivacy.it" rel="noopener">www.garanteprivacy.it</a>).</p>
+            <h2>11. Cookies and tracking</h2>
+            <p>This site does not use profiling cookies, analytics tools or social media pixels, and it stores nothing in your browser. The spam protection of the form may use technical tools that are strictly necessary for it to work. <span class="todo">[to be verified after connecting the Brevo form]</span></p>
+            <h2>12. Age</h2>
+            <p>You must be at least 14 years old to sign up. <span class="todo">[to be verified by the controller]</span></p>
+            <p class="fine">Last updated: <Fragment set:html={v(aggiornata)} /></p>
+          </>
+        )}
+      </article>
+    </div>
+  </section>
+</Base>

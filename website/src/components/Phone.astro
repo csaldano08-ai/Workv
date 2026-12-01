@@ -1,0 +1,8 @@
+---
+/** Smartphone con una schermata VERA dell'app (catturata dalla build web di Mina, 560×1212 WebP). */
+interface Props { src: string; alt: string; cls?: string; eager?: boolean }
+const { src, alt, cls = '', eager = false } = Astro.props;
+---
+<div class={`phone ${cls}`}>
+  <img src={src} alt={alt} width="560" height="1212" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+</div>

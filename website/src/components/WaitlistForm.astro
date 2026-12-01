@@ -1,0 +1,64 @@
+---
+/**
+ * Modulo della waitlist. Tre stati decisi in fase di build (scripts/prebuild.mjs):
+ *  - demo: modulo di Mina con risposte simulate. Non invia nulla in rete, non salva nulla.
+ *  - production: codice ufficiale del modulo Brevo (con il suo CAPTCHA e il suo invio), dentro la grafica di Mina.
+ *  - closed: iscrizioni chiuse, nessun campo (mai un modulo che finge di funzionare).
+ */
+import { T, ROUTES, type Lang } from '../i18n/strings';
+import wl from '../generated/waitlist.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const st = (wl as any).lang[lang];
+const state: 'demo' | 'production' | 'closed' = st.state;
+---
+<section class="signup" id="iscriviti" aria-labelledby="signup-title" data-state={state} data-lang={lang}>
+  <h2 id="signup-title">{t.form.title}</h2>
+  {state === 'closed' && (
+    <div class="closed-note" role="status">
+      <strong>{t.form.closedTitle}</strong>
+      <span>{t.form.closed}</span>
+    </div>
+  )}
+  {state === 'demo' && (
+    <>
+      <p class="info">{t.form.info}</p>
+      <div class="demo-bar">
+        <span class="badge">{t.form.demoBadge}</span>
+        <span>{t.form.demoNote}</span>
+        <label for="demo-scenario">{t.form.demoScenario}</label>
+        <select id="demo-scenario">
+          {Object.entries(t.form.demoScenarios).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
+      </div>
+      <form id="waitlist-demo" novalidate autocomplete="on" data-messages={JSON.stringify(t.form.errors)}>
+        <div class="field">
+          <label for="wl-email">{t.form.emailLabel}</label>
+          <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder={t.form.emailPlaceholder} aria-describedby="wl-error" required maxlength="254" />
+        </div>
+        <div class="consent">
+          <input id="wl-consent" name="consent" type="checkbox" required aria-describedby="wl-error" />
+          <label for="wl-consent">{t.form.consent}<a href={ROUTES[lang].privacy}>{t.form.consentLink}</a>{t.form.consentEnd}</label>
+        </div>
+        <p id="wl-error" class="err" role="alert" aria-live="assertive"></p>
+        <button class="btn" type="submit" data-label={t.form.submit} data-sending={t.form.sending}>{t.form.submit}</button>
+        <p class="fine">{t.form.privacyNote}</p>
+      </form>
+      <div id="waitlist-sent" class="sent" role="status" aria-live="polite" tabindex="-1" hidden>
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div>
+          <p><strong>{t.form.sent}</strong></p>
+          <p class="hint">{t.form.sentHint}</p>
+        </div>
+      </div>
+    </>
+  )}
+  {state === 'production' && (
+    <>
+      <p class="info">{t.form.info}</p>
+      <div class="brevo-skin" set:html={st.html} />
+      <p class="fine">{t.form.privacyNote} <a href={ROUTES[lang].privacy}>{t.form.consentLink}</a></p>
+    </>
+  )}
+</section>

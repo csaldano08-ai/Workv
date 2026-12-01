@@ -1,0 +1,59 @@
+---
+/** Landing compatta: hero con modulo subito raggiungibile, tre benefici reali, chiusura. */
+import Base from '../layouts/Base.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import Phone from './Phone.astro';
+import { T, type Lang } from '../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+<Base lang={lang} skip>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">{t.hero.eyebrow}</span>
+        <h1>{t.hero.title1} <span class="accent">{t.hero.title2}</span></h1>
+        <p class="lead">{t.hero.lead}</p>
+        <WaitlistForm lang={lang} />
+      </div>
+      <div class="stage" aria-hidden="false">
+        <Phone src={`/app/oggi-${lang}.webp`} alt={t.hero.mockAlt2} cls="back" eager />
+        <Phone src={`/app/settimana-${lang}.webp`} alt={t.hero.mockAlt1} cls="front" eager />
+        <div class="mascot" aria-hidden="true">
+          <div class="mascot-inner" id="mina-hero"><img src="/mina/mina-idle.svg" alt="" width="218" height="232" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <h2 class="title" id="benefits-title">{t.benefits.title}</h2>
+      <ol class="benefits">
+        {t.benefits.items.map((b, i) => (
+          <li class="benefit reveal">
+            <div>
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+            <Phone src={`/app/${b.shot}-${lang}.webp`} alt={b.alt} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="closing" aria-label={t.closing.slogan}>
+    <div class="wrap">
+      <div class="closing-card reveal">
+        <img class="closing-mascot" src="/mina/mina-idle.svg" alt="" width="218" height="232" loading="lazy" />
+        <img class="closing-logo" src="/brand/mina-logo.svg" alt="Mina" width="150" height="43" loading="lazy" />
+        <p class="slogan">{t.closing.slogan}</p>
+        <a class="btn" href="#iscriviti">{t.closing.cta}</a>
+      </div>
+    </div>
+  </section>
+  <script src="../scripts/waitlist.ts"></script>
+</Base>

@@ -1,0 +1,21 @@
+<!-- FIXTURE DI TEST: NON è un modulo Brevo reale. Imita la struttura del codice «HTML» di un modulo Brevo
+     (indirizzo inesistente) solo per provare la pipeline di produzione della build. -->
+<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+<div class="sib-form" style="text-align:center">
+  <div id="sib-form-container" class="sib-form-container">
+    <div id="error-message" class="sib-form-message-panel" style="display:none"><span>Errore di prova</span></div>
+    <div id="success-message" class="sib-form-message-panel" style="display:none"><span>Controlla la tua casella di posta.</span></div>
+    <form id="sib-form" method="POST" action="https://00000000.sibforms.com/serve/TEST-FIXTURE-NOT-REAL" data-type="subscription">
+      <label class="entry__label" for="EMAIL">Il tuo indirizzo email</label>
+      <input class="input" type="text" id="EMAIL" name="EMAIL" autocomplete="off" placeholder="nome@esempio.it" data-required="true" required>
+      <label class="entry__choice"><input type="checkbox" class="input_replaced" value="1" id="OPT_IN" name="OPT_IN" required><span>Accetto di ricevere l’avviso di lancio.</span></label>
+      <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+      <button class="sib-form-block__button" form="sib-form" type="submit">Avvisami al lancio</button>
+      <input type="text" name="email_address_check" value="" class="input--hidden">
+      <input type="hidden" name="locale" value="en">
+    </form>
+  </div>
+</div>
+<script>window.REQUIRED_CODE_ERROR_MESSAGE = 'Scegli un prefisso';window.LOCALE = 'en';</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

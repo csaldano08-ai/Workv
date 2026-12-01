@@ -1,0 +1,18 @@
+---
+/** Pagina 404 (Cloudflare Pages la serve per ogni indirizzo inesistente). Bilingue: nessuna lingua dedotta. */
+import Base from '../layouts/Base.astro';
+import { T, ROUTES } from '../i18n/strings';
+---
+<Base lang="it" title="Mina — Pagina non trovata / Page not found" noindex>
+  <section class="page">
+    <div class="wrap">
+      <div class="prose center-card">
+        <img src="/mina/mina-idle.svg" alt="" width="140" height="149" />
+        <h1>{T.it.notFound.title}</h1>
+        <p>{T.it.notFound.text}</p>
+        <p><a class="btn" href={ROUTES.it.home}>{T.it.notFound.back}</a></p>
+        <p lang="en">{T.en.notFound.text} <a href={ROUTES.en.home}>{T.en.notFound.back}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

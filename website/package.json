@@ -1,0 +1,19 @@
+{
+  "name": "mina-waitlist",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Waitlist pre-lancio di Mina (sito statico indipendente dall'app mobile).",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/prebuild.mjs && astro dev --host 127.0.0.1 --port 4321",
+    "build": "node scripts/prebuild.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "serve": "node tests/serve.mjs 4400",
+    "test": "node --test --test-concurrency=1 tests/waitlist.test.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "audit": "npm audit --omit=dev && npm audit"
+  },
+  "dependencies": {
+    "astro": "7.4.12"
+  }
+}

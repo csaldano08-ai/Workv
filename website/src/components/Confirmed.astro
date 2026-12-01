@@ -1,0 +1,24 @@
+---
+/**
+ * Pagina mostrata da Brevo DOPO il clic sul link di conferma (indirizzo da impostare nel modulo Brevo come pagina
+ * di conferma finale). Aprirla non prova un'iscrizione: la conferma vera la registra Brevo.
+ */
+import Base from '../layouts/Base.astro';
+import { T, ROUTES, type Lang } from '../i18n/strings';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+<Base lang={lang} title={`Mina — ${t.confirmed.title}`} noindex alt={{ it: ROUTES.it.confirmed, en: ROUTES.en.confirmed }}>
+  <section class="page">
+    <div class="wrap">
+      <div class="prose center-card">
+        <img src="/mina/mina-idle.svg" alt="" width="160" height="170" />
+        <h1>{t.confirmed.title}</h1>
+        <p><strong>{t.confirmed.text}</strong></p>
+        <p class="fine">{t.confirmed.note}</p>
+        <p><a class="btn" href={ROUTES[lang].home}>{t.confirmed.back}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

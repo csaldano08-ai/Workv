@@ -1,0 +1,15 @@
+{
+  "_nota": "Dati del titolare per l'informativa della waitlist. Vanno compilati da te: non li inventa nessuno. Finché un campo obbligatorio è vuoto, l'informativa mostra «da completare» e in produzione il modulo resta chiuso.",
+  "titolare": {
+    "nome": "",
+    "indirizzo": "",
+    "emailPrivacy": "",
+    "codiceFiscaleOPartitaIva": ""
+  },
+  "dpo": "",
+  "conservazione": {
+    "it": "",
+    "en": ""
+  },
+  "ultimoAggiornamento": ""
+}

@@ -1,0 +1,15 @@
+{
+ "_nota": "Dati del titolare per l'informativa della waitlist. Vanno compilati da te: non li inventa nessuno. Finch\u00e9 un campo obbligatorio \u00e8 vuoto, l'informativa mostra \u00abda completare\u00bb e in produzione il modulo resta chiuso.",
+ "titolare": {
+  "nome": "Titolare di prova (FIXTURE)",
+  "indirizzo": "Via di Prova 1, 00000 Prova",
+  "emailPrivacy": "privacy@example.com",
+  "codiceFiscaleOPartitaIva": ""
+ },
+ "dpo": "",
+ "conservazione": {
+  "it": "Fino al lancio (prova).",
+  "en": "Until launch (test)."
+ },
+ "ultimoAggiornamento": "1 dicembre 2026 (prova)"
+}
