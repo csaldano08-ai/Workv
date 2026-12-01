@@ -83,3 +83,42 @@ export function srt() {
   };
   return CAPTIONS.map((c, i) => `${i + 1}\n${f(c.t0)} --> ${f(c.t1)}\n${c.text.replace(/\*/g, '')}\n`).join('\n');
 }
+
+/**
+ * Sottotitoli a blocchi di 2–3 parole (una riga), sincronizzati parola per parola sulla voce. Dimensione media
+ * (70 px su 1080 di larghezza): si leggono sul telefono senza coprire il video. Il blocco entra con un piccolo
+ * ingrandimento (0,08 s), senza effetti.
+ */
+export function drawWords(ctx, t, blocchi, y = 1400) {
+  let c = null;
+  for (const b of blocchi) if (t >= b.t0 && t < b.t1) c = b;
+  if (!c) return;
+  const k = Math.min(1, (t - c.t0) / 0.08);
+  const out = Math.min(1, (c.t1 - t) / 0.06);
+  ctx.save();
+  ctx.font = '800 70px Nunito, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  const sp = ctx.measureText(' ').width;
+  const ws = c.parole.map((p) => ({ ...p, ww: ctx.measureText(p.w).width }));
+  const total = ws.reduce((s, p) => s + p.ww, 0) + sp * (ws.length - 1);
+  const cx = W / 2 - 30;
+  const sc = 0.92 + 0.08 * k;
+  ctx.translate(cx, y);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = Math.max(0, Math.min(k * 1.5, out));
+  let x = -total / 2;
+  for (const p of ws) {
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = 'rgba(28,20,16,0.7)';
+    ctx.shadowColor = 'rgba(20,14,10,0.45)';
+    ctx.shadowBlur = 14;
+    ctx.strokeText(p.w, x, 0);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = p.hi ? '#FFD35C' : '#FFFFFF';
+    ctx.fillText(p.w, x, 0);
+    x += p.ww + sp;
+  }
+  ctx.restore();
+}

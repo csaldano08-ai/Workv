@@ -4,7 +4,8 @@
  */
 import { DBG, H, W, clamp, makeRenderer } from './kit2.js';
 import { DUR, FPS, SHOTS as TL, shotAt } from './timeline.js';
-import { drawCaption } from './captions.js';
+import { drawCaption, drawWords } from './captions.js';
+import { BLOCCHI } from './parole_v7.js';
 import * as spesa1 from './spesa1.js';
 import * as cassa from './cassa.js';
 import * as casa from './casa.js';
@@ -17,7 +18,10 @@ const SHOT_FN = {};
 let R;
 let env;
 /** Sottotitoli bruciati (si spengono con ?sub=0 per la versione pulita). */
-const CAPTIONS_ON = new URLSearchParams(location.search).get('sub') !== '0';
+const Q = new URLSearchParams(location.search);
+const CAPTIONS_ON = Q.get('sub') !== '0';
+/** ?cap=parole: sottotitoli a blocchi di 2–3 parole (tempi della voce V7). */
+const CAP_WORDS = Q.get('cap') === 'parole';
 
 export async function init(canvas) {
   R = makeRenderer(canvas, 'soft', W, H, 1);
@@ -76,7 +80,11 @@ export function render(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.filter = 'none';
-  if (CAPTIONS_ON) drawCaption(ctx, tt);
+  if (CAPTIONS_ON) {
+    // nella chiusura il logo e lo slogan sono già scritti sullo schermo: niente sottotitoli sopra
+    if (CAP_WORDS) { if (s.id !== 'finale') drawWords(ctx, tt, BLOCCHI); }
+    else drawCaption(ctx, tt);
+  }
   return DBG.cur;
 }
 
