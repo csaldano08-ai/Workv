@@ -469,7 +469,8 @@ fx_d = room(fx_d, 0.08)
 # voce un po' più presente (+3 dB tra 2 e 5 kHz) per la comprensione sopra musica ed effetti
 vo = vo + 0.41 * bp(vo, 2000, 5000).astype(np.float32)
 vo_r = room(vo, 0.04)
-mix = mus_d * 0.5 + fx_d * FX_GAIN + vo_r * 1.15
+MUS_GAIN = float(os.environ.get("MUS_GAIN", "0.5"))  # volume della musica (0.5 = V7 originale)
+mix = mus_d * MUS_GAIN + fx_d * FX_GAIN + vo_r * 1.15
 end = int(DUR * SR)
 mix = mix[:end]
 # loudness approssimata (RMS a finestre) poi limitatore morbido
