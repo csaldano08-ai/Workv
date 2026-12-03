@@ -6,8 +6,8 @@ export type Lang = 'it' | 'en';
 export const LANGS: Lang[] = ['it', 'en'];
 
 export const ROUTES = {
-  it: { home: '/it/', privacy: '/it/privacy/', confirmed: '/it/iscrizione-confermata/' },
-  en: { home: '/en/', privacy: '/en/privacy/', confirmed: '/en/subscription-confirmed/' },
+  it: { home: '/it/', privacy: '/it/privacy/', terms: '/it/condizioni/', confirmed: '/it/iscrizione-confermata/' },
+  en: { home: '/en/', privacy: '/en/privacy/', terms: '/en/terms/', confirmed: '/en/subscription-confirmed/' },
 } as const;
 
 const it = {
@@ -62,6 +62,11 @@ const it = {
       error: 'Errore generico',
     },
     privacyNote: 'Raccogliamo solo l’email, per questo unico avviso.',
+    legalPrefix: 'Leggi l’',
+    legalAnd: ' e le ',
+    termsLink: 'condizioni dell’iscrizione',
+    previewBadge: 'Anteprima',
+    previewNote: 'Modulo reale di Brevo, solo in anteprima: le iscrizioni non sono ancora aperte al pubblico.',
   },
   benefits: {
     title: 'Cosa fa Mina',
@@ -72,7 +77,7 @@ const it = {
     ],
   },
   closing: { slogan: 'Mina. Un pensiero in meno.', line1: 'Mina.', line2: 'Un pensiero in meno.', sub: 'La tua settimana sta per diventare più semplice.', cta: 'Iscriviti alla lista d’attesa' },
-  footer: { privacy: 'Informativa privacy', contacts: 'Contatti', social: 'Social', rights: 'Mina' },
+  footer: { terms: 'Condizioni', privacy: 'Informativa privacy', contacts: 'Contatti', social: 'Social', rights: 'Mina' },
   confirmed: {
     title: 'Ci sei!',
     text: 'Ci sei! Ti avviseremo quando Mina sarà disponibile.',
@@ -134,6 +139,11 @@ const en: typeof it = {
       error: 'Generic error',
     },
     privacyNote: 'We only collect your email, for this one announcement.',
+    legalPrefix: 'Read the ',
+    legalAnd: ' and the ',
+    termsLink: 'sign-up terms',
+    previewBadge: 'Preview',
+    previewNote: 'Real Brevo form, preview only: sign-ups are not open to the public yet.',
   },
   benefits: {
     title: 'What Mina does',
@@ -144,7 +154,7 @@ const en: typeof it = {
     ],
   },
   closing: { slogan: 'Mina. One less thing to think about.', line1: 'Mina.', line2: 'One less thing to think about.', sub: 'Your week is about to get simpler.', cta: 'Join the waitlist' },
-  footer: { privacy: 'Privacy notice', contacts: 'Contact', social: 'Social', rights: 'Mina' },
+  footer: { terms: 'Terms', privacy: 'Privacy notice', contacts: 'Contact', social: 'Social', rights: 'Mina' },
   confirmed: {
     title: 'You’re in!',
     text: 'You’re in! We’ll let you know when Mina is available.',

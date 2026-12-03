@@ -1,0 +1,67 @@
+---
+/**
+ * Condizioni brevi della pagina e dell'iscrizione gratuita alla lista d'attesa. Separate dalla privacy e dai futuri
+ * termini dell'app. BOZZA non legale: i punti «da confermare» spettano al titolare.
+ */
+import Base from '../layouts/Base.astro';
+import { ROUTES, type Lang } from '../i18n/strings';
+import wl from '../generated/waitlist.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const p = (wl as any).privacy.data;
+const nome = p.titolare?.nome?.trim();
+const email = p.titolare?.emailPrivacy?.trim();
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const who = nome ? esc(nome) : `<span class="todo">[${it ? 'da completare: titolare' : 'to be completed: controller'}]</span>`;
+const mail = email ? esc(email) : `<span class="todo">[${it ? 'da completare: contatto' : 'to be completed: contact'}]</span>`;
+---
+<Base lang={lang} title={it ? 'Mina — Condizioni della lista d’attesa' : 'Mina — Waitlist terms'} alt={{ it: ROUTES.it.terms, en: ROUTES.en.terms }}>
+  <section class="page">
+    <div class="wrap">
+      <article class="prose">
+        {it ? (
+          <>
+            <h1>Condizioni della lista d’attesa</h1>
+            <p class="notice-todo">Bozza: da far verificare al titolare prima dell’apertura delle iscrizioni.</p>
+            <p>Queste condizioni riguardano solo questa pagina e l’iscrizione gratuita alla lista d’attesa di Mina. Sono separate dall’<a href={ROUTES[lang].privacy}>informativa privacy</a> e dai futuri termini d’uso dell’app, che saranno resi disponibili al lancio.</p>
+            <h2>1. Chi siamo</h2>
+            <p>La pagina è gestita da <Fragment set:html={who} />. Per qualsiasi richiesta: <Fragment set:html={mail} />.</p>
+            <h2>2. Cosa significa iscriversi</h2>
+            <p>Iscrivendoti chiedi di ricevere <strong>un’email quando Mina sarà disponibile</strong>. L’iscrizione è gratuita, non è un acquisto, non crea un account e non ti dà diritti su Mina o su sue funzioni.</p>
+            <h2>3. Nessuna promessa sulla data</h2>
+            <p>Non indichiamo né garantiamo una data di lancio, né quali funzioni, piattaforme o Paesi saranno disponibili. Le schermate mostrate sono quelle attuali dell’app e possono cambiare.</p>
+            <h2>4. Come si completa e come si annulla</h2>
+            <p>L’iscrizione si completa cliccando il link nell’email di conferma. Puoi annullarla in ogni momento con il link «Annulla l’iscrizione» presente nelle email o scrivendoci. Come trattiamo i dati è spiegato nell’informativa privacy.</p>
+            <h2>5. Uso corretto</h2>
+            <p>Inserisci solo un indirizzo email tuo o che hai il diritto di usare, e non usare il modulo in modo automatico o abusivo. Per iscriverti devi avere almeno 14 anni <span class="todo">[da confermare dal titolare]</span>.</p>
+            <h2>6. Contenuti del sito</h2>
+            <p>Nome, logo, mascotte, schermate e testi di Mina sono del titolare e non possono essere riutilizzati senza permesso, salvo quanto consentito dalla legge.</p>
+            <h2>7. Responsabilità e modifiche</h2>
+            <p>La pagina è offerta così com’è: potrebbe essere modificata, sospesa o chiusa. Restano ferme le garanzie che la legge non permette di escludere. Possiamo aggiornare queste condizioni; vale la versione pubblicata qui. <span class="todo">[da confermare con un professionista: limiti di responsabilità, legge applicabile e foro competente]</span></p>
+          </>
+        ) : (
+          <>
+            <h1>Waitlist terms</h1>
+            <p class="notice-todo">Draft: to be reviewed by the controller before sign-ups open.</p>
+            <p>These terms only cover this page and the free sign-up to the Mina waitlist. They are separate from the <a href={ROUTES[lang].privacy}>privacy notice</a> and from the future terms of use of the app, which will be made available at launch.</p>
+            <h2>1. Who we are</h2>
+            <p>The page is run by <Fragment set:html={who} />. For any request: <Fragment set:html={mail} />.</p>
+            <h2>2. What signing up means</h2>
+            <p>By signing up you ask to receive <strong>one email when Mina is available</strong>. Signing up is free, is not a purchase, does not create an account and gives you no rights over Mina or any of its features.</p>
+            <h2>3. No promise on dates</h2>
+            <p>We do not state or guarantee a launch date, nor which features, platforms or countries will be available. The screenshots shown are the app as it is today and may change.</p>
+            <h2>4. How it is completed and cancelled</h2>
+            <p>The sign-up is completed by clicking the link in the confirmation email. You can cancel at any time with the “Unsubscribe” link in the emails or by writing to us. How we handle data is explained in the privacy notice.</p>
+            <h2>5. Proper use</h2>
+            <p>Only enter an email address that is yours or that you are entitled to use, and do not use the form automatically or abusively. You must be at least 14 years old to sign up <span class="todo">[to be confirmed by the controller]</span>.</p>
+            <h2>6. Site content</h2>
+            <p>Mina’s name, logo, mascot, screenshots and texts belong to the controller and may not be reused without permission, except as allowed by law.</p>
+            <h2>7. Liability and changes</h2>
+            <p>The page is provided as is: it may be changed, suspended or closed. Guarantees that the law does not allow to be excluded remain unaffected. We may update these terms; the version published here applies. <span class="todo">[to be confirmed by a professional: limits of liability, governing law and jurisdiction]</span></p>
+          </>
+        )}
+      </article>
+    </div>
+  </section>
+</Base>

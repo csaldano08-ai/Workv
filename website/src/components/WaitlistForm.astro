@@ -11,15 +11,22 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
 const st = (wl as any).lang[lang];
-const state: 'demo' | 'production' | 'closed' = st.state;
+const state: 'demo' | 'preview' | 'production' | 'closed' = st.state;
+const previewRequested = (wl as any).mode === 'preview';
 ---
 <section class="signup" id="iscriviti" aria-labelledby="signup-title" data-state={state} data-lang={lang}>
   <h2 id="signup-title">{t.form.title}</h2>
   {state === 'closed' && (
-    <div class="closed-note" role="status">
-      <strong>{t.form.closedTitle}</strong>
-      <span>{t.form.closed}</span>
-    </div>
+    <>
+      <div class="closed-note" role="status">
+        <strong>{t.form.closedTitle}</strong>
+        <span>{t.form.closed}</span>
+      </div>
+      {previewRequested && st.reasons.length > 0 && (
+        <div class="demo-bar"><span class="badge">{t.form.previewBadge}</span><span>{st.reasons.join(' · ')}</span></div>
+      )}
+      <p class="fine legal">{t.form.legalPrefix}<a href={ROUTES[lang].privacy}>{t.form.consentLink}</a>{t.form.legalAnd}<a href={ROUTES[lang].terms}>{t.form.termsLink}</a>.</p>
+    </>
   )}
   {state === 'demo' && (
     <>
@@ -43,7 +50,7 @@ const state: 'demo' | 'production' | 'closed' = st.state;
         </div>
         <p id="wl-error" class="err" role="alert" aria-live="assertive"></p>
         <button class="btn" type="submit" data-label={t.form.submit} data-sending={t.form.sending}>{t.form.submit}</button>
-        <p class="fine">{t.form.privacyNote}</p>
+        <p class="fine legal">{t.form.privacyNote} {t.form.legalPrefix}<a href={ROUTES[lang].privacy}>{t.form.consentLink}</a>{t.form.legalAnd}<a href={ROUTES[lang].terms}>{t.form.termsLink}</a>.</p>
       </form>
       <div id="waitlist-sent" class="sent" role="status" aria-live="polite" tabindex="-1" hidden>
         <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -54,11 +61,14 @@ const state: 'demo' | 'production' | 'closed' = st.state;
       </div>
     </>
   )}
-  {state === 'production' && (
+  {(state === 'production' || state === 'preview') && (
     <>
       <p class="info">{t.form.info}</p>
+      {state === 'preview' && (
+        <div class="demo-bar"><span class="badge">{t.form.previewBadge}</span><span>{t.form.previewNote}</span></div>
+      )}
       <div class="brevo-skin" set:html={st.html} />
-      <p class="fine">{t.form.privacyNote} <a href={ROUTES[lang].privacy}>{t.form.consentLink}</a></p>
+      <p class="fine legal">{t.form.privacyNote} {t.form.legalPrefix}<a href={ROUTES[lang].privacy}>{t.form.consentLink}</a>{t.form.legalAnd}<a href={ROUTES[lang].terms}>{t.form.termsLink}</a>.</p>
     </>
   )}
 </section>

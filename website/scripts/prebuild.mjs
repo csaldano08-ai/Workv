@@ -25,8 +25,14 @@ const cfg = JSON.parse(readFileSync(cfgPath, 'utf8'));
 const priv = JSON.parse(readFileSync(privPath, 'utf8'));
 const onCloudflare = env.CF_PAGES === '1';
 let mode = (env.PUBLIC_WAITLIST_MODE || (onCloudflare ? 'production' : 'demo')).trim();
-if (!['demo', 'production', 'closed'].includes(mode)) throw new Error(`PUBLIC_WAITLIST_MODE non valido: ${mode}`);
+if (!['demo', 'preview', 'production', 'closed'].includes(mode)) throw new Error(`PUBLIC_WAITLIST_MODE non valido: ${mode}`);
 const notes = [];
+// preview: modulo Brevo reale SOLO in anteprima. Mai sul branch di produzione di Cloudflare Pages.
+const PROD_BRANCH = env.PRODUCTION_BRANCH || 'mina-waitlist-v1';
+if (mode === 'preview' && onCloudflare && (!env.CF_PAGES_BRANCH || env.CF_PAGES_BRANCH === PROD_BRANCH)) {
+  notes.push(`Modalità preview rifiutata: il branch «${env.CF_PAGES_BRANCH ?? 'sconosciuto'}» è quello di produzione (o non è noto). Il modulo resta chiuso.`);
+  mode = 'closed';
+}
 if (mode === 'demo' && onCloudflare && env.PUBLIC_ALLOW_DEMO_ONLINE !== 'true') {
   notes.push('Modalità demo richiesta su Cloudflare senza PUBLIC_ALLOW_DEMO_ONLINE=true: il modulo resta chiuso.');
   mode = 'closed';
@@ -73,6 +79,7 @@ function processEmbed(lang) {
   if (/<iframe\b/i.test(html)) reasons.push('il codice contiene un iframe: usa la condivisione «HTML» del modulo, non «iframe»');
   const captcha = /cf-turnstile|challenges\.cloudflare\.com\/turnstile/i.test(html) ? 'turnstile' : /g-recaptcha|google\.com\/recaptcha/i.test(html) ? 'recaptcha' : null;
   if (!captcha) reasons.push('nel modulo non c’è un CAPTCHA (Cloudflare Turnstile o reCAPTCHA)');
+  if (/<input\b[^>]*type\s*=\s*"?checkbox"?[^>]*\bchecked\b/i.test(html) || /<input\b[^>]*\bchecked\b[^>]*type\s*=\s*"?checkbox"?/i.test(html)) reasons.push('la casella del consenso è preselezionata (checked): non ammesso');
   if (!/name\s*=\s*"?OPT_IN"?/i.test(html) && !/type\s*=\s*"checkbox"/i.test(html)) reasons.push('nel modulo non c’è la casella del consenso');
   const scriptOrigins = new Set();
   const styleOrigins = new Set();
@@ -128,6 +135,12 @@ for (const l of LANGS) {
   let state = mode;
   const reasons = [];
   let embed = null;
+  if (mode === 'preview') {
+    embed = processEmbed(l);
+    if (!cfg.lingue?.[l]) reasons.push(`lingua ${l} disattivata in waitlist.config.json`);
+    reasons.push(...embed.reasons);
+    if (reasons.length) state = 'closed';
+  }
   if (mode === 'production') {
     embed = processEmbed(l);
     if (!cfg.lingue?.[l]) reasons.push(`lingua ${l} disattivata in waitlist.config.json`);
@@ -137,8 +150,9 @@ for (const l of LANGS) {
     reasons.push(...embed.reasons);
     if (reasons.length) state = 'closed';
   }
-  out.lang[l] = { state, reasons, captcha: embed?.captcha ?? null, html: state === 'production' ? embed.html : null, origins: state === 'production' ? embed.origins : null };
-  if (state === 'production') {
+  const live = state === 'production' || state === 'preview';
+  out.lang[l] = { state, reasons, captcha: embed?.captcha ?? null, html: live ? embed.html : null, origins: live ? embed.origins : null };
+  if (live) {
     mkdirSync(join(ROOT, 'public', 'brevo'), { recursive: true });
     for (const f of embed.files) writeFileSync(join(ROOT, 'public', 'brevo', f.name), f.body);
   }

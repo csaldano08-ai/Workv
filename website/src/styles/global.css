@@ -362,3 +362,5 @@ h1 .accent { position: relative; display: inline-block; color: var(--green-brigh
 .brevo-skin .sib-form-message-panel { border-radius: var(--r-md) !important; font-family: 'Nunito', system-ui, sans-serif !important; font-size: 15.5px !important; padding: 12px 14px !important; }
 .brevo-skin #success-message { background: var(--green-soft) !important; color: var(--green-dark) !important; border: 0 !important; }
 .brevo-skin #error-message { background: var(--danger-soft) !important; color: var(--danger) !important; border: 0 !important; }
+
+.fine.legal a { color: var(--green-dark); font-weight: 700; }

@@ -58,6 +58,10 @@ before(async () => {
   globalThis.prodLog = prod;
   globalThis.prodNoEmbed = build({ PUBLIC_WAITLIST_MODE: 'production', BREVO_EMBED_DIR: join(ROOT, 'tests/no-embed') }, 'dist-closedtest');
   globalThis.cfDemo = build({ PUBLIC_WAITLIST_MODE: 'demo', CF_PAGES: '1' }, 'dist-cftest');
+  globalThis.prev = build({ PUBLIC_WAITLIST_MODE: 'preview', BREVO_EMBED_DIR: join(ROOT, 'tests/fixtures') }, 'dist-preview');
+  globalThis.prevSlots = build({ PUBLIC_WAITLIST_MODE: 'preview' }, 'dist-prevslots');
+  globalThis.prevProd = build({ PUBLIC_WAITLIST_MODE: 'preview', CF_PAGES: '1', CF_PAGES_BRANCH: 'mina-waitlist-v1', BREVO_EMBED_DIR: join(ROOT, 'tests/fixtures') }, 'dist-prevprod');
+  globalThis.prevBranch = build({ PUBLIC_WAITLIST_MODE: 'preview', CF_PAGES: '1', CF_PAGES_BRANCH: 'mina-waitlist-preview-legal', BREVO_EMBED_DIR: join(ROOT, 'tests/fixtures') }, 'dist-prevbranch');
   build({ PUBLIC_WAITLIST_MODE: 'demo' }, 'dist');
   server = await start(0, join(ROOT, 'dist'));
   base = `http://127.0.0.1:${server.address().port}`;
@@ -69,7 +73,7 @@ after(async () => {
 });
 
 test('le pagine esistono e rispondono (IT, EN, privacy, conferma, 404, radice → /it/)', async () => {
-  for (const [path, status] of [['/it/', 200], ['/en/', 200], ['/it/privacy/', 200], ['/en/privacy/', 200], ['/it/iscrizione-confermata/', 200], ['/en/subscription-confirmed/', 200], ['/non-esiste/', 404]]) {
+  for (const [path, status] of [['/it/', 200], ['/en/', 200], ['/it/privacy/', 200], ['/en/privacy/', 200], ['/it/condizioni/', 200], ['/en/terms/', 200], ['/it/iscrizione-confermata/', 200], ['/en/subscription-confirmed/', 200], ['/non-esiste/', 404]]) {
     const r = await fetch(base + path, { redirect: 'manual' });
     assert.equal(r.status, status, path);
   }
@@ -256,7 +260,7 @@ test('prefers-reduced-motion: nessuna animazione della mascotte', async () => {
 });
 
 test('CSP: nessuna violazione e nessun errore in console sulle pagine', async () => {
-  for (const path of ['/it/', '/en/', '/it/privacy/', '/en/privacy/', '/it/iscrizione-confermata/', '/non-esiste/']) {
+  for (const path of ['/it/', '/en/', '/it/privacy/', '/en/privacy/', '/it/condizioni/', '/en/terms/', '/it/iscrizione-confermata/', '/non-esiste/']) {
     const { ctx, p } = await page();
     await p.goto(base + path, { waitUntil: 'networkidle' });
     await p.waitForTimeout(1200);
@@ -298,4 +302,43 @@ test('l’app mobile non è stata modificata da questo branch', () => {
   assert.equal(status, '', `modifiche non salvate nell'app: ${status}`);
   const pkg = readFileSync(join(repo, 'spesora/package.json'), 'utf8');
   assert.ok(!/astro/.test(pkg), 'dipendenze del sito nell’app');
+});
+
+test('privacy e condizioni: link accanto al modulo e nel footer, in IT ed EN', async () => {
+  const { ctx, p } = await page();
+  for (const [lang, priv, terms] of [['it', '/it/privacy/', '/it/condizioni/'], ['en', '/en/privacy/', '/en/terms/']]) {
+    await p.goto(`${base}/${lang}/`);
+    for (const href of [priv, terms]) {
+      assert.ok((await p.locator(`.signup a[href="${href}"]`).count()) >= 1, `${href} non accanto al modulo`);
+      assert.equal(await p.locator(`.site-footer a[href="${href}"]`).count(), 1, `${href} non nel footer`);
+      const r = await fetch(base + href);
+      assert.equal(r.status, 200);
+    }
+  }
+  await p.goto(`${base}/it/privacy/`);
+  const txt = await p.textContent('article');
+  for (const k of ['conferma in due passaggi', 'Brevo', 'Cloudflare', 'Trasferimenti fuori dall’Unione europea', 'Revoca, cancellazione', 'da confermare']) assert.ok(txt.includes(k), `privacy IT senza «${k}»`);
+  assert.ok(!/@[a-z0-9-]+\.[a-z]{2,}/i.test(txt), 'indirizzi email nel testo dell’informativa');
+  await p.goto(`${base}/it/condizioni/`);
+  const t2 = await p.textContent('article');
+  assert.match(t2, /non è un acquisto/);
+  assert.match(t2, /Non indichiamo né garantiamo una data di lancio/);
+  await ctx.close();
+});
+
+test('anteprima con modulo Brevo (FINTO): modulo al posto di «apriranno a breve», noindex, consenso non preselezionato', async () => {
+  assert.match(globalThis.prev, /it: preview/);
+  const html = readFileSync(join(ROOT, 'dist-preview/it/index.html'), 'utf8');
+  assert.ok(html.includes('data-state="preview"') && html.includes('sib-form') && !html.includes('apriranno a breve'));
+  assert.ok(/<meta name="robots" content="noindex, nofollow"/.test(html));
+  assert.ok(!/type="checkbox"[^>]*\schecked/.test(html));
+  const h = readFileSync(join(ROOT, 'dist-preview/_headers'), 'utf8');
+  assert.match(h, /\/it\/\n {2}! Content-Security-Policy/);
+  // slot vuoti: resta chiuso e dice quale file manca
+  assert.match(globalThis.prevSlots, /it: closed/);
+  assert.match(globalThis.prevSlots, /segnaposto/);
+  // mai l'anteprima sul branch di produzione di Cloudflare Pages
+  assert.match(globalThis.prevProd, /Modalità preview rifiutata/);
+  assert.ok(readFileSync(join(ROOT, 'dist-prevprod/it/index.html'), 'utf8').includes('data-state="closed"'));
+  assert.match(globalThis.prevBranch, /it: preview/);
 });

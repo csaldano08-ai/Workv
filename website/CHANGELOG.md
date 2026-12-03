@@ -1,5 +1,17 @@
 # Changelog — waitlist Mina
 
+## Anteprima legale — 3 dicembre 2026 (branch `mina-waitlist-preview-legal`, non pubblicato)
+
+- Informativa IT/EN riscritta (art. 13 GDPR): raccolta dell'email, avviso di lancio, conferma in due passaggi, revoca
+  e cancellazione, ruoli di Brevo/Cloudflare/GitHub, trasferimenti, conservazione, cookie. Titolare, contatto privacy
+  e conservazione restano «da completare» (nessun dato personale nel repository).
+- Nuove condizioni brevi IT/EN (`/it/condizioni/`, `/en/terms/`): iscrizione gratuita, non è un acquisto, nessuna data
+  di lancio promessa. Link a privacy e condizioni accanto al modulo (tutti gli stati) e nel footer.
+- Nuova modalità `preview` per i moduli Brevo ufficiali (slot `brevo/form-it.html` / `form-en.html`), con noindex,
+  rifiuto sul branch di produzione e rifiuto di caselle di consenso preselezionate.
+- `scripts/audit-trackers.cjs` e `docs/COOKIE_AUDIT.md`: verifica di cookie/storage/richieste di terzi.
+- Test: 17 (due nuovi: link legali, anteprima).
+
 ## V3 design — 1 dicembre 2026 (stesso branch, in attesa di approvazione)
 
 - Nuova direzione grafica ispirata al concept approvato (dettagli in `docs/DESIGN_V3.md`): meno beige, velatura

@@ -21,3 +21,25 @@ Alla build (`npm run build`) lo script `scripts/prebuild.mjs`:
    completa. Altrimenti il modulo resta chiuso e la build scrive il motivo.
 
 Finché questi file non esistono, il sito funziona in modalità demo (in locale) o con le iscrizioni chiuse (online).
+
+## Anteprima (solo per vedere il modulo vero, senza aprire le iscrizioni)
+
+`PUBLIC_WAITLIST_MODE=preview` usa i moduli di questa cartella **senza** richiedere le verifiche di
+`waitlist.config.json` né l'informativa completa. Garanzie nel codice (`scripts/prebuild.mjs`):
+
+- la pagina porta `noindex, nofollow` e il badge «Anteprima»;
+- su Cloudflare Pages rifiuta di partire sul branch di produzione (`PRODUCTION_BRANCH`, predefinito
+  `mina-waitlist-v1`) o se il branch non è noto: il modulo resta chiuso;
+- i controlli del modulo restano gli stessi: invio a un indirizzo `sibforms.com`, CAPTCHA presente, casella del
+  consenso presente e **non preselezionata**, nessun iframe / `on…=` / `javascript:`, script esterni solo da
+  `sibforms.com` e dal CAPTCHA.
+
+File richiesti, esattamente due (codice «HTML» del modulo, non iframe, non HTML semplice): `form-it.html` (lista
+`MINA_WAITLIST_IT`) e `form-en.html` (lista `MINA_WAITLIST_EN`). Finora contengono solo un segnaposto: finché è così
+l'anteprima mostra «Le iscrizioni apriranno a breve» e il motivo.
+
+## Disiscrizione verificabile (da fare nell'anteprima, con una tua email)
+
+1. Iscriviti e conferma. 2. Ricevi un'email di prova della campagna/template con `{{ unsubscribe }}`.
+3. Clicca «Annulla l'iscrizione»: Brevo deve mostrare la pagina di conferma e il contatto risultare disiscritto
+(*Contatti → il contatto → stato*). 4. Reiscriviti con la stessa email: deve poter ripartire la conferma.

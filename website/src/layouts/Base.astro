@@ -10,6 +10,7 @@ const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const alternates = alt ?? Object.fromEntries(LANGS.map((l) => [l, ROUTES[l].home]));
 const social = (wl as any).social ?? {};
+const isPreview = Object.values((wl as any).lang).some((x: any) => x.state === 'preview');
 const contatti = (wl as any).contatti ?? {};
 ---
 <!doctype html>
@@ -19,7 +20,7 @@ const contatti = (wl as any).contatti ?? {};
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title ?? t.meta.title}</title>
     <meta name="description" content={description ?? t.meta.description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={new URL(href, site).href} />)}
     <meta name="theme-color" content="#FDF8F0" />
@@ -63,6 +64,7 @@ const contatti = (wl as any).contatti ?? {};
         <span>© {new Date().getFullYear()} {t.footer.rights}</span>
         <nav aria-label="Footer">
           <a href={ROUTES[lang].privacy}>{t.footer.privacy}</a>
+          <a href={ROUTES[lang].terms}>{t.footer.terms}</a>
           {contatti.email && <a href={`mailto:${contatti.email}`}>{t.footer.contacts}</a>}
           {social.instagram && <a href={social.instagram} rel="noopener">Instagram</a>}
           {social.tiktok && <a href={social.tiktok} rel="noopener">TikTok</a>}
