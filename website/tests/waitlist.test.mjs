@@ -59,7 +59,8 @@ before(async () => {
   globalThis.prodNoEmbed = build({ PUBLIC_WAITLIST_MODE: 'production', BREVO_EMBED_DIR: join(ROOT, 'tests/no-embed') }, 'dist-closedtest');
   globalThis.cfDemo = build({ PUBLIC_WAITLIST_MODE: 'demo', CF_PAGES: '1' }, 'dist-cftest');
   globalThis.prev = build({ PUBLIC_WAITLIST_MODE: 'preview', BREVO_EMBED_DIR: join(ROOT, 'tests/fixtures') }, 'dist-preview');
-  globalThis.prevSlots = build({ PUBLIC_WAITLIST_MODE: 'preview' }, 'dist-prevslots');
+  globalThis.prevSlots = build({ PUBLIC_WAITLIST_MODE: 'preview', BREVO_EMBED_DIR: join(ROOT, 'tests/no-embed') }, 'dist-prevslots');
+  build({ PUBLIC_WAITLIST_MODE: 'preview' }, 'dist-preview-real');
   globalThis.prevProd = build({ PUBLIC_WAITLIST_MODE: 'preview', CF_PAGES: '1', CF_PAGES_BRANCH: 'mina-waitlist-v1', BREVO_EMBED_DIR: join(ROOT, 'tests/fixtures') }, 'dist-prevprod');
   globalThis.prevBranch = build({ PUBLIC_WAITLIST_MODE: 'preview', CF_PAGES: '1', CF_PAGES_BRANCH: 'mina-waitlist-preview-legal', BREVO_EMBED_DIR: join(ROOT, 'tests/fixtures') }, 'dist-prevbranch');
   build({ PUBLIC_WAITLIST_MODE: 'demo' }, 'dist');
@@ -336,9 +337,26 @@ test('anteprima con modulo Brevo (FINTO): modulo al posto di «apriranno a breve
   assert.match(h, /\/it\/\n {2}! Content-Security-Policy/);
   // slot vuoti: resta chiuso e dice quale file manca
   assert.match(globalThis.prevSlots, /it: closed/);
-  assert.match(globalThis.prevSlots, /segnaposto/);
+  assert.match(globalThis.prevSlots, /manca brevo\/form-it\.html/);
   // mai l'anteprima sul branch di produzione di Cloudflare Pages
   assert.match(globalThis.prevProd, /Modalità preview rifiutata/);
   assert.ok(readFileSync(join(ROOT, 'dist-prevprod/it/index.html'), 'utf8').includes('data-state="closed"'));
   assert.match(globalThis.prevBranch, /it: preview/);
+});
+
+test('moduli Brevo UFFICIALI salvati: integri, consenso non preselezionato, CAPTCHA, CSP con i soli domini attesi', () => {
+  for (const l of ['it', 'en']) {
+    const f = readFileSync(join(ROOT, `brevo/form-${l}.html`), 'utf8');
+    assert.ok(f.startsWith('<!-- Begin Brevo Form -->') && f.trimEnd().endsWith('<!-- End Brevo Form -->'), `${l}: file troncato`);
+    assert.match(f, /action="https:\/\/[a-z0-9]+\.sibforms\.com\/serve\//);
+    assert.match(f, /name="OPT_IN" required/);
+    assert.ok(!/OPT_IN"[^>]*checked/.test(f), `${l}: consenso preselezionato`);
+    assert.match(f, /class="cf-turnstile/);
+  }
+  const h = readFileSync(join(ROOT, 'dist-preview-real/_headers'), 'utf8');
+  const csp = h.match(/\/it\/\n {2}! Content-Security-Policy\n {2}Content-Security-Policy: ([^\n]+)/)[1];
+  assert.match(csp, /script-src 'self' https:\/\/sibforms\.com https:\/\/challenges\.cloudflare\.com/);
+  assert.match(csp, /font-src 'self' https:\/\/sibforms\.com https:\/\/assets\.brevo\.com/);
+  assert.match(csp, /frame-src https:\/\/challenges\.cloudflare\.com/);
+  assert.ok(!/script-src[^;]*unsafe-inline/.test(csp));
 });

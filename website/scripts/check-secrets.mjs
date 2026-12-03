@@ -21,7 +21,7 @@ const PATTERNS = [
 ];
 const cfg = JSON.parse(readFileSync(process.env.WAITLIST_CONFIG || join(ROOT, 'waitlist.config.json'), 'utf8'));
 const priv = JSON.parse(readFileSync(process.env.PRIVACY_CONFIG || join(ROOT, 'privacy.config.json'), 'utf8'));
-const ALLOWED_EMAILS = new Set(['nome@esempio.it', 'name@example.com', cfg.contatti?.email, priv.titolare?.emailPrivacy].filter(Boolean).map((e) => e.toLowerCase()));
+const ALLOWED_EMAILS = new Set(['nome@esempio.it', 'name@example.com', 'abc@xyz.com' /* esempio scritto da Brevo nel modulo */, cfg.contatti?.email, priv.titolare?.emailPrivacy].filter(Boolean).map((e) => e.toLowerCase()));
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 const problems = [];
 function walk(d) {

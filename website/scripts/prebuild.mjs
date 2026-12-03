@@ -110,6 +110,13 @@ function processEmbed(lang) {
     styleOrigins.add(originOf(href));
     return tag;
   });
+  // font e immagini richiamati con url(https://…) negli stili del modulo (es. i caratteri Roboto da assets.brevo.com)
+  const fontOrigins = new Set();
+  for (const m of html.matchAll(/url\(\s*['"]?(https:[^'")\s]+)/gi)) {
+    const o = originOf(m[1]);
+    if (o && /(^|\.)brevo\.com$/.test(new URL(o).hostname)) fontOrigins.add(o);
+    else reasons.push(`risorsa esterna negli stili non ammessa: ${m[1]}`);
+  }
   for (const m of html.matchAll(/<img\b[^>]*\bsrc\s*=\s*"(https:[^"]+)"/gi)) imgOrigins.add(originOf(m[1]));
   return {
     ok: reasons.length === 0,
@@ -121,6 +128,7 @@ function processEmbed(lang) {
       script: [...scriptOrigins].filter(Boolean),
       style: [...styleOrigins].filter(Boolean),
       img: [...imgOrigins].filter(Boolean),
+      font: [...fontOrigins],
       action: action ? originOf(action) : null,
       inlineStyle: /\sstyle\s*=|<style\b/i.test(html),
     },
@@ -215,7 +223,7 @@ for (const l of LANGS) {
   p['style-src'].push(...o.style);
   if (o.inlineStyle) p['style-src'].push("'unsafe-inline'");
   p['img-src'].push(...o.img);
-  p['font-src'].push(...o.style);
+  p['font-src'].push(...o.style, ...(o.font ?? []));
   p['connect-src'].push(o.action);
   p['form-action'].push(o.action);
   if (out.lang[l].captcha === 'turnstile') {
