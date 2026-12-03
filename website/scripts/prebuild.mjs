@@ -23,6 +23,18 @@ const privPath = env.PRIVACY_CONFIG || join(ROOT, 'privacy.config.json');
 const embedDir = env.BREVO_EMBED_DIR || join(ROOT, 'brevo');
 const cfg = JSON.parse(readFileSync(cfgPath, 'utf8'));
 const priv = JSON.parse(readFileSync(privPath, 'utf8'));
+// Hosting can supply controller details without putting personal data in Git history.
+// Non-empty environment values take precedence; the existing publication checks still apply.
+for (const [field, variable] of Object.entries({
+  nome: 'MINA_PRIVACY_CONTROLLER_NAME',
+  emailPrivacy: 'MINA_PRIVACY_CONTACT_EMAIL',
+  indirizzo: 'MINA_PRIVACY_CONTACT_ADDRESS',
+})) {
+  const value = env[variable]?.trim();
+  if (value) (priv.titolare ||= {})[field] = value;
+}
+const updated = env.MINA_PRIVACY_UPDATED_AT?.trim();
+if (updated) priv.ultimoAggiornamento = updated;
 const onCloudflare = env.CF_PAGES === '1';
 let mode = (env.PUBLIC_WAITLIST_MODE || (onCloudflare ? 'production' : 'demo')).trim();
 if (!['demo', 'preview', 'production', 'closed'].includes(mode)) throw new Error(`PUBLIC_WAITLIST_MODE non valido: ${mode}`);
