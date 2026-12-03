@@ -1,5 +1,14 @@
 # Changelog — waitlist Mina
 
+## Conservazione — 4 dicembre 2026 (branch `mina-waitlist-preview-legal`)
+
+- Informativa IT/EN: gli indirizzi si conservano al massimo **due mesi dalla conferma** dell'iscrizione (non dal
+  lancio); se si revoca prima, gli invii si interrompono subito; avviso che chi si conferma oltre due mesi prima del
+  lancio potrebbe non riceverlo. Non è più un campo da compilare (`conservazione` tolto da `privacy.config.json`).
+- `docs/RETENTION_BREVO.md`: come applicare e provare la scadenza in Brevo su una lista di prova.
+- `scripts/scadenze.mjs`: conteggio in sola lettura dei contatti scaduti da un CSV (indirizzi mascherati).
+- Test: 21 (due nuovi sulla scadenza, uno sul testo dell'informativa).
+
 ## Anteprima legale — 3 dicembre 2026 (branch `mina-waitlist-preview-legal`, non pubblicato)
 
 - Informativa IT/EN riscritta (art. 13 GDPR): raccolta dell'email, avviso di lancio, conferma in due passaggi, revoca

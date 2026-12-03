@@ -44,5 +44,5 @@ togliendo o aggirando l'antispam**. Ricorda anche che in Brevo la chiave segreta
 5. Titolo e testo del modulo si aggiungono a quelli della pagina (due titoli); valuta di toglierli dal modulo Brevo.
 
 ## Titolare persona fisica
-Il testo di informativa e condizioni dice «nome e cognome o ragione sociale». Nome, recapito privacy e conservazione
+Il testo di informativa e condizioni dice «nome e cognome o ragione sociale». Nome e recapito privacy
 restano da compilare in `privacy.config.json` (nessun dato personale nel repository).

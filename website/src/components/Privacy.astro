@@ -1,7 +1,7 @@
 ---
 /**
  * Informativa privacy della waitlist (trattamento separato da quello dell'app). BOZZA: i dati del titolare e il
- * periodo di conservazione vengono da privacy.config.json e vanno compilati dal titolare. Finché mancano, la
+ * i dati del titolare vengono da privacy.config.json e vanno compilati dal titolare (la conservazione è fissata: due mesi dalla conferma). Finché mancano, la
  * pagina li segnala «da completare» e in produzione il modulo resta chiuso. Non è un parere legale.
  */
 import Base from '../layouts/Base.astro';
@@ -19,7 +19,6 @@ const tit = {
   email: todo(p.titolare?.emailPrivacy, it ? 'email per le richieste privacy' : 'email for privacy requests'),
   cf: p.titolare?.codiceFiscaleOPartitaIva?.trim() || '',
 };
-const conservazione = todo(p.conservazione?.[lang], it ? 'periodo di conservazione (proposta: fino al lancio e al massimo 6 mesi dopo)' : 'retention period (proposal: until launch and at most 6 months after)');
 const aggiornata = todo(p.ultimoAggiornamento, it ? 'data' : 'date');
 const render = (s: string) => s.replace(/@@TODO@@([^@<]+)/g, (_m, l) => `<span class="todo">[${it ? 'da completare' : 'to be completed'}: ${l}]</span>`);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -32,7 +31,7 @@ const v = (s: string) => render(esc(s));
         {it ? (
           <>
             <h1>Informativa privacy della lista d’attesa di Mina</h1>
-            {missing.length > 0 && <p class="notice-todo">Bozza: titolare, recapito privacy e periodo di conservazione devono ancora essere confermati dal titolare. Finché non lo sono, le iscrizioni non si aprono al pubblico.</p>}
+            {missing.length > 0 && <p class="notice-todo">Bozza: titolare e recapito privacy devono ancora essere confermati dal titolare. Finché non lo sono, le iscrizioni non si aprono al pubblico.</p>}
             <p>Informativa ai sensi dell’art. 13 del Regolamento (UE) 2016/679 («GDPR»). Riguarda solo la lista d’attesa per il lancio dell’app Mina. L’app avrà un’informativa separata.</p>
             <h2>1. Titolare del trattamento</h2>
             <p><Fragment set:html={v(tit.nome)} /><br /><Fragment set:html={v(tit.indirizzo)} />{tit.cf && <><br />{tit.cf}</>}<br />Contatto privacy: <Fragment set:html={v(tit.email)} /></p>
@@ -59,7 +58,8 @@ const v = (s: string) => render(esc(s));
             <h2>7. Trasferimenti fuori dall’Unione europea</h2>
             <p>Cloudflare ha sede negli Stati Uniti e può trattare dati tecnici anche fuori dall’UE; anche Brevo può avvalersi di sub-fornitori fuori dall’UE. In questi casi i trasferimenti avvengono con le garanzie del GDPR (decisione di adeguatezza per le società certificate o clausole contrattuali standard). <span class="todo">[da confermare: garanzie indicate negli accordi dei fornitori]</span></p>
             <h2>8. Per quanto tempo conserviamo i dati</h2>
-            <p><Fragment set:html={v(conservazione)} /> Se revochi il consenso, il tuo indirizzo viene cancellato o disiscritto subito. La prova del consenso può essere conservata per il tempo necessario a dimostrarlo in caso di contestazioni.</p>
+            <p>Conserviamo il tuo indirizzo email <strong>per un massimo di due mesi dalla conferma dell’iscrizione</strong> (non dal lancio): trascorso questo periodo lo cancelliamo dalla lista. Quindi, se Mina sarà disponibile più di due mesi dopo la tua conferma, potresti non ricevere l’avviso.</p>
+            <p>Se revochi il consenso prima, <strong>interrompiamo subito gli invii</strong>; l’indirizzo viene cancellato al più tardi alla scadenza dei due mesi, o prima se ce lo chiedi. La prova del consenso (data e ora della conferma) può essere conservata per il tempo strettamente necessario a dimostrarlo in caso di contestazioni. <span class="todo">[da confermare: durata e modalità di conservazione della sola prova del consenso]</span></p>
             <h2>9. Revoca, cancellazione e i tuoi diritti</h2>
             <p>Puoi revocare il consenso in ogni momento con il link «Annulla l’iscrizione» presente in ogni email o scrivendo a <Fragment set:html={v(tit.email)} />; la revoca non rende illecito il trattamento già avvenuto. Puoi inoltre chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati e opporti al trattamento (artt. 15–21 GDPR) scrivendo allo stesso indirizzo.</p>
             <h2>10. Reclamo</h2>
@@ -74,7 +74,7 @@ const v = (s: string) => render(esc(s));
         ) : (
           <>
             <h1>Mina waitlist privacy notice</h1>
-            {missing.length > 0 && <p class="notice-todo">Draft: the controller, privacy contact and retention period still have to be confirmed by the controller. Until then, sign-ups will not open to the public.</p>}
+            {missing.length > 0 && <p class="notice-todo">Draft: the controller and the privacy contact still have to be confirmed by the controller. Until then, sign-ups will not open to the public.</p>}
             <p>Notice under Article 13 of Regulation (EU) 2016/679 (“GDPR”). It only covers the waitlist for the launch of the Mina app. The app will have a separate privacy notice.</p>
             <h2>1. Data controller</h2>
             <p><Fragment set:html={v(tit.nome)} /><br /><Fragment set:html={v(tit.indirizzo)} />{tit.cf && <><br />{tit.cf}</>}<br />Privacy contact: <Fragment set:html={v(tit.email)} /></p>
@@ -101,7 +101,8 @@ const v = (s: string) => render(esc(s));
             <h2>7. Transfers outside the European Union</h2>
             <p>Cloudflare is based in the United States and may process technical data outside the EU; Brevo may also use sub-processors outside the EU. Such transfers rely on GDPR safeguards (an adequacy decision for certified companies or standard contractual clauses). <span class="todo">[to be confirmed: safeguards stated in the providers’ agreements]</span></p>
             <h2>8. How long we keep it</h2>
-            <p><Fragment set:html={v(conservazione)} /> If you withdraw consent, your address is deleted or unsubscribed immediately. Proof of consent may be kept for as long as needed to demonstrate it in case of disputes.</p>
+            <p>We keep your email address <strong>for a maximum of two months from the confirmation of your sign-up</strong> (not from the launch): after that we delete it from the list. So, if Mina becomes available more than two months after you confirm, you may not receive the announcement.</p>
+            <p>If you withdraw consent earlier, <strong>we stop sending you emails immediately</strong>; your address is deleted at the latest when the two months end, or sooner if you ask. Proof of consent (date and time of confirmation) may be kept for the time strictly necessary to demonstrate it in case of disputes. <span class="todo">[to be confirmed: duration and method of keeping the proof of consent only]</span></p>
             <h2>9. Withdrawal, erasure and your rights</h2>
             <p>You can withdraw consent at any time with the “Unsubscribe” link in every email or by writing to <Fragment set:html={v(tit.email)} />; withdrawal does not affect processing already carried out. You can also ask for access, rectification, erasure, restriction and portability, and object to processing (Articles 15–21 GDPR), at the same address.</p>
             <h2>10. Complaints</h2>

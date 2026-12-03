@@ -232,7 +232,7 @@ Compila `website/privacy.config.json` (o mandami i dati e lo faccio io):
 | `titolare.emailPrivacy` | email per le richieste privacy (sarà pubblica) |
 | `titolare.codiceFiscaleOPartitaIva` | facoltativo |
 | `dpo` | solo se hai nominato un responsabile della protezione dei dati |
-| `conservazione.it` / `.en` | quanto tieni gli indirizzi (proposta: «fino al lancio e al massimo 6 mesi dopo, poi li cancelliamo») |
+| *(conservazione)* | già decisa: massimo due mesi dalla conferma dell'iscrizione; come applicarla in Brevo: `docs/RETENTION_BREVO.md` |
 | `ultimoAggiornamento` | data dell'informativa |
 
 Nell'informativa ci sono anche tre punti marcati «da verificare»: garanzie per i trasferimenti extra-UE, eventuali

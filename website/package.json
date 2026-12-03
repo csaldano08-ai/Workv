@@ -9,7 +9,7 @@
     "build": "node scripts/prebuild.mjs && astro build && node scripts/postbuild.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
     "serve": "node tests/serve.mjs 4400",
-    "test": "node --test --test-concurrency=1 tests/waitlist.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/waitlist.test.mjs tests/retention.test.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "audit": "npm audit --omit=dev && npm audit"
   },

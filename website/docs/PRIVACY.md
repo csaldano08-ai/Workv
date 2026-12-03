@@ -11,7 +11,7 @@ li mostra «da completare» e in produzione il modulo resta **chiuso**.
 - [ ] Email per le richieste privacy (sarà pubblica)
 - [ ] Codice fiscale o partita IVA (facoltativo)
 - [ ] DPO (solo se nominato)
-- [ ] Periodo di conservazione (proposta: fino al lancio e al massimo 6 mesi dopo, poi cancellazione dei contatti)
+- [x] Conservazione: massimo due mesi dalla conferma dell'iscrizione (deciso dal titolare; testo fisso nell'informativa). Applicazione e prova in Brevo: `docs/RETENTION_BREVO.md`
 - [ ] Data dell'informativa
 - [ ] Verifica dei tre punti «da verificare»: garanzie per i trasferimenti extra-UE, strumenti tecnici del CAPTCHA,
       età minima (proposta: 14 anni, l'età del consenso digitale in Italia)
