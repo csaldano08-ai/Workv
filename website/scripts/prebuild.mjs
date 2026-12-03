@@ -43,7 +43,7 @@ const missingPrivacy = [];
 if (!priv.titolare?.nome?.trim()) missingPrivacy.push('titolare.nome');
 if (!priv.titolare?.indirizzo?.trim()) missingPrivacy.push('titolare.indirizzo');
 if (!priv.titolare?.emailPrivacy?.trim()) missingPrivacy.push('titolare.emailPrivacy');
-// conservazione: fissata nell'informativa (due mesi dalla conferma dell'iscrizione), non più un campo da compilare
+// conservazione: fissata nell'informativa (60 giorni dalla conferma dell'iscrizione), non più un campo da compilare
 if (!priv.ultimoAggiornamento?.trim()) missingPrivacy.push('ultimoAggiornamento');
 
 // ── modulo ufficiale Brevo ──

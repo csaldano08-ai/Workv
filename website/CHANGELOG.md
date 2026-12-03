@@ -1,8 +1,14 @@
 # Changelog — waitlist Mina
 
+## Conservazione 60 giorni — 4 dicembre 2026 (branch `mina-waitlist-preview-legal`)
+
+- Decisione aggiornata del titolare: **60 giorni dalla conferma** dell'iscrizione (non «due mesi» di calendario).
+  Informativa IT/EN, `docs/RETENTION_BREVO.md`, `docs/PRIVACY.md`, `SETUP_WAITLIST.md` e test allineati.
+- `scripts/scadenze.mjs`: la scadenza è conferma + 60 giorni esatti (opzione `--giorni`, predefinito 60).
+
 ## Conservazione — 4 dicembre 2026 (branch `mina-waitlist-preview-legal`)
 
-- Informativa IT/EN: gli indirizzi si conservano al massimo **due mesi dalla conferma** dell'iscrizione (non dal
+- Informativa IT/EN: gli indirizzi si conservano al massimo **due mesi dalla conferma** (poi corretto: vedi sotto) dell'iscrizione (non dal
   lancio); se si revoca prima, gli invii si interrompono subito; avviso che chi si conferma oltre due mesi prima del
   lancio potrebbe non riceverlo. Non è più un campo da compilare (`conservazione` tolto da `privacy.config.json`).
 - `docs/RETENTION_BREVO.md`: come applicare e provare la scadenza in Brevo su una lista di prova.

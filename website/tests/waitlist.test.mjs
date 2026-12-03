@@ -361,13 +361,13 @@ test('moduli Brevo UFFICIALI salvati: integri, consenso non preselezionato, CAPT
   assert.ok(!/script-src[^;]*unsafe-inline/.test(csp));
 });
 
-test('informativa: conservazione di due mesi dalla conferma e stop agli invii alla revoca (IT/EN), nessun vecchio periodo', async () => {
+test('informativa: conservazione di 60 giorni dalla conferma e stop agli invii alla revoca (IT/EN), nessun vecchio periodo', async () => {
   const { ctx, p } = await page();
-  for (const [path, must] of [['/it/privacy/', ['per un massimo di due mesi dalla conferma dell’iscrizione', 'interrompiamo subito gli invii']], ['/en/privacy/', ['for a maximum of two months from the confirmation', 'we stop sending you emails immediately']]]) {
+  for (const [path, must] of [['/it/privacy/', ['per un massimo di 60 giorni dalla conferma dell’iscrizione', 'interrompiamo subito gli invii']], ['/en/privacy/', ['for a maximum of 60 days from the confirmation', 'we stop sending you emails immediately']]]) {
     await p.goto(base + path);
     const t = await p.textContent('article');
     for (const k of must) assert.ok(t.includes(k), `${path}: manca «${k}»`);
-    assert.ok(!/6 mesi|six months|6 months|fino al lancio|until launch/i.test(t), `${path}: vecchio periodo di conservazione`);
+    assert.ok(!/6 mesi|six months|6 months|fino al lancio|until launch|due mesi|two months/i.test(t), `${path}: vecchio periodo di conservazione`);
   }
   await ctx.close();
 });
