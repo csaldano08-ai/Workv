@@ -44,7 +44,7 @@ const v = (s: string) => render(esc(s));
             </ul>
             <p>Non chiediamo nome, telefono, data di nascita, indirizzo, preferenze alimentari o informazioni sulla salute.</p>
             <h2>3. Perché li usiamo</h2>
-            <p>Per tre scopi soltanto: inviarti l’email per confermare l’iscrizione, inviarti <strong>un avviso quando Mina sarà disponibile</strong> e conservare la prova del tuo consenso. Non riceverai newsletter né altre comunicazioni commerciali e non vendiamo né cediamo i tuoi dati.</p>
+            <p>Per tre scopi soltanto: inviarti l’email per confermare l’iscrizione, inviarti <strong>un avviso quando Mina sarà disponibile</strong> e conservare la prova del tuo consenso. Non riceverai newsletter né altre comunicazioni commerciali e non vendiamo i tuoi dati né li comunichiamo a terzi per finalità pubblicitarie.</p>
             <h2>4. Come funziona l’iscrizione (conferma in due passaggi)</h2>
             <p>Dopo aver inviato il modulo ricevi un’email con un link di conferma. Solo se clicchi il link il tuo indirizzo entra nella lista; se non lo fai, l’iscrizione non viene completata. L’iscrizione è gratuita, non è un acquisto e non garantisce una data di lancio.</p>
             <h2>5. Base giuridica</h2>
@@ -52,7 +52,7 @@ const v = (s: string) => render(esc(s));
             <h2>6. Chi tratta i dati per nostro conto</h2>
             <ul>
               <li><strong>Brevo</strong> (Sendinblue SAS, Francia): ospita il modulo e la lista, invia le email e conserva la prova del consenso. Agisce come responsabile del trattamento. <span class="todo">[da confermare: accordo sul trattamento dei dati accettato nell’account]</span></li>
-              <li><strong>Cloudflare</strong> (Cloudflare, Inc., Stati Uniti): pubblica il sito (Cloudflare Pages) e, quando attivo, protegge il modulo dallo spam (Cloudflare Turnstile). Per i dati tecnici delle richieste agisce come responsabile del trattamento. <span class="todo">[da confermare: ruolo e accordo nell’account]</span></li>
+              <li><strong>Cloudflare</strong> (Cloudflare, Inc., Stati Uniti): pubblica il sito (Cloudflare Pages) e, quando attivo, protegge il modulo dallo spam (Cloudflare Turnstile). Per proteggere il sito Cloudflare tratta per nostro conto segnali tecnici, come l’indirizzo IP e informazioni sul browser. Cloudflare agisce invece come titolare autonomo quando usa questi segnali per migliorare il rilevamento dei bot. Consulta l’<a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">informativa su Turnstile</a>.</li>
               <li><strong>GitHub</strong> conserva il codice del sito, non i dati degli iscritti.</li>
             </ul>
             <h2>7. Trasferimenti fuori dall’Unione europea</h2>
@@ -65,7 +65,7 @@ const v = (s: string) => render(esc(s));
             <h2>10. Reclamo</h2>
             <p>Puoi proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">www.garanteprivacy.it</a>) o all’autorità di controllo del Paese UE in cui vivi o lavori.</p>
             <h2>11. Cookie e strumenti simili</h2>
-            <p>Questo sito <strong>non usa</strong> cookie di profilazione, strumenti di analisi o pixel dei social network e non salva nulla nel tuo browser: per questo non mostra un banner cookie. Il carattere e le immagini sono serviti dal sito stesso.</p>
+            <p>Questo sito <strong>non usa</strong> cookie di profilazione, strumenti di analisi o pixel dei social network propri. Gli strumenti di terzi necessari alla verifica antispam sono descritti qui sotto. Il carattere e le immagini sono serviti dal sito stesso.</p>
             <p>Quando il modulo di iscrizione è attivo vengono caricati due servizi di terzi, solo per farlo funzionare: il modulo ospitato da <strong>Brevo</strong> e la verifica antispam <strong>Cloudflare Turnstile</strong>. Possono usare strumenti tecnici strettamente necessari (per esempio per verificare che l’invio provenga da una persona e per completare la richiesta). Non li usiamo per analisi o pubblicità. <span class="todo">[da confermare con una verifica sul modulo reale: elenco degli strumenti effettivamente caricati]</span> Riferimenti: art. 13 GDPR e Linee guida cookie e altri strumenti di tracciamento del Garante.</p>
             <h2>12. Età</h2>
             <p>Per iscriverti devi avere almeno 14 anni. <span class="todo">[da confermare dal titolare]</span></p>
@@ -87,7 +87,7 @@ const v = (s: string) => render(esc(s));
             </ul>
             <p>We do not ask for your name, phone number, date of birth, address, food preferences or health information.</p>
             <h2>3. Why we use it</h2>
-            <p>For three purposes only: sending you the email to confirm your sign-up, sending you <strong>one announcement when Mina is available</strong>, and keeping proof of your consent. You will not receive newsletters or other marketing, and we do not sell or share your data.</p>
+            <p>For three purposes only: sending you the email to confirm your sign-up, sending you <strong>one announcement when Mina is available</strong>, and keeping proof of your consent. You will not receive newsletters or other marketing, and we do not sell your data or share it for third-party marketing.</p>
             <h2>4. How signing up works (two-step confirmation)</h2>
             <p>After you submit the form you get an email with a confirmation link. Only if you click it does your address join the list; if you don’t, the sign-up is not completed. Signing up is free, is not a purchase and does not guarantee a launch date.</p>
             <h2>5. Legal basis</h2>
@@ -95,7 +95,7 @@ const v = (s: string) => render(esc(s));
             <h2>6. Who processes data on our behalf</h2>
             <ul>
               <li><strong>Brevo</strong> (Sendinblue SAS, France): hosts the form and the list, sends the emails and keeps the proof of consent. It acts as a processor. <span class="todo">[to be confirmed: data processing agreement accepted in the account]</span></li>
-              <li><strong>Cloudflare</strong> (Cloudflare, Inc., United States): publishes the site (Cloudflare Pages) and, when enabled, protects the form from spam (Cloudflare Turnstile). For technical request data it acts as a processor. <span class="todo">[to be confirmed: role and agreement in the account]</span></li>
+              <li><strong>Cloudflare</strong> (Cloudflare, Inc., United States): publishes the site (Cloudflare Pages) and, when enabled, protects the form from spam (Cloudflare Turnstile). Cloudflare processes technical signals such as IP addresses and browser information on our behalf to protect the site. Cloudflare acts as a separate controller when it uses those signals to improve bot detection. See the <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile privacy notice</a>.</li>
               <li><strong>GitHub</strong> stores the site code, not subscribers’ data.</li>
             </ul>
             <h2>7. Transfers outside the European Union</h2>
@@ -108,7 +108,7 @@ const v = (s: string) => render(esc(s));
             <h2>10. Complaints</h2>
             <p>You may lodge a complaint with a supervisory authority, in particular in the EU country where you live or work (in Italy: Garante per la protezione dei dati personali, <a href="https://www.garanteprivacy.it" rel="noopener">www.garanteprivacy.it</a>).</p>
             <h2>11. Cookies and similar tools</h2>
-            <p>This site <strong>does not use</strong> profiling cookies, analytics tools or social media pixels and stores nothing in your browser, so it shows no cookie banner. Fonts and images are served by the site itself.</p>
+            <p>This site <strong>does not use</strong> profiling cookies, analytics tools or social media pixels of its own. Third-party tools required for the anti-spam check are described below. Fonts and images are served by the site itself.</p>
             <p>When the sign-up form is active, two third-party services are loaded, only to make it work: the form hosted by <strong>Brevo</strong> and the anti-spam check <strong>Cloudflare Turnstile</strong>. They may use strictly necessary technical tools (for example to check that the submission comes from a person and to complete the request). We do not use them for analytics or advertising. <span class="todo">[to be confirmed by testing the real form: list of the tools actually loaded]</span> References: Art. 13 GDPR and the Italian Garante’s guidelines on cookies and other tracking tools.</p>
             <h2>12. Age</h2>
             <p>You must be at least 14 years old to sign up. <span class="todo">[to be confirmed by the controller]</span></p>
