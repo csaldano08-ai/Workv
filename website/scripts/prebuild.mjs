@@ -41,6 +41,13 @@ if (!['demo', 'preview', 'production', 'closed'].includes(mode)) throw new Error
 const notes = [];
 // preview: modulo Brevo reale SOLO in anteprima. Mai sul branch di produzione di Cloudflare Pages.
 const PROD_BRANCH = env.PRODUCTION_BRANCH || 'mina-waitlist-v1';
+const MINA_QA_BRANCH = 'mina-waitlist-preview-legal';
+// This branch alone is deployed behind the dedicated getmina.pages.dev Cloudflare Access policy.
+// Match the actual Pages preview hostname as well as the branch; never switch the production build.
+const dedicatedMinaPreview = onCloudflare && env.CF_PAGES_BRANCH === MINA_QA_BRANCH
+  && PROD_BRANCH !== MINA_QA_BRANCH
+  && /^https:\/\/[a-z0-9-]+\.getmina\.pages\.dev\/?$/.test(env.CF_PAGES_URL || '');
+if (dedicatedMinaPreview && (mode === 'production' || mode === 'preview')) mode = 'preview';
 if (mode === 'preview' && onCloudflare && (!env.CF_PAGES_BRANCH || env.CF_PAGES_BRANCH === PROD_BRANCH)) {
   notes.push(`Modalità preview rifiutata: il branch «${env.CF_PAGES_BRANCH ?? 'sconosciuto'}» è quello di produzione (o non è noto). Il modulo resta chiuso.`);
   mode = 'closed';
