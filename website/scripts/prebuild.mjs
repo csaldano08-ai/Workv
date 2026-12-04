@@ -163,7 +163,22 @@ for (const l of LANGS) {
   const reasons = [];
   let embed = null;
   if (mode === 'preview') {
-    embed = processEmbed(l);
+    // Opt-in exclusively on the protected QA branch. Keep the public build unchanged.
+    if (dedicatedMinaPreview && env.PUBLIC_MINA_RESEND_QA_FORM === 'true') {
+      const qa = l === 'it'
+        ? {email:'Il tuo indirizzo email',consent:'Accetto di ricevere questa email di prova.',button:'Iscriviti (prova)'}
+        : {email:'Your email address',consent:'I agree to receive this test email.',button:'Join (test)'};
+      embed = {
+        files: [], reasons: [], captcha: null, origins: null,
+        html: '<form method="post" action="/resend-qa?lang='+l+'">' +
+          '<input type="hidden" name="lang" value="'+l+'">' +
+          '<p><label>'+qa.email+' <input required type="email" name="email" maxlength="254" autocomplete="email"></label></p>' +
+          '<p><label><input required name="consent" type="checkbox" value="yes"> '+qa.consent+'</label></p>' +
+          '<button type="submit">'+qa.button+'</button></form>',
+      };
+    } else {
+      embed = processEmbed(l);
+    }
     if (!cfg.lingue?.[l]) reasons.push(`lingua ${l} disattivata in waitlist.config.json`);
     reasons.push(...embed.reasons);
     if (reasons.length) state = 'closed';
