@@ -40,7 +40,16 @@ const labels = {
 async function postJson(url, headers, payload) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
-  try { return await fetch(url, {method:'POST', redirect:'error', signal:controller.signal, headers, body:JSON.stringify(payload)}); }
+  try {
+    // Older Pages compatibility dates reject the 'error' mode before any HTTP request.
+    const response = await fetch(url, {method:'POST', redirect:'manual', signal:controller.signal, headers, body:JSON.stringify(payload)});
+    // Never follow a redirect with provider credentials and never use its Location.
+    if (response.type==='opaqueredirect' || response.redirected || (response.status>=300 && response.status<400)) {
+      if (response.body) response.body.cancel().catch(()=>{});
+      throw new TypeError('Unexpected provider redirect');
+    }
+    return response;
+  }
   finally {clearTimeout(timer);}
 }
 export async function onRequest({request,env}) {
