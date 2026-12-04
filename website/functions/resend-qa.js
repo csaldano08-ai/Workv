@@ -37,6 +37,12 @@ const labels = {
   it:{test:'MINA | Prova di conferma',confirm:'Conferma iscrizione',copy:'Ci siamo quasi. Conferma il tuo indirizzo per ricevere l’avviso di lancio di MINA.',sent:'Controlla la tua casella di posta',done:'Iscrizione di prova confermata',fail:'Prova non completata',consent:'Accetto di ricevere questa email di prova.'},
   en:{test:'MINA | Confirmation test',confirm:'Confirm subscription',copy:'Almost there. Confirm your email to receive the MINA launch notice.',sent:'Check your inbox',done:'Test subscription confirmed',fail:'Test not completed',consent:'I agree to receive this test email.'},
 };
+async function postJson(url, headers, payload) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try { return await fetch(url, {method:'POST', redirect:'error', signal:controller.signal, headers, body:JSON.stringify(payload)}); }
+  finally {clearTimeout(timer);}
+}
 export async function onRequest({request,env}) {
   const u = new URL(request.url);
   const auth = request.headers.get('Cf-Access-Authenticated-User-Email')?.toLowerCase();
@@ -80,14 +86,15 @@ export async function onRequest({request,env}) {
     if (!used) return fail(l,400,'body-empty');
     data = new URLSearchParams(dec.decode(bytes.subarray(0,used)));
   } catch { return fail(l,400,'body-read'); }
+  let step = 'confirm-token';
   try {
     if(data.has('token')) {
       const p=await open(env,String(data.get('token')));
       if(!p) return fail();
-      const r=await fetch('https://api.brevo.com/v3/contacts',{
-        method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),headers:{'api-key':env.MINA_QA_BREVO_KEY,'Content-Type':'application/json'},
-        body:JSON.stringify({email:p.email,listIds:[Number(env.MINA_QA_BREVO_LIST)],updateEnabled:true}),
-      });
+      step = 'brevo-network';
+      const r=await postJson('https://api.brevo.com/v3/contacts',
+        {'api-key':env.MINA_QA_BREVO_KEY,'Content-Type':'application/json'},
+        {email:p.email,listIds:[Number(env.MINA_QA_BREVO_LIST)],updateEnabled:true});
       return r.ok ? page(p.lang,labels[p.lang].done,'') : fail(p.lang,502,'brevo-'+r.status);
     }
     const lang=data.get('lang');
@@ -95,14 +102,15 @@ export async function onRequest({request,env}) {
     const tx=labels[lang], email=String(data.get('email')||'').trim().toLowerCase();
     if(data.get('consent')!=='yes'||email!==env['MINA_QA_EMAIL_'+lang.toUpperCase()]) return fail(lang,403,'test-address');
     const time=Date.now();
+    step = 'generate-link';
     const t=await seal(env,{email,lang,exp:time+15*60*1000});
     const link='https://'+HOST+HOME+'?t='+t;
-    const r=await fetch('https://api.resend.com/emails',{
-      method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),headers:{Authorization:'Bearer '+env.MINA_QA_RESEND_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({from:SENDER,to:[email],subject:tx.test,
+    step = 'resend-network';
+    const r=await postJson('https://api.resend.com/emails',
+      {Authorization:'Bearer '+env.MINA_QA_RESEND_KEY,'Content-Type':'application/json'},
+      {from:SENDER,to:[email],subject:tx.test,
         text:tx.copy+'\n\n'+tx.confirm+': '+link,
-        html:'<h1>MINA</h1><p>'+esc(tx.copy)+'</p><p><a href="'+esc(link)+'">'+esc(tx.confirm)+'</a></p>'}),
-    });
+        html:'<h1>MINA</h1><p>'+esc(tx.copy)+'</p><p><a href="'+esc(link)+'">'+esc(tx.confirm)+'</a></p>'});
     return r.ok ? page(lang,tx.sent,'') : fail(lang,502,'resend-'+r.status);
-  } catch {return fail(l,502,'operation');}
+  } catch {return fail(l,502,step);}
 }
