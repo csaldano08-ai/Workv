@@ -4,7 +4,7 @@ const HOME = '/resend-qa';
 const SENDER = 'MINA <conferma@mail.mina-app.it>';
 const htmlHeaders = {
   'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store',
-  'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow',
+  'Referrer-Policy': 'strict-origin', 'X-Robots-Tag': 'noindex, nofollow',
   'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy': "default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
 };
@@ -48,7 +48,7 @@ export async function onRequest({request,env}) {
       !env.MINA_QA_EMAIL_IT || !env.MINA_QA_EMAIL_EN) return page('it','Prova non configurata','',503);
   const l = u.searchParams.get('lang') === 'en' ? 'en' : 'it';
   const labelsFor = labels[l];
-  const fail = (lang = l, status = 400) => page(lang,labels[lang].fail,'',status);
+  const fail = (lang = l, status = 400, step = 'input') => page(lang,labels[lang].fail,'<p>QA: '+step+'</p>',status);
   if (request.method === 'GET') {
     const token = u.searchParams.get('t');
     if (token) {
@@ -62,11 +62,24 @@ export async function onRequest({request,env}) {
       '<p><label><input required name="consent" type="checkbox" value="yes"> '+esc(labelsFor.consent)+'</label></p><button>Invia / Send</button></form>');
   }
   if (request.method !== 'POST' || request.headers.get('Origin') !== u.origin ||
-      !request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded')) return fail(l,403);
-  const len=Number(request.headers.get('Content-Length'));
-  if (!Number.isInteger(len) || len < 1 || len > 2000) return fail(l,413);
-  let data;
-  try {data=await request.formData();}catch {return fail();}
+      !request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded')) return fail(l,403,'request');
+  const reader = request.body?.getReader();
+  if (!reader) return fail(l,400,'body');
+  const bytes = new Uint8Array(2000);
+  let used = 0, data;
+  try {
+    for (;;) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      if (used + value.length > bytes.length) {
+        await reader.cancel();
+        return fail(l,413,'body-size');
+      }
+      bytes.set(value,used); used += value.length;
+    }
+    if (!used) return fail(l,400,'body-empty');
+    data = new URLSearchParams(dec.decode(bytes.subarray(0,used)));
+  } catch { return fail(l,400,'body-read'); }
   try {
     if(data.has('token')) {
       const p=await open(env,String(data.get('token')));
@@ -75,12 +88,12 @@ export async function onRequest({request,env}) {
         method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),headers:{'api-key':env.MINA_QA_BREVO_KEY,'Content-Type':'application/json'},
         body:JSON.stringify({email:p.email,listIds:[Number(env.MINA_QA_BREVO_LIST)],updateEnabled:true}),
       });
-      return r.ok ? page(p.lang,labels[p.lang].done,'') : fail(p.lang,502);
+      return r.ok ? page(p.lang,labels[p.lang].done,'') : fail(p.lang,502,'brevo-'+r.status);
     }
     const lang=data.get('lang');
     if(lang!=='it' && lang!=='en') return fail();
     const tx=labels[lang], email=String(data.get('email')||'').trim().toLowerCase();
-    if(data.get('consent')!=='yes'||email!==env['MINA_QA_EMAIL_'+lang.toUpperCase()]) return fail(lang,403);
+    if(data.get('consent')!=='yes'||email!==env['MINA_QA_EMAIL_'+lang.toUpperCase()]) return fail(lang,403,'test-address');
     const time=Date.now();
     const t=await seal(env,{email,lang,exp:time+15*60*1000});
     const link='https://'+HOST+HOME+'?t='+t;
@@ -90,6 +103,6 @@ export async function onRequest({request,env}) {
         text:tx.copy+'\n\n'+tx.confirm+': '+link,
         html:'<h1>MINA</h1><p>'+esc(tx.copy)+'</p><p><a href="'+esc(link)+'">'+esc(tx.confirm)+'</a></p>'}),
     });
-    return r.ok ? page(lang,tx.sent,'') : fail(lang,502);
-  } catch {return fail(l,502);}
+    return r.ok ? page(lang,tx.sent,'') : fail(lang,502,'resend-'+r.status);
+  } catch {return fail(l,502,'operation');}
 }
