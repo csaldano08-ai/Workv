@@ -1,0 +1,114 @@
+{
+ "DUR": 25.5,
+ "FPS": 30,
+ "BPM": 100,
+ "BEAT": 0.6,
+ "BAR": 2.4,
+ "SHOTS": [
+  {
+   "id": "apre",
+   "scene": 1,
+   "what": "Dall'interno del frigo pieno: lo sportello si sta aprendo, la luce sul volto di Luca",
+   "t0": 0,
+   "t1": 1.8
+  },
+  {
+   "id": "ripiani",
+   "scene": 1,
+   "what": "Soggettiva: i ripiani pieni; la mano esita tra yogurt, formaggio, uova e si ritira",
+   "t0": 1.8,
+   "t1": 3
+  },
+  {
+   "id": "indeciso",
+   "scene": 1,
+   "what": "Campo medio di lato: guarda in basso, in alto, si gratta la testa",
+   "t0": 3,
+   "t1": 4.2
+  },
+  {
+   "id": "cerca",
+   "scene": 2,
+   "what": "Telefono: scrive «ricetta veloce», tocca il primo risultato",
+   "t0": 4.2,
+   "t1": 6
+  },
+  {
+   "id": "mancano",
+   "scene": 2,
+   "what": "Telefono: la ricetta; due ingredienti mancano (menta, pecorino)",
+   "t0": 6,
+   "t1": 7.8
+  },
+  {
+   "id": "guarda",
+   "scene": 2,
+   "what": "Primo piano: guarda il frigo pieno, impassibile",
+   "t0": 7.8,
+   "t1": 8.7
+  },
+  {
+   "id": "altra",
+   "scene": 2,
+   "what": "Telefono: indietro, un'altra ricetta, un'altra ancora; l'ora corre",
+   "t0": 8.7,
+   "t1": 10.5
+  },
+  {
+   "id": "stanco",
+   "scene": 2,
+   "what": "Primo piano: la testa appoggiata allo sportello, sospiro (silenzio)",
+   "t0": 10.5,
+   "t1": 11.4
+  },
+  {
+   "id": "idea",
+   "scene": 3,
+   "what": "Primo piano: la domanda del narratore, lo sguardo si accende, apre Mina",
+   "t0": 11.4,
+   "t1": 12.6
+  },
+  {
+   "id": "oggi",
+   "scene": 3,
+   "what": "Schermata vera: Oggi, la cena di stasera, «Hai tutto in casa»; il pollice tocca la cena",
+   "t0": 12.6,
+   "t1": 15
+  },
+  {
+   "id": "ricetta",
+   "scene": 3,
+   "what": "Schermata vera: la ricetta, gli ingredienti «in dispensa»",
+   "t0": 15,
+   "t1": 17.4
+  },
+  {
+   "id": "prende",
+   "scene": 3,
+   "what": "Soggettiva (rima con i ripiani): prende salsiccia e funghi senza esitare; lo sportello si chiude",
+   "t0": 17.4,
+   "t1": 19.2
+  },
+  {
+   "id": "piatto",
+   "scene": 4,
+   "what": "Dall'alto: pasta funghi e salsiccia",
+   "t0": 19.2,
+   "t1": 20.1
+  },
+  {
+   "id": "mangia",
+   "scene": 4,
+   "what": "Luca mangia tranquillo, il telefono a faccia in giù",
+   "t0": 20.1,
+   "t1": 22.5
+  },
+  {
+   "id": "finale",
+   "scene": 5,
+   "what": "Mina V3, logo e «Un pensiero in meno.»",
+   "t0": 22.5,
+   "t1": 25.5
+  }
+ ]
+}

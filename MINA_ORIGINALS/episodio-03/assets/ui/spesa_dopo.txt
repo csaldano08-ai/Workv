@@ -1,0 +1,359 @@
+http://localhost:8150/spesa
+La tua settimana
+
+10 – 16 dicembre
+Gio
+10
+Pasta funghi e salsiccia
+Cena · 20:00
+
+Ven
+11
+Omelette ai funghi champignon
+Pranzo · 13:00
+
+Polenta concia
+Cena · 20:00
+
+Sab
+12
+
+Polpette al sugo
+Pranzo · 13:00
+
+Polpette di lenticchie al forno con sugo
+Cena · 20:00
+
+
+Giorno di spesa
+19 prodotti
+
+Dom
+13
+Cavolfiore gratinato al forno
+Pranzo · 13:00
+
+Risotto alla zucca
+Cena · 20:00
+
+Lun
+14
+Pasta e fagioli
+Pranzo · 13:00
+
+Piadina con funghi trifolati e fontina
+Cena · 20:00
+
+Mar
+15
+
+Pasta con gamberetti e pomodorini
+Pranzo · 13:00
+
+Uova al pomodoro
+Cena · 20:00
+
+
+Giorno di spesa
+9 prodotti
+
+Mer
+16
+Pasta con carciofi e limone
+Pranzo · 13:00
+
+Insalata tiepida di cannellini e gamberetti
+Cena · 20:00
+
+Modifica piano
+Lista della spesa
+
+Sab 12
+
+Mar 15
+Da acquistare (19)
+Acquistati (0)
+Frutta e verdura
+5
+
+Basilico fresco
+q.b. · verifica di averlo
+
+Cavolfiore
+350 g
+
+🧅
+Cipolla
+½ pz
+
+🍄
+Funghi champignon
+150 g
+
+Zucca
+150 g
+
+Pane e forno
+2
+
+🍞
+Pane
+90 g
+SERVE SUBITO
+
+Piadina
+1 pz
+
+Pasta, riso e cereali
+1
+
+🍚
+Riso
+1 × 1 kg
+
+Legumi
+2
+
+🫘
+Fagioli borlotti cotti
+120 g
+
+Lenticchie cotte
+150 g
+SERVE SUBITO
+
+Carne
+1
+
+Carne macinata di manzo
+150 g
+SERVE SUBITO
+
+Latticini e uova
+3
+
+Besciamella pronta
+1 × 200 ml
+
+🧀
+Fontina
+50 g
+
+🧀
+Parmigiano Reggiano
+80 g
+SERVE SUBITO
+
+Dispensa
+2
+
+Pangrattato
+50 g
+SERVE SUBITO
+
+Passata di pomodoro
+1 × 700 g
+SERVE SUBITO
+
+Condimenti e spezie
+3
+
+Dado vegetale
+5 g
+
+Noce moscata
+q.b. · verifica di averlo
+
+Rosmarino
+q.b. · verifica di averlo
+
+
+Dettagli della spesa
+
+
+Già in dispensa · 8
+
+Ultima spesa confermata: giovedì 10 dicembre.
+
+Aggiorna la lista
+
+Conferma acquisti
+
+Dispensa
+
+Tutti
+Scadenze
+Da controllare (3)
+3 ingredienti potrebbero non bastare
+
+Perché?
+Fontina
+50 g · servono 100 g
+
+Insufficiente
+
+Funghi champignon
+230 g · servono 375 g
+
+Insufficiente
+
+Parmigiano Reggiano
+35 g · servono 115 g
+
+Insufficiente
+
+Burro
+125 g · servono 27,5 g
+
+Farina per polenta istantanea
+500 g · servono 75 g
+
+Pasta di semola
+500 g · servono 320 g
+
+Salsiccia
+100 g · servono 100 g
+
+Uova
+6 pz · servono 5 pz
+
+Basi in casa
+
+Aglio
+
+Olio extravergine d'oliva
+
+Pepe nero
+
+Prezzemolo
+
+Sale
+
+Come funziona la dispensa
+
+Ricette
+
+
+
+Tutte
+Primi
+Secondi
+Veg
+
+Per te
+
+Dispensa
+
+15 min
+
+Preferite
+
+Unici
+
+Colazioni
+
+Spuntini
+409 ricette adatte a te
+
+Acquacotta
+
+60 min
+
+1
+
+Agnello al forno con patate
+
+90 min
+
+1
+
+Agnello cacio e uova
+
+60 min
+
+1
+
+Alici in tortiera gratinate
+
+35 min
+
+1
+
+Ananas fresco con menta e lime
+
+10 min
+
+1
+
+Anguria con menta e lime
+
+8 min
+
+1
+
+Arance a rondelle con datteri e cannella
+
+10 min
+
+1
+
+Baccalà e ceci al pomodoro
+
+35 min
+
+1
+
+Baccalà in umido con patate
+
+55 min
+
+1
+
+Bietole e patate all'aglio
+
+30 min
+
+1
+
+Biscotti da inzuppo al limone
+
+65 min
+
+1
+
+Biscotti di avena e banana
+
+30 min
+
+1
+
+Biscotti di avena e cocco
+
+35 min
+
+1
+
+Bocconcini di pollo con peperoni
+
+30 min
+
+1
+
+Bocconcini di tacchino ai funghi
+
+30 min
+
+1
+
+Bocconcini di tacchino con zucchine e zafferano
+
+30 min
+
+1
+Oggi
+Settimana
+Spesa
+Dispensa
+Ricette
+Spesa registrata
+13 prodotti sono in dispensa.

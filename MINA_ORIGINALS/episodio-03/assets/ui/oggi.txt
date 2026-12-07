@@ -1,0 +1,96 @@
+http://localhost:8150/
+
+
+Gio 10 dic
+Buonasera!
+Ecco la tua cena di oggi.
+
+
+Cena
+Pasta funghi e salsiccia
+
+30 min
+
+1 porzione
+Cucina ora
+
+Ingredienti
+Hai tutto in casa (stima)
+
+
+La tua settimana
+
+Lista della spesa
+
+La tua settimana
+
+10 – 16 dicembre
+Gio
+10
+Pasta funghi e salsiccia
+Cena · 20:00
+
+Ven
+11
+Omelette ai funghi champignon
+Pranzo · 13:00
+
+Polenta concia
+Cena · 20:00
+
+Sab
+12
+
+Polpette al sugo
+Pranzo · 13:00
+
+Polpette di lenticchie al forno con sugo
+Cena · 20:00
+
+
+Giorno di spesa
+19 prodotti
+
+Dom
+13
+Cavolfiore gratinato al forno
+Pranzo · 13:00
+
+Risotto alla zucca
+Cena · 20:00
+
+Lun
+14
+Pasta e fagioli
+Pranzo · 13:00
+
+Piadina con funghi trifolati e fontina
+Cena · 20:00
+
+Mar
+15
+
+Pasta con gamberetti e pomodorini
+Pranzo · 13:00
+
+Uova al pomodoro
+Cena · 20:00
+
+
+Giorno di spesa
+9 prodotti
+
+Mer
+16
+Pasta con carciofi e limone
+Pranzo · 13:00
+
+Insalata tiepida di cannellini e gamberetti
+Cena · 20:00
+
+Modifica piano
+Oggi
+Settimana
+Spesa
+Dispensa
+Ricette

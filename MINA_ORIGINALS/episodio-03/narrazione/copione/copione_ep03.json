@@ -1,0 +1,20 @@
+{
+ "regola": "Un solo narratore (voce V7 clonata in VoxCPM2, come l'EP02 «voce V7»). Luca non parla. Le note di recitazione NON vanno al TTS.",
+ "blocchi": [
+  {"id": "S1", "testo": "Hai il frigo pieno, ma non sai cosa mangiare?",
+   "recitazione": "domanda complice, quasi divertita; leggera salita su «mangiare?»",
+   "frasi": [{"testo": "Hai il frigo pieno,"}, {"testo": "ma non sai cosa mangiare?"}]},
+  {"id": "S2", "testo": "Cerchi una ricetta, te ne mancano due ingredienti. Ne cerchi un'altra…",
+   "recitazione": "ritmo spedito, tono pratico; delusione asciutta su «due ingredienti»; «Ne cerchi un'altra…» stanco, che si spegne",
+   "frasi": [{"testo": "Cerchi una ricetta,"}, {"testo": "te ne mancano due ingredienti."}, {"testo": "Ne cerchi un'altra…"}]},
+  {"id": "S3", "testo": "E se sapessi già cosa cucinare? Mina organizza i tuoi pasti e la tua spesa durante la settimana.",
+   "recitazione": "cambio di energia: curioso e luminoso, poi sicuro e semplice; mai commerciale",
+   "frasi": [{"testo": "E se sapessi già cosa cucinare?"}, {"testo": "Mina organizza i tuoi pasti e la tua spesa durante la settimana."}]},
+  {"id": "S4", "testo": "Meno tempo a decidere. Più tempo per te.",
+   "recitazione": "rilassato, caldo, più lento",
+   "frasi": [{"testo": "Meno tempo a decidere."}, {"testo": "Più tempo per te."}]},
+  {"id": "S5", "testo": "Mina. Un pensiero in meno.",
+   "recitazione": "caldo, sorridente; piccola pausa dopo «Mina»",
+   "frasi": [{"testo": "Mina."}, {"testo": "Un pensiero in meno."}]}
+ ]
+}

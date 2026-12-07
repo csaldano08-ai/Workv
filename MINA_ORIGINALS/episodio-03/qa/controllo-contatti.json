@@ -1,0 +1,57 @@
+{
+  "fotogrammi": 765,
+  "inquadrature": {
+    "apre": {
+      "fotogrammi": 54
+    },
+    "ripiani": {
+      "fotogrammi": 36
+    },
+    "indeciso": {
+      "fotogrammi": 36,
+      "footL_scivolamento_max_cm": 0,
+      "footL_distacco_max_cm": 0.01,
+      "footR_scivolamento_max_cm": 0.002,
+      "footR_distacco_max_cm": 0.009,
+      "ik_piedi_scarto_max_cm": 0.01
+    },
+    "cerca": {
+      "fotogrammi": 54
+    },
+    "mancano": {
+      "fotogrammi": 54
+    },
+    "guarda": {
+      "fotogrammi": 27
+    },
+    "altra": {
+      "fotogrammi": 54
+    },
+    "stanco": {
+      "fotogrammi": 27
+    },
+    "idea": {
+      "fotogrammi": 36
+    },
+    "oggi": {
+      "fotogrammi": 72
+    },
+    "ricetta": {
+      "fotogrammi": 72
+    },
+    "prende": {
+      "fotogrammi": 54,
+      "mano_prodotto_scarto_max_cm": 0.319
+    },
+    "piatto": {
+      "fotogrammi": 27
+    },
+    "mangia": {
+      "fotogrammi": 72,
+      "ik_mani_scarto_max_cm": 0.01
+    },
+    "finale": {
+      "fotogrammi": 90
+    }
+  }
+}

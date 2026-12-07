@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mina Originals · Episodio 3 · Il frigo pieno</title>
+<style>
+  @font-face { font-family: Nunito; src: url(../luca-concepts/fonts/Nunito_800ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: Nunito; src: url(../luca-concepts/fonts/Nunito_700Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Nunito; src: url(../luca-concepts/fonts/Nunito_600SemiBold.ttf); font-weight: 600; }
+  html, body { margin: 0; background: #111; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { DUR, FPS, init, probe, render } from './src/episode.js';
+await Promise.all(['800 20px Nunito', '700 20px Nunito', '600 20px Nunito'].map((f) => document.fonts.load(f)));
+await init(document.getElementById('c'));
+window.DUR = DUR;
+window.FPS = FPS;
+window.render = render;
+window.probe = probe;
+const q = new URLSearchParams(location.search);
+if (q.has('play')) {
+  const t0 = performance.now();
+  const loop = () => {
+    render(((performance.now() - t0) / 1000) % DUR);
+    requestAnimationFrame(loop);
+  };
+  loop();
+} else render(parseFloat(q.get('t') ?? '0'));
+window.READY = true;
+</script>

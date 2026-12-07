@@ -1,0 +1,108 @@
+{
+ "whisper_mix": {
+  "parole_copione": 52,
+  "parole_riconosciute": 52,
+  "differenze": [],
+  "testo": "hai il frigo pieno ma non sai cosa mangiare cerchi una ricetta te ne mancano due ingredienti ne cerchi un altra e se sapessi gia cosa cucinare mina organizza i tuoi pasti e la tua spesa durante la settimana meno tempo a decidere piu tempo per te mina un pensiero in meno"
+ },
+ "vad_secondi_di_voce": {
+  "voce": 23.21,
+  "musica": 0.0,
+  "effetti": 0.0
+ },
+ "whisper_musica_senza_vad": [
+  "grazie",
+  "a",
+  "tutti"
+ ],
+ "whisper_effetti_senza_vad": [
+  "grazie",
+  "a",
+  "tutti"
+ ],
+ "energia_sopra_4kHz_percento": {
+  "musica": 0.044,
+  "effetti": 0.0,
+  "mix": 1.339
+ },
+ "effetti_fuori_eventi_picco_dbfs": -240.0,
+ "effetti_eventi": 4,
+ "sincronia_scarti_oltre_0_1_s": [
+  {
+   "parola": "hai",
+   "sottotitolo_s": 0.7,
+   "whisper_s": 0.0,
+   "voce_a_istante_whisper_dB": -233.1,
+   "voce_a_istante_sottotitolo_dB": -33.4
+  },
+  {
+   "parola": "cerchi",
+   "sottotitolo_s": 4.74,
+   "whisper_s": 4.4,
+   "voce_a_istante_whisper_dB": -75.5,
+   "voce_a_istante_sottotitolo_dB": -35.3
+  },
+  {
+   "parola": "te",
+   "sottotitolo_s": 6.12,
+   "whisper_s": 5.84,
+   "voce_a_istante_whisper_dB": -233.1,
+   "voce_a_istante_sottotitolo_dB": -30.8
+  },
+  {
+   "parola": "ne",
+   "sottotitolo_s": 9.03,
+   "whisper_s": 8.6,
+   "voce_a_istante_whisper_dB": -233.1,
+   "voce_a_istante_sottotitolo_dB": -36.2
+  },
+  {
+   "parola": "e",
+   "sottotitolo_s": 11.89,
+   "whisper_s": 11.38,
+   "voce_a_istante_whisper_dB": -233.1,
+   "voce_a_istante_sottotitolo_dB": -29.0
+  },
+  {
+   "parola": "mina",
+   "sottotitolo_s": 13.9,
+   "whisper_s": 13.7,
+   "voce_a_istante_whisper_dB": -83.0,
+   "voce_a_istante_sottotitolo_dB": -27.5
+  },
+  {
+   "parola": "meno",
+   "sottotitolo_s": 19.54,
+   "whisper_s": 19.18,
+   "voce_a_istante_whisper_dB": -233.1,
+   "voce_a_istante_sottotitolo_dB": -40.0
+  },
+  {
+   "parola": "piu",
+   "sottotitolo_s": 21.18,
+   "whisper_s": 20.94,
+   "voce_a_istante_whisper_dB": -82.3,
+   "voce_a_istante_sottotitolo_dB": -30.7
+  },
+  {
+   "parola": "mina",
+   "sottotitolo_s": 23.14,
+   "whisper_s": 22.84,
+   "voce_a_istante_whisper_dB": -77.3,
+   "voce_a_istante_sottotitolo_dB": -34.1
+  },
+  {
+   "parola": "un",
+   "sottotitolo_s": 23.95,
+   "whisper_s": 23.7,
+   "voce_a_istante_whisper_dB": -74.3,
+   "voce_a_istante_sottotitolo_dB": -32.6
+  }
+ ],
+ "sincronia_parole": {
+  "confrontate": 51,
+  "scarto_mediano_s": 0.0,
+  "scarto_p90_s": 0.3,
+  "scarto_max_s": 0.7
+ }
+}

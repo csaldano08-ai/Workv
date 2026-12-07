@@ -1,0 +1,160 @@
+http://localhost:8150/spesa
+La tua settimana
+
+10 – 16 dicembre
+Gio
+10
+
+Pasta funghi e salsiccia
+Cena · 20:00
+
+
+Spesa iniziale
+13 prodotti
+
+Ven
+11
+Omelette ai funghi champignon
+Pranzo · 13:00
+
+Polenta concia
+Cena · 20:00
+
+Sab
+12
+
+Polpette al sugo
+Pranzo · 13:00
+
+Polpette di lenticchie al forno con sugo
+Cena · 20:00
+
+
+Giorno di spesa
+20 prodotti
+
+Dom
+13
+Cavolfiore gratinato al forno
+Pranzo · 13:00
+
+Risotto alla zucca
+Cena · 20:00
+
+Lun
+14
+Pasta e fagioli
+Pranzo · 13:00
+
+Piadina con funghi trifolati e fontina
+Cena · 20:00
+
+Mar
+15
+
+Pasta con gamberetti e pomodorini
+Pranzo · 13:00
+
+Uova al pomodoro
+Cena · 20:00
+
+
+Giorno di spesa
+9 prodotti
+
+Mer
+16
+Pasta con carciofi e limone
+Pranzo · 13:00
+
+Insalata tiepida di cannellini e gamberetti
+Cena · 20:00
+
+Modifica piano
+Lista della spesa
+
+Iniziale
+
+Sab 12
+
+Mar 15
+Da acquistare (13)
+Acquistati (0)
+Frutta e verdura
+3
+
+🧄
+Aglio
+q.b. · verifica di averlo
+
+🍄
+Funghi champignon
+230 g
+SERVE OGGI
+
+Prezzemolo
+q.b. · verifica di averlo
+
+Pasta, riso e cereali
+2
+
+Pasta di semola
+1 × 500 g
+SERVE OGGI
+
+Farina per polenta istantanea
+1 × 500 g
+
+Carne
+1
+
+Salsiccia
+100 g
+SERVE OGGI
+
+Latticini e uova
+4
+
+🧈
+Burro
+1 × 125 g
+
+🧀
+Fontina
+50 g
+
+🧀
+Parmigiano Reggiano
+35 g
+SERVE OGGI
+
+🥚
+Uova
+1 × 6 pz
+
+Condimenti e spezie
+3
+
+Olio extravergine d'oliva
+q.b. · verifica di averlo
+
+Pepe nero
+q.b. · verifica di averlo
+
+🧂
+Sale
+q.b. · verifica di averlo
+
+
+Dettagli della spesa
+
+
+Aggiorna la lista
+
+Conferma acquisti
+Oggi
+Settimana
+13
+Spesa
+Dispensa
+Ricette
