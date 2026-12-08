@@ -557,130 +557,141 @@ function tagliere(R, u, d) {
 
 // ─────────────────────────────── 13 · padella (radicchio, gorgonzola, la pasta che arriva) ───────────────────────────────
 
-function padella(R, u, d) {
-  const { ctx } = R;
-  const k = EASE.io(clamp(u / d));
-  drawLayer(ctx, L.fornelli, { x0: 0, S0: 1, gy: H / 2, cy: H / 2 }, { dx: -40, dy: 60, z: 1.1 }, 1);
-  const S = 24;
-  const Pj = projector(W / 2 - 130, 1010, S);
-  const C = [0, 6, 0];
-  const RP = 14;
-  // padella: bordo, fondo, manico verso destra-basso
-  const ring = (r, z) => {
-    const pts = [];
-    for (let i = 0; i <= 48; i++) {
-      const a = (i / 48) * Math.PI * 2;
-      pts.push(Pj.p(tv(C[0] + Math.cos(a) * r, C[1] + Math.sin(a) * r, z)));
-    }
-    return pts;
-  };
-  const poly = (pts, fill) => {
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
-    ctx.closePath();
-    ctx.fill();
-  };
-  const hm0 = Pj.p(tv(C[0] + RP * 0.95, C[1] - RP * 0.35, 3.5));
-  const hm1 = Pj.p(tv(C[0] + RP + 18, C[1] - RP - 6, 5));
-  ctx.strokeStyle = '#1E1F24';
-  ctx.lineCap = 'round';
-  ctx.lineWidth = 2.6 * S;
-  ctx.beginPath();
-  ctx.moveTo(hm0[0], hm0[1]);
-  ctx.lineTo(hm1[0], hm1[1]);
-  ctx.stroke();
-  poly(ring(RP, 4.5), '#2B2C31');
-  poly(ring(RP - 0.6, 4.2), '#3A3B41');
-  poly(ring(RP - 1.6, 0.6), '#202126');
-  // contenuto: penne, radicchio, gorgonzola che si scioglie (crema), mescolati in cerchio dal cucchiaio
-  const giro = u * 2.2;
-  ctx.save();
-  const clipPts = ring(RP - 1.7, 0.8);
-  ctx.beginPath();
-  clipPts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
-  ctx.closePath();
-  ctx.clip();
-  poly(ring(RP - 1.7, 0.8), '#E7D9B8');
-  const crema = clamp(u / d);
-  for (let i = 0; i < 70; i++) {
-    const rr0 = Math.sqrt(rand(i * 1.7)) * (RP - 2.6);
-    const a0 = rand(i * 3.3) * Math.PI * 2 + giro * (0.25 + 0.75 * (1 - rr0 / RP)) * 0.6;
-    const q = Pj.p(tv(C[0] + Math.cos(a0) * rr0, C[1] + Math.sin(a0) * rr0, 1.2 + rand(i) * 0.8));
-    const kind = i % 5;
-    ctx.save();
-    ctx.translate(q[0], q[1]);
-    ctx.rotate(rand(i * 9.1) * Math.PI + a0 * 0.3);
-    if (kind < 3) {
-      ctx.fillStyle = '#E6C27A';
-      rr(ctx, -1.7 * S, -0.45 * S, 3.4 * S, 0.9 * S, 0.3 * S);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(160,110,40,0.45)';
-      ctx.lineWidth = 0.08 * S;
-      for (let j = -1; j <= 1; j++) {
-        ctx.beginPath();
-        ctx.moveTo(-1.5 * S, j * 0.25 * S);
-        ctx.lineTo(1.5 * S, j * 0.25 * S);
-        ctx.stroke();
+/** La padella (vista dall'alto, inclinata) con il cucchiaio di legno che gira; `contenuto` = { fondo, disegna }. */
+export function padellaCon(contenuto) {
+  return function padella(R, u, d) {
+    const { ctx } = R;
+    const k = EASE.io(clamp(u / d));
+    drawLayer(ctx, L.fornelli, { x0: 0, S0: 1, gy: H / 2, cy: H / 2 }, { dx: -40, dy: 60, z: 1.1 }, 1);
+    const S = 24;
+    const Pj = projector(W / 2 - 130, 1010, S);
+    const C = [0, 6, 0];
+    const RP = 14;
+    // padella: bordo, fondo, manico verso destra-basso
+    const ring = (r, z) => {
+      const pts = [];
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        pts.push(Pj.p(tv(C[0] + Math.cos(a) * r, C[1] + Math.sin(a) * r, z)));
       }
-    } else if (kind === 3) {
-      ctx.strokeStyle = '#7B1E3A';
-      ctx.lineWidth = 0.45 * S;
-      ctx.lineCap = 'round';
+      return pts;
+    };
+    const poly = (pts, fill) => {
+      ctx.fillStyle = fill;
       ctx.beginPath();
-      ctx.moveTo(-1.4 * S, 0);
-      ctx.quadraticCurveTo(0, -0.8 * S, 1.4 * S, 0);
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = `rgba(246,240,222,${1 - 0.6 * crema})`;
-      rr(ctx, -0.7 * S, -0.55 * S, (1.4 + crema) * S, (1.1 + 0.6 * crema) * S, 0.4 * S);
+      pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+      ctx.closePath();
       ctx.fill();
-    }
-    ctx.restore();
-  }
-  ctx.restore();
-  // cucchiaio di legno in mano: la conca gira nella padella, il manico esce verso la mano
-  const ang = -giro * 1.6;
-  const conca = [C[0] + Math.cos(ang) * 6.5, C[1] + Math.sin(ang) * 4.5, 1.6];
-  const dir = [conca[0] - (C[0] + 16), conca[1] - (C[1] - 12), 0];
-  const lungo = 18;
-  const dl = Math.hypot(dir[0], dir[1]);
-  const kx = dir[0] / dl;
-  const ky = dir[1] / dl;
-  const pos = [conca[0] - kx * lungo, conca[1] - ky * lungo, 11];
-  const Mt = manoColtello(pos, [kx, ky, 0], Math.atan2(pos[2] - conca[2], lungo) / D);
-  const Mv = VISTA.clone().multiply(Mt);
-  const handleOb = oggetto({ forma: 'capsula', r: MANICO.r, h: MANICO.h }, Mv.clone().multiply(MANICO.M));
-  const disegnaCucchiaio = (P) => {
-    const a = MANICO.a;
-    const c = MANICO.c;
-    const p0 = P.p(c.clone().add(a.clone().multiplyScalar(-MANICO.h)).applyMatrix4(Mv));
-    const p1 = P.p(c.clone().add(a.clone().multiplyScalar(lungo - 2)).applyMatrix4(Mv));
-    ctx.strokeStyle = '#B98A52';
+    };
+    const hm0 = Pj.p(tv(C[0] + RP * 0.95, C[1] - RP * 0.35, 3.5));
+    const hm1 = Pj.p(tv(C[0] + RP + 18, C[1] - RP - 6, 5));
+    ctx.strokeStyle = '#1E1F24';
     ctx.lineCap = 'round';
-    ctx.lineWidth = 1.7 * P.S;
+    ctx.lineWidth = 2.6 * S;
     ctx.beginPath();
-    ctx.moveTo(p0[0], p0[1]);
-    ctx.lineTo(p1[0], p1[1]);
+    ctx.moveTo(hm0[0], hm0[1]);
+    ctx.lineTo(hm1[0], hm1[1]);
     ctx.stroke();
-    const pc = P.p(c.clone().add(a.clone().multiplyScalar(lungo + 0.8)).applyMatrix4(Mv));
-    ctx.fillStyle = '#A57844';
+    poly(ring(RP, 4.5), '#2B2C31');
+    poly(ring(RP - 0.6, 4.2), '#3A3B41');
+    poly(ring(RP - 1.6, 0.6), '#202126');
+    // contenuto: penne, radicchio, gorgonzola che si scioglie (crema), mescolati in cerchio dal cucchiaio
+    const giro = u * 2.2;
+    ctx.save();
+    const clipPts = ring(RP - 1.7, 0.8);
     ctx.beginPath();
-    ctx.ellipse(pc[0], pc[1], 2.6 * P.S, 1.7 * P.S, Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), 0, Math.PI * 2);
-    ctx.fill();
+    clipPts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+    ctx.closePath();
+    ctx.clip();
+    poly(ring(RP - 1.7, 0.8), contenuto.fondo);
+    contenuto.disegna(ctx, Pj, C, RP, S, u, d, giro);
+    ctx.restore();
+    // cucchiaio di legno in mano: la conca gira nella padella, il manico esce verso la mano
+    const ang = -giro * 1.6;
+    const conca = [C[0] + Math.cos(ang) * 6.5, C[1] + Math.sin(ang) * 4.5, 1.6];
+    const dir = [conca[0] - (C[0] + 16), conca[1] - (C[1] - 12), 0];
+    const lungo = 18;
+    const dl = Math.hypot(dir[0], dir[1]);
+    const kx = dir[0] / dl;
+    const ky = dir[1] / dl;
+    const pos = [conca[0] - kx * lungo, conca[1] - ky * lungo, 11];
+    const Mt = manoColtello(pos, [kx, ky, 0], Math.atan2(pos[2] - conca[2], lungo) / D);
+    const Mv = VISTA.clone().multiply(Mt);
+    const handleOb = oggetto({ forma: 'capsula', r: MANICO.r, h: MANICO.h }, Mv.clone().multiply(MANICO.M));
+    const disegnaCucchiaio = (P) => {
+      const a = MANICO.a;
+      const c = MANICO.c;
+      const p0 = P.p(c.clone().add(a.clone().multiplyScalar(-MANICO.h)).applyMatrix4(Mv));
+      const p1 = P.p(c.clone().add(a.clone().multiplyScalar(lungo - 2)).applyMatrix4(Mv));
+      ctx.strokeStyle = '#B98A52';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1.7 * P.S;
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.lineTo(p1[0], p1[1]);
+      ctx.stroke();
+      const pc = P.p(c.clone().add(a.clone().multiplyScalar(lungo + 0.8)).applyMatrix4(Mv));
+      ctx.fillStyle = '#A57844';
+      ctx.beginPath();
+      ctx.ellipse(pc[0], pc[1], 2.6 * P.S, 1.7 * P.S, Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), 0, Math.PI * 2);
+      ctx.fill();
+    };
+    const r = manoCU(R, Pj, 'R', Mv, POSA_MANICO, {
+      objs: [{ ob: handleOb, z: -5, draw: disegnaCucchiaio }],
+      manica: { len: 70, pal: PAL_CASA },
+      pal: PAL_CASA,
+      id: 'cucchiaio',
+    });
+    misure('manoR', r);
+    const pc = Pj.p(tv(C[0], C[1], 4));
+    vapore(ctx, pc[0], pc[1] - 40, 1.3, u + 1.2, 5, 0.3, 420);
+    glow(ctx, pc[0], pc[1], 600, 'rgba(255,190,120,0.12)', 0.7);
+    grade(ctx, 0.16, 0.4);
   };
-  const r = manoCU(R, Pj, 'R', Mv, POSA_MANICO, {
-    objs: [{ ob: handleOb, z: -5, draw: disegnaCucchiaio }],
-    manica: { len: 70, pal: PAL_CASA },
-    pal: PAL_CASA,
-    id: 'cucchiaio',
-  });
-  misure('manoR', r);
-  const pc = Pj.p(tv(C[0], C[1], 4));
-  vapore(ctx, pc[0], pc[1] - 40, 1.3, u + 1.2, 5, 0.3, 420);
-  glow(ctx, pc[0], pc[1], 600, 'rgba(255,190,120,0.12)', 0.7);
-  grade(ctx, 0.16, 0.4);
 }
+/** Penne, radicchio e gorgonzola che si scioglie, mescolati in cerchio (EP05). */
+const PENNE = {
+  fondo: '#E7D9B8',
+  disegna(ctx, Pj, C, RP, S, u, d, giro) {
+    const crema = clamp(u / d);
+    for (let i = 0; i < 70; i++) {
+      const rr0 = Math.sqrt(rand(i * 1.7)) * (RP - 2.6);
+      const a0 = rand(i * 3.3) * Math.PI * 2 + giro * (0.25 + 0.75 * (1 - rr0 / RP)) * 0.6;
+      const q = Pj.p(tv(C[0] + Math.cos(a0) * rr0, C[1] + Math.sin(a0) * rr0, 1.2 + rand(i) * 0.8));
+      const kind = i % 5;
+      ctx.save();
+      ctx.translate(q[0], q[1]);
+      ctx.rotate(rand(i * 9.1) * Math.PI + a0 * 0.3);
+      if (kind < 3) {
+        ctx.fillStyle = '#E6C27A';
+        rr(ctx, -1.7 * S, -0.45 * S, 3.4 * S, 0.9 * S, 0.3 * S);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(160,110,40,0.45)';
+        ctx.lineWidth = 0.08 * S;
+        for (let j = -1; j <= 1; j++) {
+          ctx.beginPath();
+          ctx.moveTo(-1.5 * S, j * 0.25 * S);
+          ctx.lineTo(1.5 * S, j * 0.25 * S);
+          ctx.stroke();
+        }
+      } else if (kind === 3) {
+        ctx.strokeStyle = '#7B1E3A';
+        ctx.lineWidth = 0.45 * S;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-1.4 * S, 0);
+        ctx.quadraticCurveTo(0, -0.8 * S, 1.4 * S, 0);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = `rgba(246,240,222,${1 - 0.6 * crema})`;
+        rr(ctx, -0.7 * S, -0.55 * S, (1.4 + crema) * S, (1.1 + 0.6 * crema) * S, 0.4 * S);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  },
+};
+const padella = padellaCon(PENNE);
 
 export const SHOTS = { telefono: telefonoShot, acqua, tagliere, padella };
 export { L, POSA_FORK, FORK, vapore };

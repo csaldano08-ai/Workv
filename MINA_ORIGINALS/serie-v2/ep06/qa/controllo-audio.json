@@ -1,0 +1,95 @@
+{
+ "whisper_mix": {
+  "parole_copione": 51,
+  "parole_riconosciute": 51,
+  "differenze": [],
+  "testo": "la domenica sera siamo tutti persone incredibilmente ottimiste domani mi sveglio presto faccio tutto con calma mangio bene certo il problema di organizzare il lunedi e che lo fai sempre quando sei ancora di domenica e il luca della domenica ha molta piu energia del luca del lunedi abbiamo imparato qualcosa"
+ },
+ "vad_secondi_di_voce": {
+  "voce": 20.43,
+  "musica": 0.0,
+  "effetti": 0.0
+ },
+ "energia_sopra_4kHz_percento": {
+  "musica": 0.129,
+  "effetti": 0.365,
+  "mix": 1.199
+ },
+ "effetti_fuori_eventi_picco_dbfs": -59.0,
+ "effetti_eventi": 37,
+ "sincronia_blocchi": [
+  {
+   "blocco": "La domenica sera siamo tutti",
+   "sottotitolo_s": 0.32,
+   "voce_whisper_s": 0.0,
+   "scarto_s": 0.32
+  },
+  {
+   "blocco": "persone incredibilmente ottimiste.",
+   "sottotitolo_s": 1.9,
+   "voce_whisper_s": 1.88,
+   "scarto_s": 0.02
+  },
+  {
+   "blocco": "Domani mi sveglio presto,",
+   "sottotitolo_s": 4.56,
+   "voce_whisper_s": 4.18,
+   "scarto_s": 0.38
+  },
+  {
+   "blocco": "faccio tutto con calma,",
+   "sottotitolo_s": 6.11,
+   "voce_whisper_s": 5.82,
+   "scarto_s": 0.29
+  },
+  {
+   "blocco": "mangio bene...",
+   "sottotitolo_s": 7.65,
+   "voce_whisper_s": 7.64,
+   "scarto_s": 0.01
+  },
+  {
+   "blocco": "Certo.",
+   "sottotitolo_s": 11.01,
+   "voce_whisper_s": 10.74,
+   "scarto_s": 0.27
+  },
+  {
+   "blocco": "Il problema di organizzare il lunedì",
+   "sottotitolo_s": 12.11,
+   "voce_whisper_s": 11.78,
+   "scarto_s": 0.33
+  },
+  {
+   "blocco": "è che lo fai sempre quando sei ancora di domenica.",
+   "sottotitolo_s": 13.7,
+   "voce_whisper_s": 13.62,
+   "scarto_s": 0.08
+  },
+  {
+   "blocco": "E il Luca della domenica",
+   "sottotitolo_s": 16.62,
+   "voce_whisper_s": 16.28,
+   "scarto_s": 0.34
+  },
+  {
+   "blocco": "ha molta più energia del Luca del lunedì.",
+   "sottotitolo_s": 17.83,
+   "voce_whisper_s": 17.74,
+   "scarto_s": 0.09
+  },
+  {
+   "blocco": "Abbiamo imparato qualcosa.",
+   "sottotitolo_s": 29.36,
+   "voce_whisper_s": 28.72,
+   "scarto_s": 0.64
+  }
+ ],
+ "blocchi_senza_ancora": [],
+ "voce_su_fondo_dB": {
+  "finestre": 87,
+  "mediana": 19.3,
+  "minimo": 0.2,
+  "p10": 6.1
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "soglia_cm": 0.05,
+ "fotogrammi": 993,
+ "inquadrature": {
+  "dom_porta": {
+   "fotogrammi": 78,
+   "mani": {}
+  },
+  "dom_frigo": {
+   "fotogrammi": 51,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 78,
+     "oltre_soglia": 0,
+     "contatti_max": 7,
+     "misurati": 51
+    }
+   }
+  },
+  "dom_sveglia": {
+   "fotogrammi": 51,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 137,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 51
+    }
+   }
+  },
+  "dom_vestiti": {
+   "fotogrammi": 45,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.094,
+     "f_pen_min": 191,
+     "oltre_soglia": 0,
+     "contatti_max": 2,
+     "misurati": 45
+    }
+   }
+  },
+  "dom_piano": {
+   "fotogrammi": 57,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 232,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 57
+    }
+   }
+  },
+  "lun_sveglia": {
+   "fotogrammi": 60,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 321,
+     "oltre_soglia": 0,
+     "contatti_max": 2,
+     "misurati": 27
+    }
+   }
+  },
+  "lun_letto": {
+   "fotogrammi": 45,
+   "mani": {}
+  },
+  "lun_calzino": {
+   "fotogrammi": 36,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.113,
+     "f_pen_min": 395,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 36
+    }
+   }
+  },
+  "lun_chiavi": {
+   "fotogrammi": 66,
+   "mani": {}
+  },
+  "dom_porta2": {
+   "fotogrammi": 79,
+   "mani": {}
+  },
+  "lun_porta": {
+   "fotogrammi": 84,
+   "mani": {}
+  },
+  "lun_frigo": {
+   "fotogrammi": 54,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 660,
+     "oltre_soglia": 0,
+     "contatti_max": 9,
+     "misurati": 54
+    }
+   }
+  },
+  "padella": {
+   "fotogrammi": 90,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.025,
+     "f_pen_min": 706,
+     "oltre_soglia": 0,
+     "contatti_max": 9,
+     "misurati": 90
+    }
+   }
+  },
+  "finale": {
+   "fotogrammi": 144,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 813,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 144
+    }
+   }
+  },
+  "outro": {
+   "fotogrammi": 53,
+   "mani": {}
+  }
+ },
+ "sottotitoli_su_zone_vietate": 0,
+ "dettaglio_sovrapposizioni": []
+}

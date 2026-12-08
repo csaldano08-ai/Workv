@@ -27,8 +27,8 @@ export const TL = makeTimeline([
 export const VOCE = [
   { id: 'C1', file: 'C1_ctl_1.wav', a: 0.0, b: 3.62, da: 0.3 },
   { id: 'C2', file: 'C2_cont_1.wav', a: 0.7, b: 4.6, da: 4.45 },
-  { id: 'C3', file: 'C3_cont_5.wav', a: 0.1, b: 0.72, da: 10.2 },
-  { id: 'C4', file: 'C4_cont_1.wav', a: 0.7, b: 4.9, da: 11.85 },
+  { id: 'C3', file: 'C3_cont_5.wav', a: 0.1, b: 0.72, da: 10.95 },
+  { id: 'C4', file: 'C4_cont_1.wav', a: 0.7, b: 4.9, da: 12.0 },
   { id: 'C5', file: 'C5_cont_1.wav', a: 0.5, b: 3.92, da: 16.55 },
   { id: 'C6', file: 'C6_cont_1.wav', a: 0.4, b: 1.85, da: 29.3 },
 ];

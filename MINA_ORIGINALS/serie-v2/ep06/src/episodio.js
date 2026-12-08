@@ -8,8 +8,10 @@ import { TL, SOTTOTITOLI } from './timeline.js';
 import * as ingresso from '../../ep05/src/ingresso.js';
 import * as cena from '../../ep05/src/cena.js';
 import * as telefoni from './telefoni.js';
+import * as casa6 from './casa6.js';
+import * as cucina6 from './cucina6.js';
 
-const SHOTS = { ...telefoni.SHOTS };
+const SHOTS = { ...telefoni.SHOTS, ...casa6.SHOTS, ...cucina6.SHOTS };
 
 export const DUR = TL.DUR;
 export { FPS };
@@ -24,6 +26,8 @@ export async function init(canvas) {
   ingresso.build(env);
   cena.build(env);
   telefoni.build(env);
+  casa6.build(env);
+  cucina6.build(env);
 }
 
 function placeholder(s) {

@@ -274,6 +274,12 @@ function makeProjector(cx, groundY, S) {
 /**
  * Disegna Luca. `opts`: posa, espressione, yaw (gradi: 0 fronte, 40 tre quarti, 90 profilo), stile, centro, scala.
  */
+/**
+ * Variante per i personaggi secondari: stesso corpo e stesso sistema di disegno, capelli (ellissoidi nel sistema della
+ * testa) e accessori del viso diversi. Tutto null = Luca, invariato. Si imposta solo per la durata di un disegno.
+ */
+export const VARIANTE = { capelli: null, viso: null };
+
 export function drawLuca(R, opts) {
   const { ctx, style } = R;
   const J = R.J ?? (R.J = buildSkeleton());
@@ -584,7 +590,7 @@ export function drawLuca(R, opts) {
   // ── testa ──
   const H = J.head;
   const headZ = wz(H, [0, 13.5, 0.5]);
-  const hair = [
+  const hair = (VARIANTE.capelli ?? [
     { c: [0, 20.6, -1.4], r: [13.7, 9.6, 14.6] },
     { c: [0, 14.5, -7.6], r: [12.9, 11.2, 9] },
     { c: [11.6, 19.2, -3], r: [3, 8, 10.6] },
@@ -594,7 +600,7 @@ export function drawLuca(R, opts) {
     { c: [1.5, 27.6, 4.5], r: [9.5, 4.2, 8], rot: -0.1 },
     { c: [5.5, 28.6, 1], r: [5, 3.4, 8], rot: -0.4 },
     { c: [-4.5, 28.2, -1], r: [4.6, 3.2, 8], rot: 0.3 },
-  ].map((b) => P.ell(H, b.c, b.r, b.rot ?? 0));
+  ]).map((b) => P.ell(H, b.c, b.r, b.rot ?? 0));
   const hairBack = hair.filter((b) => b.z < headZ + 2);
   const hairFront = hair.filter((b) => b.z >= headZ + 2);
   const ears = [P.ell(H, [12.4, 11.6, -0.6], [1.9, 3.5, 2.7]), P.ell(H, [-12.4, 11.6, -0.6], [1.9, 3.5, 2.7])];
@@ -666,6 +672,7 @@ export function drawLuca(R, opts) {
     const nearEars = ears.filter((e) => e.z >= headZ + 2);
     G([...farEars, headShape, nose], PAL.skin, { shadeColor: PAL.skinShade, lightColor: PAL.skinLight });
     drawFace(R, P, H, ex, [headShape, nose]);
+    VARIANTE.viso?.({ ctx, P, H, S });
     const front = hairCap ? [hairCap, ...hairFront] : hairFront;
     if (front.length) G(front, PAL.hair, { ...hairOpts, contact: style.contact ? undefined : false });
     if (nearEars.length) G(nearEars, PAL.skin, { shadeColor: PAL.skinShade, shadeScale: 0.4 });
