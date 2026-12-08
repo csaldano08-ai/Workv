@@ -18,6 +18,9 @@ BEAT = 60 / BPM
 BAR = 4 * BEAT
 rng = np.random.default_rng(7)
 N = 0
+# variante di voce (es. MINA_VOCE=giuseppe): legge VOCE_G dal timeline, le prese da voce/prese_<variante>,
+# scrive gli stem in audio/<variante>/. Senza variabile: voce V7 approvata.
+VAR = os.environ.get("MINA_VOCE", "")
 
 
 def leggi_timeline(path):
@@ -29,7 +32,7 @@ def leggi_timeline(path):
         T[sid] = round(t, 4)
         t += float(dur)
     voce = []
-    m = re.search(r"export const VOCE = \[(.*?)\];", s, re.S)
+    m = re.search(r"export const VOCE%s = \[(.*?)\];" % ("_G" if VAR else ""), s, re.S)
     if m:
         for x in re.finditer(r"\{([^}]*)\}", m.group(1)):
             kv = dict(re.findall(r"(\w+):\s*'?([^,']+)'?", x.group(1)))
@@ -45,6 +48,8 @@ def prepara(durata):
 
 def traccia_voce(voce, cartella, durata):
     """Posa le prese intere nel montaggio (ritaglio [a, b] dal file, inizio a `da`), sfumature di 15 ms ai bordi."""
+    if VAR:
+        cartella = os.path.normpath(cartella) + "_" + VAR
     out = np.zeros(int(durata * SR) + SR, np.float32)
     for v in voce:
         x, sr0 = sf.read(os.path.join(cartella, v["file"]), dtype="float32")
@@ -227,6 +232,8 @@ def mixa(mus, fx, voce_mono, durata, cartella, effetti, MUS_GAIN=0.28, FX_GAIN=0
         mix = np.tanh(pre * g / CEIL) * CEIL
         g *= 10 ** ((TARGET - lufs(mix)) / 20)
     mix = np.tanh(pre * g / CEIL) * CEIL
+    if VAR:
+        cartella = os.path.join(cartella, VAR)
     os.makedirs(cartella, exist_ok=True)
     # stem come entrano nel mix (dopo ducking, stanza e guadagni): la loro somma, prima del limitatore, è il mix
     for name, x in [("musica", mus_d[:end] * MUS_GAIN * g), ("effetti", fx_d[:end] * FX_GAIN * g),

@@ -54,3 +54,7 @@ export const SOTTOTITOLI = [
   { t0: P('B5', 0.45), t1: P('B5', 2.0), testo: 'Ti basta mangiare qualcosa di buono', righe: ['Ti basta mangiare', 'qualcosa di buono'], chiave: ['buono'] },
   { t0: P('B5', 2.0), t1: P('B5', 3.45), testo: 'e finalmente staccare.', chiave: ['staccare'] },
 ];
+
+/** Variante di voce «giuseppe» (?voce=giuseppe, MINA_VOCE=giuseppe): da adattare con voce/tools/adatta_voce.py. */
+export const VOCE_G = [];
+export const SOTTOTITOLI_G = SOTTOTITOLI;

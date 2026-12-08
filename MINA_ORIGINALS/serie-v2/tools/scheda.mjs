@@ -11,7 +11,16 @@ const ep = process.argv[2];
 const base = readFileSync(fileURLToPath(new URL('../src/base.js', import.meta.url)), 'utf8');
 const mk = base.slice(base.indexOf('export function makeTimeline'), base.indexOf('\n}\n', base.indexOf('export function makeTimeline')) + 3);
 const src = readFileSync(fileURLToPath(new URL(`../${ep}/src/timeline.js`, import.meta.url)), 'utf8').replace(/^import .*$/m, '');
-const { TL, VOCE, SOTTOTITOLI } = await import('data:text/javascript,' + encodeURIComponent(mk + src));
+const M = await import('data:text/javascript,' + encodeURIComponent(mk + src));
+// --voce=giuseppe: tabelle della variante di voce (VOCE_G, SOTTOTITOLI_G)
+const G = process.argv.includes('--voce=giuseppe');
+const { TL } = M;
+const VOCE = G ? M.VOCE_G : M.VOCE;
+const SOTTOTITOLI = G ? M.SOTTOTITOLI_G : M.SOTTOTITOLI;
+if (process.argv[3] === '--tutto') {
+  console.log(JSON.stringify({ dur: TL.DUR, shots: TL.shots.map(({ id, t0, t1 }) => ({ id, t0, t1 })), VOCE, SOTTOTITOLI }));
+  process.exit(0);
+}
 if (process.argv[3] === '--json') {
   console.log(JSON.stringify({ dur: TL.DUR, shots: TL.shots.map(({ id, t0, t1 }) => ({ id, t0, t1 })) }));
   process.exit(0);

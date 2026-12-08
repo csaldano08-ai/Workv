@@ -46,3 +46,7 @@ export const SOTTOTITOLI = [
   { t0: 27.68, t1: 31.2, testo: 'Comunque, organizzarsi non significa rinunciare a tutto.', righe: ['Comunque, organizzarsi', 'non significa rinunciare a tutto.'], chiave: ['rinunciare'] },
   { t0: 31.78, t1: 32.75, testo: 'Per fortuna.', chiave: [] },
 ];
+
+/** Variante di voce «giuseppe» (?voce=giuseppe, MINA_VOCE=giuseppe): da adattare con voce/tools/adatta_voce.py. */
+export const VOCE_G = [];
+export const SOTTOTITOLI_G = SOTTOTITOLI;

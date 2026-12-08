@@ -4,7 +4,7 @@
  */
 import { DBG, H, W, clamp } from '../../../episodio-02/src/kit2.js';
 import { FPS, drawCaption, frameStart, loadEnv, outro, renderer } from '../../src/base.js';
-import { TL, SOTTOTITOLI } from './timeline.js';
+import { TL, SOTTOTITOLI as SOTT_V7, SOTTOTITOLI_G } from './timeline.js';
 import * as scene from './scene.js';
 import * as casa from './casa.js';
 
@@ -15,6 +15,8 @@ export { FPS };
 let R;
 let env;
 const Q = new URLSearchParams(location.search);
+// ?voce=giuseppe: sottotitoli posati sulla variante di voce (stesse inquadrature)
+const SOTTOTITOLI = Q.get('voce') === 'giuseppe' ? SOTTOTITOLI_G : SOTT_V7;
 const CAPTIONS_ON = Q.get('sub') !== '0';
 
 export async function init(canvas) {

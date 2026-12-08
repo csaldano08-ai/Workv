@@ -54,3 +54,7 @@ export const SOTTOTITOLI = [
   { t0: P('C5', 1.78), t1: P('C5', 3.95), testo: 'ha molta più energia del Luca del lunedì.', righe: ['ha molta più energia', 'del Luca del lunedì.'], chiave: ['lunedì'] },
   { t0: P('C6', 0.46), t1: P('C6', 1.95), testo: 'Abbiamo imparato qualcosa.', chiave: ['imparato'] },
 ];
+
+/** Variante di voce «giuseppe» (?voce=giuseppe, MINA_VOCE=giuseppe): da adattare con voce/tools/adatta_voce.py. */
+export const VOCE_G = [];
+export const SOTTOTITOLI_G = SOTTOTITOLI;

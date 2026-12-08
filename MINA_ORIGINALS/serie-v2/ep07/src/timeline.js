@@ -49,3 +49,7 @@ export const SOTTOTITOLI = [
   { t0: P('D6', 0.79), t1: P('D6', 2.28), testo: 'Mi sa che abbiamo trovato qualcuno', righe: ['Mi sa che abbiamo', 'trovato qualcuno'], chiave: ['qualcuno'] },
   { t0: P('D6', 2.28), t1: P('D6', 3.5), testo: 'a cui potrebbe servire.', chiave: ['servire'] },
 ];
+
+/** Variante di voce «giuseppe» (?voce=giuseppe, MINA_VOCE=giuseppe): da adattare con voce/tools/adatta_voce.py. */
+export const VOCE_G = [];
+export const SOTTOTITOLI_G = SOTTOTITOLI;
