@@ -380,7 +380,7 @@ export function libera(hand, i, objs, margin = 0.02) {
 export function appoggia(hand, objs, margin = 0.0) {
   objs = Array.isArray(objs) ? objs : [objs];
   let tot = 0;
-  for (let it = 0; it < 4; it++) {
+  for (let it = 0; it < 8; it++) {
     let worst = null;
     for (let i = 0; i < 5; i++) for (const sg of segs(hand, i)) for (let j = 0; j <= 6; j++) {
       const p = sg[0].clone().lerp(sg[1], j / 6);
@@ -689,12 +689,12 @@ export function aggancio(side, cfg, out = {}) {
       // come nei primi piani: un dito che resta dentro l'oggetto (dita fisse della presa) si solleva a filo
       for (let i = 0; i < 5; i++) libera(hand, i, solidi);
     }
-    if (conf.ik) {
-      out[side + '_ik'] = +ikDito(hand, conf.ik.dito, conf.ik.target(ctx)).toFixed(3);
-    }
+    // una o più dita guidate (es. medio sul punto d'appoggio, poi pollice adagiato): in ordine, lo scarto peggiore
+    const iks = conf.ik ? [].concat(conf.ik) : [];
+    if (iks.length) out[side + '_ik'] = Math.max(...iks.map((k) => +ikDito(hand, k.dito, k.target(ctx)).toFixed(3)));
     const contro = [...solidi, ...(conf.contro ? conf.contro(ctx) : [])];
     if (contro.length) {
-      if (conf.ik) for (let i = 0; i < 5; i++) if (i !== conf.ik.dito) libera(hand, i, contro);
+      if (iks.length) for (let i = 0; i < 5; i++) if (!iks.some((k) => k.dito === i)) libera(hand, i, contro);
       out[side] = misura(hand, contro);
     }
     out[side + '_hand'] = hand;

@@ -1,0 +1,168 @@
+{
+ "soglia_cm": 0.05,
+ "fotogrammi": 1212,
+ "inquadrature": {
+  "zaino": {
+   "fotogrammi": 39,
+   "mani": {}
+  },
+  "porta": {
+   "fotogrammi": 129,
+   "mani": {}
+  },
+  "ora": {
+   "fotogrammi": 39,
+   "mani": {}
+  },
+  "messaggi": {
+   "fotogrammi": 71,
+   "mani": {
+    "manoL": {
+     "pen_min": 0.02,
+     "f_pen_min": 207,
+     "oltre_soglia": 0,
+     "contatti_max": 9,
+     "misurati": 71
+    }
+   }
+  },
+  "decidi": {
+   "fotogrammi": 42,
+   "mani": {}
+  },
+  "ricordi": {
+   "fotogrammi": 52,
+   "mani": {}
+  },
+  "interruttore": {
+   "fotogrammi": 55,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 387,
+     "oltre_soglia": 0,
+     "contatti_max": 2,
+     "misurati": 55
+    }
+   }
+  },
+  "cucina": {
+   "fotogrammi": 90,
+   "mani": {}
+  },
+  "felpa": {
+   "fotogrammi": 30,
+   "mani": {}
+  },
+  "telefono": {
+   "fotogrammi": 108,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 556,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 108
+    }
+   }
+  },
+  "acqua": {
+   "fotogrammi": 66,
+   "mani": {}
+  },
+  "tagliere": {
+   "fotogrammi": 72,
+   "mani": {
+    "manoL": {
+     "pen_min": 0.002,
+     "f_pen_min": 721,
+     "oltre_soglia": 0,
+     "contatti_max": 3,
+     "misurati": 72
+    },
+    "manoR": {
+     "pen_min": 0.025,
+     "f_pen_min": 721,
+     "oltre_soglia": 0,
+     "contatti_max": 9,
+     "misurati": 72
+    }
+   }
+  },
+  "padella": {
+   "fotogrammi": 75,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.025,
+     "f_pen_min": 793,
+     "oltre_soglia": 0,
+     "contatti_max": 9,
+     "misurati": 75
+    }
+   }
+  },
+  "siede": {
+   "fotogrammi": 80,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 940,
+     "oltre_soglia": 0,
+     "contatti_max": 3,
+     "misurati": 80
+    },
+    "manoL": {
+     "pen_min": 0.029,
+     "f_pen_min": 944,
+     "oltre_soglia": 0,
+     "contatti_max": 4,
+     "misurati": 80
+    }
+   }
+  },
+  "mangia": {
+   "fotogrammi": 90,
+   "mani": {
+    "manoR": {
+     "pen_min": -0.005,
+     "f_pen_min": 948,
+     "oltre_soglia": 0,
+     "contatti_max": 5,
+     "misurati": 90
+    },
+    "manoL": {
+     "pen_min": -0.012,
+     "f_pen_min": 1005,
+     "oltre_soglia": 0,
+     "contatti_max": 5,
+     "misurati": 90
+    }
+   }
+  },
+  "finale": {
+   "fotogrammi": 120,
+   "mani": {
+    "manoR": {
+     "pen_min": -0.005,
+     "f_pen_min": 1038,
+     "oltre_soglia": 0,
+     "contatti_max": 5,
+     "misurati": 120
+    },
+    "manoL": {
+     "pen_min": -0.013,
+     "f_pen_min": 1142,
+     "oltre_soglia": 0,
+     "contatti_max": 5,
+     "misurati": 120
+    }
+   }
+  },
+  "outro": {
+   "fotogrammi": 54,
+   "mani": {}
+  }
+ },
+ "sottotitoli_su_zone_vietate": 0,
+ "dettaglio_sovrapposizioni": []
+}

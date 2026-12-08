@@ -26,7 +26,17 @@ def load(name):
 
 
 src = open(TL, encoding="utf-8").read()
-sub = [(float(a), float(b), t) for a, b, t in re.findall(r"\{ t0: ([0-9.]+), t1: ([0-9.]+), testo: '([^']*)'", src)]
+# istanti scritti come numeri (EP04) o come P('id', t) = t − a + da sulla presa (EP05 in poi)
+VO = {i: (float(a), float(da)) for i, a, da in re.findall(r"id: '(\w+)'[^}]*?a: ([0-9.]+)[^}]*?da: ([0-9.]+)", src)}
+
+
+def _t(x):
+    m = re.match(r"P\('(\w+)', ([0-9.]+)\)", x)
+    return round(float(m.group(2)) - VO[m.group(1)][0] + VO[m.group(1)][1], 2) if m else float(x)
+
+
+NUM = r"([0-9.]+|P\('\w+', [0-9.]+\))"
+sub = [(_t(a), _t(b), t) for a, b, t in re.findall(r"\{ t0: " + NUM + r", t1: " + NUM + r", testo: '([^']*)'", src)]
 model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 
 

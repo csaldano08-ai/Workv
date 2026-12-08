@@ -388,31 +388,61 @@ function biscotto(R, u, d) {
   // la finestrella: cerniera sul lato lontano, si alza verso la camera e oltre la verticale
   const Mf = Mb.clone().multiply(M4([0, FIN.y1, half[2] + 0.06], [-th, 0, 0])).multiply(M4([0, -LF, 0]));
   const flap = oggetto({ forma: 'box', half: [FIN.x, LF, 0.06] }, Mf);
-  const box = oggetto({ forma: 'box', half, round: 0.3 }, Mb);
+  // la scatola come solido vero: cornice attorno alla finestrella + fondo all'altezza dei biscotti (il buco è aperto)
+  const [hx, hy, hz] = half;
+  const pezzo = (x0, x1, y0, y1, z0, z1) => oggetto({ forma: 'box', half: [(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2] },
+    Mb.clone().multiply(M4([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])));
+  const box = th > 0.5
+    ? [pezzo(-hx, hx, -hy, FIN.y0, -hz, hz), pezzo(-hx, hx, FIN.y1, hy, -hz, hz), pezzo(-hx, -FIN.x, FIN.y0, FIN.y1, -hz, hz),
+      pezzo(FIN.x, hx, FIN.y0, FIN.y1, -hz, hz), pezzo(-FIN.x, FIN.x, FIN.y0, FIN.y1, -hz, hz - 1.2)]
+    : [oggetto({ forma: 'box', half, round: 0.3 }, Mb)];
   const drawFlap = (P) => box3(R, P, Mf, [FIN.x, LF, 0.06], { pz: finestrella, nz: '#E6D3AE', px: '#D9C29A', nx: '#D9C29A', py: '#D9C29A', ny: '#D9C29A' });
   // mano destra: palmo in giù, indice appena piegato; l'unghia va sotto il bordo vicino e lo accompagna in alto
   const a = EASE.o3(clamp(u / tA));
-  const out = EASE.io(clamp((u - tB - 0.15) / 0.5));
+  // oltre la verticale la finestrella ricade da sola sulla cerniera: il dito la lascia lì e la mano se ne va subito
+  const out = EASE.io(clamp((u - 1.0) / 0.55));
   const pitch = lerp(-18, 28, lift) + out * 10;
   const fh = V(-0.32, 0.95, 0).normalize();
   const f = fh.clone().multiplyScalar(Math.cos(pitch * D)).add(V(0, 0, Math.sin(pitch * D)));
   const Z = V(0, 0, -1).multiplyScalar(Math.cos(pitch * D)).add(fh.clone().multiplyScalar(Math.sin(pitch * D)));
   const Y = f.clone().negate();
   const X = Y.clone().cross(Z);
-  const Mrot = new THREE.Matrix4().makeBasis(X, Y, Z);
-  const edge = V(2.2, -LF + 0.5, -0.06 - 0.8).applyMatrix4(Mf);
+  const Mrot0 = new THREE.Matrix4().makeBasis(X, Y, Z);
+  // mano ruotata sul lato dell'indice: l'indice è il dito più basso, medio/anulare/mignolo piegati restano sopra e
+  // fuori dalla finestrella che sale (altrimenti la finestrella, alzandosi, entrerebbe nelle altre dita)
+  const ROLL = 30 * D;
+  const rollA = new THREE.Matrix4().makeRotationAxis(f, ROLL).multiply(Mrot0);
+  const rollB = new THREE.Matrix4().makeRotationAxis(f, -ROLL).multiply(Mrot0);
+  const xz = (M) => new THREE.Vector3().setFromMatrixColumn(M, 0).z;
+  const Mrot = xz(rollA) > xz(rollB) ? rollA : rollB; // destra: indice sul lato −x della mano → +x sale
+  // il polpastrello gira attorno al bordo man mano che il bordo si alza: prima preme sopra (la perforazione cede), poi
+  // davanti, poi sotto, e infine entra di mezzo centimetro sotto la finestrella. L'angolo dipende da quanto spazio c'è
+  // tra bordo e scatola (alzata del bordo = 2·LF·sin θ), così il dito non entra mai nel cartone
+  const RT = 0.86;
+  const alzata = 2 * LF * Math.sin(th * D);
+  const psi = Math.PI - Math.asin(clamp((RT - alzata) / RT, -1, 1));
+  const dentro = 0.5 * EASE.io(clamp((th - 16) / 10));
+  // sopra il bordo appoggia il polpastrello (più vicino al punto mirato), sotto appoggia l'unghia (più lontano)
+  const sz = Math.sin(psi) > 0 ? 0.44 : RT;
+  const edge = V(2.2, -LF + RT * Math.cos(psi) + dentro, sz * Math.sin(psi)).applyMatrix4(Mf);
   const target = edge.clone().add(V((1 - a) * 7 + out * 6, -(1 - a) * 12 - out * 10, (1 - a) * 9 + out * 8));
-  const pose = { f: [[0, 22, 30, 16], [0, 58, 76, 40], [0, 66, 84, 46], [0, 72, 88, 48]], t: [30, 44, -66, 14, 10] };
+  // mentre si allontana la mano si rilassa: le dita piegate si riaprono in una curva naturale (niente «pistola»)
+  const PUNTA = { f: [[0, 22, 30, 16], [0, 58, 76, 40], [0, 66, 84, 46], [0, 72, 88, 48]], t: [30, 44, -66, 14, 10] };
+  const RIPOSO = { f: [[0, 20, 28, 16], [0, 28, 36, 20], [0, 34, 42, 24], [0, 40, 48, 28]], t: [26, 30, -50, 10, 8] };
+  const rl = EASE.io(clamp((u - 1.0) / 0.45));
+  const pose = { f: PUNTA.f.map((r, i) => r.map((v, j) => lerp(v, RIPOSO.f[i][j], rl))), t: PUNTA.t.map((v, j) => lerp(v, RIPOSO.t[j], rl)) };
   ombraBraccio(ctx, Pj, Mrot.clone().setPosition(target), top + 5);
   const r = manoCU(R, Pj, 'R', Mrot, pose, {
     mira: { dito: 0, target },
-    appoggio: out < 0.05 ? [flap, box] : undefined,
-    objs: [{ ob: flap, z: V(0, 0, 0).applyMatrix4(Mf).z + 0.5, draw: drawFlap }],
-    contro: [flap, box],
+    appoggio: out < 0.05 ? [flap, ...box] : undefined,
+    // il dito sotto la finestrella (prima della verticale) resta coperto da lei; sopra il bordo o oltre la verticale no
+    objs: [{ ob: flap, z: Math.sin(psi) < 0 && th < 90 ? V(0, -LF, 0).applyMatrix4(Mf).z + 3 : V(0, 0, 0).applyMatrix4(Mf).z + 0.5, draw: drawFlap }],
+    contro: [flap, ...box],
     manica: { len: 80, sopra: true },
     id: 'fin',
   });
   misure('manoR', r);
+  if (DBG.cur) DBG.cur.diag = { flap: misura(r.hand, flap), box: misura(r.hand, box), th: +th.toFixed(1) };
   grade(ctx, 0.1, 0.34);
 }
 
