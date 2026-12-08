@@ -515,7 +515,9 @@ const ORE_FIN = (u) => (u < 1.62 ? 6 : u < 1.95 ? 6 + clamp((352 - FI.Y(u)) / 66
 const MIN_FIN = (u) => (u < 2.26 ? 30 : u < 2.62 ? 30 - 30 * EASE.o(clamp((FI.Y(u) - 300) / 92)) : 0);
 function finale(R, u, d) {
   const min = MIN_FIN(u);
-  const tra = min < 1 ? 'Suona tra 8 ore e 20 minuti' : 'Suona tra 7 ore e 50 minuti';
+  // «Suona tra…» segue l'ora su cui si fermano le rotelle (ore arrotondate; i minuti sono 30 o 00), dalle 22:40
+  const resta = Math.round(ORE_FIN(u)) * 60 + (min >= 15 ? 30 : 0) + 24 * 60 - (22 * 60 + 40);
+  const tra = `Suona tra ${Math.floor(resta / 60)} ore` + (resta % 60 ? ` e ${resta % 60} minuti` : '');
   scena(R, u, d, {
     fondo: L.tavolo,
     S: (k) => lerp(60, 64, EASE.io(clamp(k / d))),

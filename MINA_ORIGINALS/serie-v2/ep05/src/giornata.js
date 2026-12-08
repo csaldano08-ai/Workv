@@ -133,7 +133,7 @@ function schermoMessaggi(u) {
 const CULLA = M4([4.6, -6.5, 1.98], [0, 0, -90]);
 const SPEC_TEL = { f: WRAP([0, 70, 105, 70]), t: { da: [26, 80, -62, 0, 0], a: [26, 40, -62, 40, 50] } };
 function messaggi(R, u, d) {
-  DBG.cur.capY = 1470;
+  DBG.cur.capY = 1420;
   const { ctx } = R;
   ctx.save();
   ctx.translate(W / 2 - 20 * u, H / 2);

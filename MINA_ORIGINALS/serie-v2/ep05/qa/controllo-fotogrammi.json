@@ -58,10 +58,10 @@
    "fotogrammi": 108,
    "mani": {
     "manoR": {
-     "pen_min": 0.002,
-     "f_pen_min": 556,
-     "oltre_soglia": 0,
-     "contatti_max": 1,
+     "pen_min": -0.786,
+     "f_pen_min": 613,
+     "oltre_soglia": 3,
+     "contatti_max": 2,
      "misurati": 108
     }
    }
@@ -150,10 +150,10 @@
      "misurati": 120
     },
     "manoL": {
-     "pen_min": -0.013,
-     "f_pen_min": 1142,
-     "oltre_soglia": 0,
-     "contatti_max": 5,
+     "pen_min": -1.487,
+     "f_pen_min": 1151,
+     "oltre_soglia": 40,
+     "contatti_max": 8,
      "misurati": 120
     }
    }
@@ -164,5 +164,10 @@
   }
  },
  "sottotitoli_su_zone_vietate": 0,
+ "sottotitoli_bordo_basso_max_px": {
+  "y": 1503,
+  "f": 897,
+  "shot": "siede"
+ },
  "dettaglio_sovrapposizioni": []
 }

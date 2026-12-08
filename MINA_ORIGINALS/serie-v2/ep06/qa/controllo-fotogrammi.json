@@ -136,5 +136,10 @@
   }
  },
  "sottotitoli_su_zone_vietate": 0,
+ "sottotitoli_bordo_basso_max_px": {
+  "y": 1503,
+  "f": 411,
+  "shot": "lun_calzino"
+ },
  "dettaglio_sovrapposizioni": []
 }

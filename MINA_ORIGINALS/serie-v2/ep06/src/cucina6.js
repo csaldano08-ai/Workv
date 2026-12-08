@@ -469,7 +469,7 @@ function lun_chiavi(R, u, d) {
     misure('manoR', r);
   }
   note({ presa: T_PRESA, visibile: true });
-  DBG.cur.capY = 1450;
+  DBG.cur.capY = 1420;
   grade(ctx, 0.05, 0.5);
 }
 

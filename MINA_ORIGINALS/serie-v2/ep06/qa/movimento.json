@@ -1,0 +1,19 @@
+{
+ "ferma_sotto_la_voce_s": {
+  "dom_porta": 0.0,
+  "dom_frigo": 0.0,
+  "dom_sveglia": 0.0,
+  "dom_vestiti": 0.1,
+  "dom_piano": 0.0,
+  "lun_sveglia": 0.03,
+  "lun_letto": 0.13,
+  "lun_calzino": 0.07,
+  "lun_chiavi": 0.7,
+  "dom_porta2": 0.03,
+  "lun_porta": 0.1,
+  "lun_frigo": 0.0,
+  "padella": 0.0,
+  "finale": 0.17
+ },
+ "massimo_s": 0.7
+}

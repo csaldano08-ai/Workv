@@ -382,7 +382,7 @@ function siede(R, u, d) {
   const m = mapper(TAV_M, cam);
   lightCasa(R);
   const X = -6;
-  DBG.cur.capY = 1450;
+  DBG.cur.capY = 1420;
   // arriva in piedi al tavolo, si lascia cadere sulla sedia (piccolo rimbalzo), lungo respiro;
   // la sinistra preme un tasto del portatile (dietro al coperchio: parte il video), la destra va alla forchetta
   const giu = EASE.io(ramp(u, 0.12, 0.8));
@@ -439,7 +439,7 @@ function mangia(R, u, d) {
   const m = mapper(TAV_C, cam);
   lightCasa(R);
   const X = -6;
-  DBG.cur.capY = 1490;
+  DBG.cur.capY = 1420;
   // infilza (0–0,45), porta alla bocca (0,45–0,95), boccone, giù (1,1–1,6); mastica; si appoggia indietro (1,5–2,2)
   const pick = Math.sin(clamp(u / 0.4) * Math.PI) * 0.25;
   const sale = EASE.io(ramp(u, 0.45, 0.95)) * (1 - EASE.io(ramp(u, 1.12, 1.65)));

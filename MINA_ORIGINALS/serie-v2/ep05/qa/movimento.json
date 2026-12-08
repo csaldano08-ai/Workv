@@ -1,0 +1,21 @@
+{
+ "ferma_sotto_la_voce_s": {
+  "zaino": 0.0,
+  "porta": 0.43,
+  "ora": 0.0,
+  "messaggi": 0.0,
+  "decidi": 0.0,
+  "ricordi": 0.0,
+  "interruttore": 0.2,
+  "cucina": 0.0,
+  "felpa": 0.0,
+  "telefono": 0.0,
+  "acqua": 0.0,
+  "tagliere": 0.17,
+  "padella": 0.0,
+  "siede": 0.0,
+  "mangia": 0.0,
+  "finale": 0.0
+ },
+ "massimo_s": 0.43
+}

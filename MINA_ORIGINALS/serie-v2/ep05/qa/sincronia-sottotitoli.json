@@ -1,0 +1,77 @@
+{
+ "blocchi": [
+  {
+   "blocco": "Hai presente quando torni a casa",
+   "sottotitolo_s": 1.75,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 1.74,
+   "scarto_s": 0.01
+  },
+  {
+   "blocco": "e non vuoi più prendere nemmeno una decisione?",
+   "sottotitolo_s": 3.2,
+   "tipo": "a metà frase"
+  },
+  {
+   "blocco": "Durante il giorno rispondi a tutti.",
+   "sottotitolo_s": 7.05,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 7.05,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "Decidi tutto.",
+   "sottotitolo_s": 9.36,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 9.31,
+   "scarto_s": 0.05
+  },
+  {
+   "blocco": "Ti ricordi mille cose.",
+   "sottotitolo_s": 10.81,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 10.83,
+   "scarto_s": -0.02
+  },
+  {
+   "blocco": "E quando finalmente arrivi a casa,",
+   "sottotitolo_s": 13.0,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 13.0,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "devi ancora pensare alla cena.",
+   "sottotitolo_s": 15.29,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 15.28,
+   "scarto_s": 0.01
+  },
+  {
+   "blocco": "Ci sono giornate in cui non hai bisogno",
+   "sottotitolo_s": 22.2,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 22.2,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "di fare qualcosa di straordinario.",
+   "sottotitolo_s": 23.91,
+   "tipo": "a metà frase"
+  },
+  {
+   "blocco": "Ti basta mangiare qualcosa di buono",
+   "sottotitolo_s": 29.9,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 29.9,
+   "scarto_s": -0.0
+  },
+  {
+   "blocco": "e finalmente staccare.",
+   "sottotitolo_s": 31.45,
+   "tipo": "a metà frase"
+  }
+ ],
+ "dopo_pausa": 8,
+ "scarto_max_assoluto_s": 0.05
+}

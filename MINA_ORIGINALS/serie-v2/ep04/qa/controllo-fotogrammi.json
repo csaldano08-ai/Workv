@@ -162,5 +162,10 @@
   }
  },
  "sottotitoli_su_zone_vietate": 0,
+ "sottotitoli_bordo_basso_max_px": {
+  "y": 1412,
+  "f": 155,
+  "shot": "corsia"
+ },
  "dettaglio_sovrapposizioni": []
 }

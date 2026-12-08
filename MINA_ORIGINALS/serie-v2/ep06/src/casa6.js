@@ -336,7 +336,7 @@ function frigo(R, u, d, { Mbox, chiusa, arriva, via, lenta = false }) {
   ctx.globalCompositeOperation = 'screen';
   glow(ctx, W / 2, 0, 900, 'rgba(230,245,255,0.4)', 0.5);
   ctx.restore();
-  DBG.cur.capY = 1450;
+  DBG.cur.capY = 1420;
   grade(ctx, 0.03, 0.34);
 }
 
