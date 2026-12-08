@@ -6,6 +6,9 @@ import { DBG, H, W, clamp } from '../../../episodio-02/src/kit2.js';
 import { FPS, drawCaption, frameStart, loadEnv, outro, renderer } from '../../src/base.js';
 import { TL, SOTTOTITOLI } from './timeline.js';
 import * as scene from './scene.js';
+import * as casa from './casa.js';
+
+const SHOTS = { ...scene.SHOTS, ...casa.SHOTS };
 
 export const DUR = TL.DUR;
 export { FPS };
@@ -18,6 +21,7 @@ export async function init(canvas) {
   R = renderer(canvas);
   env = await loadEnv({ lista: '../assets/ui/ep04/spesa_parziale.png' });
   scene.build(env);
+  casa.build(env);
 }
 
 function placeholder(s) {
@@ -33,7 +37,7 @@ function placeholder(s) {
 export function render(t) {
   const s = TL.at(clamp(t, 0, DUR - 1e-6));
   frameStart(R, s);
-  const fn = s.id === 'outro' ? (r, u, d, e) => outro(r, u, d, e) : scene.SHOTS[s.id];
+  const fn = s.id === 'outro' ? (r, u, d, e) => outro(r, u, d, e) : SHOTS[s.id];
   if (fn) fn(R, s.u, s.d, env, t);
   else placeholder(s);
   const { ctx } = R;

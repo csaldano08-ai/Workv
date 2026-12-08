@@ -684,7 +684,11 @@ export function aggancio(side, cfg, out = {}) {
     const ctx = { ...c, P, hand, view: J.view.matrixWorld };
     const objs = conf.oggetti ? conf.oggetti(ctx) : [];
     const solidi = objs.map((o) => o.ob).filter(Boolean);
-    if (conf.presa && solidi.length) presa(hand, solidi, conf.presa);
+    if (conf.presa && solidi.length) {
+      presa(hand, solidi, conf.presa);
+      // come nei primi piani: un dito che resta dentro l'oggetto (dita fisse della presa) si solleva a filo
+      for (let i = 0; i < 5; i++) libera(hand, i, solidi);
+    }
     if (conf.ik) {
       out[side + '_ik'] = +ikDito(hand, conf.ik.dito, conf.ik.target(ctx)).toFixed(3);
     }

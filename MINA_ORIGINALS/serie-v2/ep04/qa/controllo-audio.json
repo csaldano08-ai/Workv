@@ -1,0 +1,71 @@
+{
+ "whisper_mix": {
+  "parole_copione": 41,
+  "parole_riconosciute": 41,
+  "differenze": [],
+  "testo": "oggi luca ha deciso di fare una spesa intelligente piu o meno il bello e che quando entri al supermercato hai sempre delle ottime intenzioni poi incontri qualcosa che non era previsto comunque organizzarsi non significa rinunciare a tutto per fortuna"
+ },
+ "vad_secondi_di_voce": {
+  "voce": 18.54,
+  "musica": 0.0,
+  "effetti": 0.0
+ },
+ "energia_sopra_4kHz_percento": {
+  "musica": 0.051,
+  "effetti": 0.04,
+  "mix": 0.604
+ },
+ "effetti_fuori_eventi_picco_dbfs": -98.4,
+ "effetti_eventi": 15,
+ "sincronia_blocchi": [
+  {
+   "blocco": "Oggi Luca ha deciso di fare una spesa intelligente.",
+   "sottotitolo_s": 0.33,
+   "voce_whisper_s": 0.0,
+   "scarto_s": 0.33
+  },
+  {
+   "blocco": "Più o meno.",
+   "sottotitolo_s": 4.01,
+   "voce_whisper_s": 3.58,
+   "scarto_s": 0.43
+  },
+  {
+   "blocco": "Il bello è che quando entri al supermercato",
+   "sottotitolo_s": 5.16,
+   "voce_whisper_s": 4.76,
+   "scarto_s": 0.4
+  },
+  {
+   "blocco": "hai sempre delle ottime intenzioni.",
+   "sottotitolo_s": 7.86,
+   "voce_whisper_s": 7.8,
+   "scarto_s": 0.06
+  },
+  {
+   "blocco": "Poi incontri qualcosa che non era previsto.",
+   "sottotitolo_s": 17.01,
+   "voce_whisper_s": 16.52,
+   "scarto_s": 0.49
+  },
+  {
+   "blocco": "Comunque, organizzarsi non significa rinunciare a tutto.",
+   "sottotitolo_s": 27.68,
+   "voce_whisper_s": 27.14,
+   "scarto_s": 0.54
+  },
+  {
+   "blocco": "Per fortuna.",
+   "sottotitolo_s": 31.78,
+   "voce_whisper_s": 30.88,
+   "scarto_s": 0.9
+  }
+ ],
+ "blocchi_senza_ancora": [],
+ "voce_su_fondo_dB": {
+  "finestre": 74,
+  "mediana": 9.5,
+  "minimo": -12.7,
+  "p10": -3.4
+ }
+}

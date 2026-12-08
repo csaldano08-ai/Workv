@@ -45,9 +45,11 @@ export function tracciaPosa(keys) {
 }
 
 /** Manica della felpa dal polso verso il gomito (asse +y della mano), con il polsino più scuro. */
-export function manica(R, P, M, { len = 42, r = 4.4, pal = PAL } = {}) {
+export function manica(R, P, M, { len = 42, r = 4.4, pal = PAL, sopra = false } = {}) {
   const { ctx } = R;
-  const a = P.p(V(0, 0.6, 0).applyMatrix4(M));
+  // vista dall'alto (manica sopra la mano): il polsino finisce dritto poco sopra il polso, senza coprire il dorso
+  const a0 = sopra ? 1.4 : 0.6;
+  const a = P.p(V(0, a0, 0).applyMatrix4(M));
   const b = P.p(V(0, len, 0).applyMatrix4(M));
   const c = P.p(V(0, 3.4, 0).applyMatrix4(M));
   ctx.save();
@@ -74,12 +76,13 @@ export function manica(R, P, M, { len = 42, r = 4.4, pal = PAL } = {}) {
   ctx.lineTo(b[0] - nx * (r - 0.6) * P.S, b[1] - ny * (r - 0.6) * P.S);
   ctx.stroke();
   // polsino (bordo arrotondato verso la mano)
-  ctx.lineCap = 'round';
+  ctx.lineCap = sopra ? 'butt' : 'round';
   ctx.strokeStyle = pal.hoodieShade;
   ctx.lineWidth = 2 * (r + 0.25) * P.S;
   ctx.beginPath();
   ctx.moveTo(a[0], a[1]);
-  ctx.lineTo(c[0], c[1]);
+  const c2 = sopra ? P.p(V(0, a0 + 2.6, 0).applyMatrix4(M)) : c;
+  ctx.lineTo(c2[0], c2[1]);
   ctx.stroke();
   ctx.restore();
 }
@@ -116,8 +119,10 @@ export function manoCU(R, P, side, M, pose, { objs = [], presa: spec, ik, contro
   // mano libera che passa vicino agli oggetti (avvicinamento): nessun dito dentro
   if (!spec && !ik && tutti.length) for (let i = 0; i < 5; i++) if (!mira || i !== mira.dito) libera(hand, i, tutti);
   const misure = tutti.length ? misura(hand, tutti) : null;
-  if (man !== false) manica(R, P, M, man);
+  // `manica.sopra`: il braccio passa davanti agli oggetti tenuti (vista dall'alto): si disegna dopo la mano
+  if (man !== false && !man.sopra) manica(R, P, M, man);
   drawHand(R, P, hand, { objs: objs.map((o) => ({ z: o.z ?? o.ob?.M.elements[14] ?? 0, ob: o.ob, draw: () => o.draw(P) })), pal });
+  if (man !== false && man.sopra) manica(R, P, M, man);
   return { hand, misure, ikErr };
 }
 
@@ -141,5 +146,64 @@ export const SPEC_LATO = (chiusa = [0, 82, 92, 55]) => ({
   f: [0, 1, 2, 3].map((i) => ({ da: POSE.aperta.f[i], a: chiusa })),
   t: { da: [56, 14, -36, 0, 0], a: [18, 52, -74, 24, 24] },
 });
+
+/**
+ * Presa su una faccia qualsiasi di un oggetto (sistema dell'oggetto): `norm` = normale uscente della faccia sotto il
+ * palmo, `retro` = verso dove le dita girano attorno (il pollice sta sulla faccia opposta), `hn` = semispessore lungo
+ * `norm`. È la stessa presa di `presaLato`, girata: per una scatola sdraiata sul tavolo, `norm` = sopra.
+ */
+export function presaSu(side, { norm, retro }, hn, opts = {}) {
+  const s = side === 'R' ? 1 : -1;
+  const x = V(...norm).normalize().multiplyScalar(s);
+  const z = V(...retro).normalize().negate();
+  const y = z.clone().cross(x);
+  const A = new THREE.Matrix4().makeBasis(x, y, z);
+  return A.multiply(presaLato(side, [hn, 0, 0], opts));
+}
+/**
+ * Presa dall'alto di una sfera (limone, carciofo): palmo sopra, dita che scendono attorno. `dir` = verso delle dita sul
+ * piano del tavolo (sistema del mondo, z = verso la camera), `r` = raggio. Restituisce la radice della mano.
+ */
+export function presaSfera(c, r, dir, { arretra = 1.2, alza = 0.3 } = {}) {
+  const f = V(dir[0], dir[1], 0).normalize();
+  const Z = V(0, 0, -1);
+  const Y = f.clone().negate();
+  const X = Y.clone().cross(Z);
+  const M = new THREE.Matrix4().makeBasis(X, Y, Z);
+  const palmo = V(0, -3.55, 1.47).applyMatrix4(M);
+  const p = V(c[0], c[1], c[2] ?? r).add(f.clone().multiplyScalar(-arretra)).add(V(0, 0, r + alza));
+  M.setPosition(p.x - palmo.x, p.y - palmo.y, p.z - palmo.z);
+  return M;
+}
+export const SPEC_SFERA = {
+  f: [0, 1, 2, 3].map((i) => ({ da: POSE.aperta.f[i], a: [0, 70, 85, 50] })),
+  t: { da: [52, 18, -40, 2, 4], a: [14, 56, -80, 30, 34] },
+};
+
+/**
+ * Presa «a uncino» per trascinare una scatola sdraiata (sistema della scatola, sopra = +z): palmo appena sopra il
+ * coperchio vicino al bordo lontano, dita che scendono oltre il bordo, pollice appoggiato sopra. `lontano` = verso
+ * del bordo lontano sul piano (x, y), `half` = semiassi, `lat` = spostamento lungo il bordo, `gira` = gradi di
+ * rotazione delle dita rispetto a `lontano` (la mano destra arriva da destra: gira < 0).
+ */
+export function presaTrascina(half, lontano, { lat = 0, gira = 0, dentro = 2.6, alza = 0.5 } = {}) {
+  const n = V(lontano[0], lontano[1], 0).normalize();
+  const e = Math.abs(n.x) * half[0] + Math.abs(n.y) * half[1];
+  const t = V(-n.y, n.x, 0);
+  const f = n.clone().applyAxisAngle(V(0, 0, 1), gira * D);
+  const Z = V(0, 0, -1);
+  const Y = f.clone().negate();
+  const X = Y.clone().cross(Z);
+  const M = new THREE.Matrix4().makeBasis(X, Y, Z);
+  // le nocche (MCP) stanno sul bordo: il centro del palmo è `dentro` cm più indietro
+  const palmo = V(0, -3.55, 1.47).applyMatrix4(M);
+  const p = n.clone().multiplyScalar(e - dentro).add(t.multiplyScalar(lat)).add(V(0, 0, half[2] + alza));
+  M.setPosition(p.x - palmo.x, p.y - palmo.y, p.z - palmo.z);
+  return M;
+}
+export const SPEC_UNCINO = {
+  f: [0, 1, 2, 3].map((i) => ({ da: POSE.aperta.f[i], a: [0, 88, 100, 62] })),
+  t: { da: [52, 18, -40, 2, 4], a: [30, 30, -50, 30, 30] },
+};
 
 export { POSE, copia, mixPose };

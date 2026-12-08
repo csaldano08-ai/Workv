@@ -1,0 +1,62 @@
+[
+ {
+  "t": 7.86,
+  "effetto": "dito sul primo cartellino"
+ },
+ {
+  "t": 8.58,
+  "effetto": "dito sul secondo cartellino (primo tocco)"
+ },
+ {
+  "t": 8.79,
+  "effetto": "dito sul secondo cartellino (secondo tocco)"
+ },
+ {
+  "t": 9.85,
+  "effetto": "confezione di pasta che esce dallo scaffale"
+ },
+ {
+  "t": 19.5,
+  "effetto": "scatola di biscotti che esce dallo scaffale"
+ },
+ {
+  "t": 23.75,
+  "effetto": "limone nel cestello"
+ },
+ {
+  "t": 23.93,
+  "effetto": "secondo limone"
+ },
+ {
+  "t": 24.13,
+  "effetto": "carciofo"
+ },
+ {
+  "t": 24.29,
+  "effetto": "secondo carciofo"
+ },
+ {
+  "t": 24.53,
+  "effetto": "cioccolato"
+ },
+ {
+  "t": 25.58,
+  "effetto": "patatine, dopo l'esitazione"
+ },
+ {
+  "t": 28.02,
+  "effetto": "pasta trascinata sul tavolo"
+ },
+ {
+  "t": 30.25,
+  "effetto": "biscotti tirati verso di sé"
+ },
+ {
+  "t": 31.35,
+  "effetto": "finestrella perforata che si stacca"
+ },
+ {
+  "t": 34.18,
+  "effetto": "morso del frollino"
+ }
+]
