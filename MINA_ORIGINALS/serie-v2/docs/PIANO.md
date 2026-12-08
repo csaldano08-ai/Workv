@@ -6,10 +6,12 @@ In repository esistono `episodio-01`, `episodio-02`, `episodio-03` (EP01–EP03)
 
 | Ep | Titolo | File |
 |----|--------|------|
-| 04 | La spesa da adulto responsabile | `MINA_004_Spesa_Responsabile.mp4` |
-| 05 | Sono solo le 19:42 | `MINA_005_Sono_Solo_Le_1942.mp4` |
-| 06 | Domenica sera contro lunedì mattina | `MINA_006_Domenica_Contro_Lunedi.mp4` |
-| 07 | Ma tu come fai? | `MINA_007_Ma_Tu_Come_Fai.mp4` |
+| 04 | La spesa da adulto responsabile | `ep04/video/MINA_004_Spesa_Responsabile.mp4` |
+| 05 | Sono solo le 19:42 | `ep05/video/MINA_005_Sono_solo_le_1942.mp4` |
+| 06 | Domenica sera contro lunedì mattina | `ep06/video/MINA_006_Domenica_sera_contro_lunedi_mattina.mp4` |
+| 07 | Ma tu come fai? | `ep07/video/MINA_007_Ma_tu_come_fai.mp4` (e `…_senza_lista.mp4`, chiusura senza la riga della lista d'attesa) |
+
+Schede di consegna per episodio: `docs/EP04.md`–`docs/EP07.md`; rapporto finale: `docs/RAPPORTO-V2.md`.
 
 (La brief suggeriva 003–006: il 003 è già «Il frigo pieno».)
 

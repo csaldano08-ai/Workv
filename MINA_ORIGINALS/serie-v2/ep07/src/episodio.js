@@ -16,6 +16,8 @@ let R;
 let env;
 const Q = new URLSearchParams(location.search);
 const CAPTIONS_ON = Q.get('sub') !== '0';
+// ?lista=0: chiusura senza la riga della lista d'attesa (finché la lista non è aperta).
+const LISTA_ON = Q.get('lista') !== '0';
 
 export async function init(canvas) {
   R = renderer(canvas);
@@ -37,7 +39,7 @@ function placeholder(s) {
 export function render(t) {
   const s = TL.at(clamp(t, 0, DUR - 1e-6));
   frameStart(R, s);
-  const fn = s.id === 'outro' ? (r, u, d, e) => outro(r, u, d, e, ['In arrivo — Lista d\'attesa nel link in bio.']) : SHOTS[s.id];
+  const fn = s.id === 'outro' ? (r, u, d, e) => outro(r, u, d, e, LISTA_ON ? ['In arrivo — Lista d\'attesa nel link in bio.'] : []) : SHOTS[s.id];
   if (fn) fn(R, s.u, s.d, env, t);
   else placeholder(s);
   const { ctx } = R;

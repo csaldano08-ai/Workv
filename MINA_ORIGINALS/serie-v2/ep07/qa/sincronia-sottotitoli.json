@@ -1,0 +1,75 @@
+{
+ "blocchi": [
+  {
+   "blocco": "che sembra sapere sempre cosa cucinare.",
+   "sottotitolo_s": 1.68,
+   "tipo": "a metà frase"
+  },
+  {
+   "blocco": "No,",
+   "sottotitolo_s": 4.22,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 4.22,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "non è diventato uno chef.",
+   "sottotitolo_s": 5.32,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 5.32,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "E no,",
+   "sottotitolo_s": 7.08,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 7.08,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "non passa la domenica a cercare ricette.",
+   "sottotitolo_s": 7.93,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 7.93,
+   "scarto_s": -0.0
+  },
+  {
+   "blocco": "Ha semplicemente organizzato la settimana",
+   "sottotitolo_s": 10.29,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 10.28,
+   "scarto_s": 0.01
+  },
+  {
+   "blocco": "prima di ritrovarsi ogni sera davanti al frigorifero.",
+   "sottotitolo_s": 12.47,
+   "tipo": "a metà frase"
+  },
+  {
+   "blocco": "Sa cosa cucinare e cosa gli serve",
+   "sottotitolo_s": 15.25,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 15.26,
+   "scarto_s": -0.01
+  },
+  {
+   "blocco": "quando va a fare la spesa.",
+   "sottotitolo_s": 17.1,
+   "tipo": "a metà frase"
+  },
+  {
+   "blocco": "Mi sa che abbiamo trovato qualcuno",
+   "sottotitolo_s": 19.24,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 19.24,
+   "scarto_s": -0.0
+  },
+  {
+   "blocco": "a cui potrebbe servire.",
+   "sottotitolo_s": 20.73,
+   "tipo": "a metà frase"
+  }
+ ],
+ "dopo_pausa": 7,
+ "scarto_max_assoluto_s": 0.01
+}

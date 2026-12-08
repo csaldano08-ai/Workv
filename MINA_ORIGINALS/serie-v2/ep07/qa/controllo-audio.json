@@ -23,11 +23,11 @@
  },
  "energia_sopra_4kHz_percento": {
   "musica": 0.236,
-  "effetti": 1.578,
+  "effetti": 1.941,
   "mix": 1.517
  },
- "effetti_fuori_eventi_picco_dbfs": -45.5,
- "effetti_eventi": 11,
+ "effetti_fuori_eventi_picco_dbfs": -46.8,
+ "effetti_eventi": 13,
  "sincronia_blocchi": [
   {
    "blocco": "che sembra sapere sempre cosa cucinare.",
@@ -38,14 +38,14 @@
   {
    "blocco": "No,",
    "sottotitolo_s": 4.22,
-   "voce_whisper_s": 4.08,
-   "scarto_s": 0.14
+   "voce_whisper_s": 4.06,
+   "scarto_s": 0.16
   },
   {
    "blocco": "non è diventato uno chef.",
    "sottotitolo_s": 5.32,
-   "voce_whisper_s": 4.86,
-   "scarto_s": 0.46
+   "voce_whisper_s": 5.02,
+   "scarto_s": 0.3
   },
   {
    "blocco": "E no,",
@@ -74,8 +74,8 @@
   {
    "blocco": "Sa cosa cucinare e cosa gli serve",
    "sottotitolo_s": 15.25,
-   "voce_whisper_s": 15.2,
-   "scarto_s": 0.05
+   "voce_whisper_s": 15.22,
+   "scarto_s": 0.03
   },
   {
    "blocco": "quando va a fare la spesa.",
@@ -86,8 +86,8 @@
   {
    "blocco": "Mi sa che abbiamo trovato qualcuno",
    "sottotitolo_s": 19.24,
-   "voce_whisper_s": 18.92,
-   "scarto_s": 0.32
+   "voce_whisper_s": 18.9,
+   "scarto_s": 0.34
   },
   {
    "blocco": "a cui potrebbe servire.",

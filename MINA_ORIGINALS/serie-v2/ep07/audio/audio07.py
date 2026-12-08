@@ -133,6 +133,8 @@ EFFETTI = [
 for a_ in [0.55, 1.15, 1.75]:
     EFFETTI.append((T["pranzo"] + a_ + 0.05, pellicola(0.05), "strattone alla pellicola del tramezzino"))
 EFFETTI += [
+    (T["pranzo"] + 3.0, pellicola(0.035), "la linguetta ripresa"),
+    (T["pranzo"] + 3.03, scivola(0.6, 0.02), "il tramezzino trascinato sul tavolo"),
     (T["settimana"] + 2.48, vetro(0.1), "dito sul pranzo di giovedì"),
     (T["oggi_spesa"] + 0.3, vetro(0.1), "dito su «Oggi»"),
     (T["oggi_spesa"] + 1.42, vetro(0.1), "dito su «Lista della spesa»"),

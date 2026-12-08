@@ -2,7 +2,8 @@
  * EP07 — l'amico (personaggio secondario, muto come Luca) e i primi piani della pausa pranzo.
  * Stesso corpo e stesso sistema di disegno di Luca, ma si riconosce subito: capelli neri ricci e più alti, occhiali
  * tondi, carnagione più scura, felpa senape. Luca resta identico (stessa tavolozza, stessi capelli).
- *   amico   mastica il tramezzino, gli occhi scivolano sul contenitore di Luca: un sopracciglio su, poi stringe gli occhi;
+ *   amico   il tramezzino ancora chiuso davanti (bocca ferma: non è riuscito ad aprirlo), gli occhi scivolano sul
+ *           contenitore di Luca: un sopracciglio su, poi stringe gli occhi;
  *   luca    mastica tranquillo, si accorge dello sguardo, sopracciglia su, alza le spalle, sorride, guarda il telefono;
  *   amico2  guarda il suo tramezzino, sospira; poi il telefono di Luca: sopracciglia su, mezzo sorriso.
  */
@@ -275,7 +276,7 @@ function amico(R, u, d) {
     browR: [lerp(0.5, -0.1, dubbio) - 0.5 * stringe, lerp(0.4, -0.5, dubbio) - 0.4 * stringe],
     lid: lerp(0.08, 0.4, stringe),
     gaze: [lerp(-0.35, 0.8, gira), lerp(-0.55, -0.12, gira)],
-    mouth: { curve: lerp(0.15, -0.12, dubbio), open: mastica(u, 0.85), w: 0.85, skew: 0.45 * dubbio },
+    mouth: { curve: lerp(0.05, -0.12, dubbio), open: 0.03, w: 0.85, skew: 0.45 * dubbio },
     bags: 0,
   };
   conAmico(() => closeup(R, u, {

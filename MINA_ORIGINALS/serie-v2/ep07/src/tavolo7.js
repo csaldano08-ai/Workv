@@ -1,7 +1,7 @@
 /**
  * EP07 — il tavolo della saletta visto dall'alto (Luca seduto in basso a destra, l'amico a sinistra).
  *   pranzo      apertura: Luca pizzica la linguetta del coperchio e lo toglie (la pasta appare); l'amico tira la
- *               linguetta della pellicola del tramezzino, tre strattoni, non si apre;
+ *               linguetta della pellicola del tramezzino, tre strattoni, non si apre; la riprende e se lo trascina davanti;
  *   settimana   il telefono di Luca accanto al contenitore: il piano della settimana (schermata vera), il dito scorre
  *               sui giorni e tocca il pranzo di giovedì;
  *   oggi_spesa  tocca «Oggi» (la cena di stasera, con la ricetta), poi «Lista della spesa», poi la fa scorrere;
@@ -154,7 +154,18 @@ const TRAM = { x: 0, y: -12.5, rot: 22 * D };
 /** Il tramezzino nel triangolo di plastica (dall'alto): `tira` = quanto si allunga la linguetta (cm). */
 function tramezzino(ctx, Pj, tira = 0) {
   const T = [[-6.5, -5], [7.5, -5], [-6.5, 7.5]];
-  ombraPiano(ctx, Pj, TRAM.x + 0.2, TRAM.y - 1.2, 13, 11, 2, TRAM.rot, 0.28, 0.6);
+  // ombra con la stessa forma del triangolo, spostata verso il basso a destra (luce dall'alto a sinistra)
+  const o = Pj.p(V(TRAM.x + 0.3, TRAM.y - 0.6, 0));
+  ctx.save();
+  ctx.filter = `blur(${0.6 * Pj.S}px)`;
+  ctx.fillStyle = 'rgba(28,16,8,0.26)';
+  ctx.translate(o[0], o[1]);
+  ctx.rotate(-TRAM.rot);
+  ctx.beginPath();
+  T.forEach(([x, y], i) => (i ? ctx.lineTo(x * Pj.S, -y * Pj.S) : ctx.moveTo(x * Pj.S, -y * Pj.S)));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
   piano(ctx, Pj, (c) => {
     c.save();
     c.translate(TRAM.x, TRAM.y);
@@ -280,7 +291,13 @@ function pranzo(R, u, d) {
   const strappi = [0.55, 1.15, 1.75];
   let tira = 0;
   for (const s of strappi) tira = Math.max(tira, Math.sin(clamp((u - s) / 0.32) * Math.PI) * 1.3);
-  const resa = EASE.io(clamp((u - 2.25) / 0.35));
+  // dopo la resa riprende la linguetta e si trascina davanti il tramezzino chiuso (se lo terrà così)
+  const torna = EASE.io(clamp((u - 2.7) / 0.3));
+  const trascina = EASE.io(clamp((u - 3.0) / 0.6));
+  const T0 = { x: TRAM.x, y: TRAM.y };
+  TRAM.x -= 0.45 * 2.5 * trascina;
+  TRAM.y -= 0.89 * 2.5 * trascina;
+  const resa = EASE.io(clamp((u - 2.25) / 0.35)) * (1 - torna);
   tramezzino(ctx, Pj, tira * (1 - resa));
   const pl = puntaLinguetta(tira * (1 - resa));
   const arrivaA = EASE.o3(clamp(u / 0.42));
@@ -294,7 +311,8 @@ function pranzo(R, u, d) {
     id: 'amico',
   });
   misure('manoA', rA);
-  note({ presaLuca: T_P, posaCoperchio: T_G, strappi, visibile: true });
+  Object.assign(TRAM, T0);
+  note({ presaLuca: T_P, posaCoperchio: T_G, strappi, trascina: 3.0, visibile: true });
   DBG.cur.capY = 1420;
   grade(ctx, 0.1, 0.3);
 }
@@ -338,7 +356,7 @@ function settimana(R, u, d) {
     pal: PAL,
   });
   note({ tocca: 2.48, visibile: true });
-  DBG.cur.capY = 1430;
+  DBG.cur.capY = 1420;
   grade(R.ctx, 0.1, 0.3);
 }
 
@@ -355,7 +373,7 @@ function oggi_spesa(R, u, d) {
     fondo: L.tavolo,
     S: (k) => lerp(70, 74, EASE.io(clamp(k / d))),
     cx: W / 2 + 40,
-    cy: 820,
+    cy: 795,
     oggetti: oggettiTel,
     Mph: () => M4([0, 0, 0.42], [0, 0, -5]),
     scr: (c) => {
@@ -372,7 +390,7 @@ function oggi_spesa(R, u, d) {
     pal: PAL,
   });
   note({ tocchi: [0.3, 1.42], scorre: [2.25, 3.05], visibile: true });
-  DBG.cur.capY = 1440;
+  DBG.cur.capY = 1420;
   grade(R.ctx, 0.1, 0.3);
 }
 
