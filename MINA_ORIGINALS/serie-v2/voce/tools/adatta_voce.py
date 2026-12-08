@@ -123,7 +123,7 @@ for vi, v in enumerate(voci):
         pz = posa(vi, pz)
         sfora = sum(max(0.0, p["off"] - limite(vi, p["frasi"][-1])) for p in pz)
         unite = sum(len(p["frasi"]) - 1 for p in pz)
-        cand.append((round(sfora, 2), unite, -m.get("escursione_st", 0), -m.get("id_ref", 0), nome, pz))
+        cand.append((round(sfora, 2), unite, -(m.get("escursione_st") or 0), -(m.get("id_ref") or 0), nome, pz))
     if not cand:
         problemi.append(f"{v['id']}: nessuna presa con testo esatto")
         continue

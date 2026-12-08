@@ -56,5 +56,26 @@ export const SOTTOTITOLI = [
 ];
 
 /** Variante di voce «giuseppe» (?voce=giuseppe, MINA_VOCE=giuseppe): da adattare con voce/tools/adatta_voce.py. */
-export const VOCE_G = [];
-export const SOTTOTITOLI_G = SOTTOTITOLI;
+export const VOCE_G = [
+  { id: 'C1', file: 'C1_cont_1.wav', a: 0.016, b: 3.68, da: 0.26 },
+  { id: 'C2', file: 'C2_ctl_1.wav', a: 0.0, b: 1.52, da: 4.548 },
+  { id: 'C2', file: 'C2_ctl_1.wav', a: 1.52, b: 2.944, da: 5.986 },
+  { id: 'C2', file: 'C2_ctl_1.wav', a: 2.944, b: 3.84, da: 7.542 },
+  { id: 'C3', file: 'C3_cont_3.wav', a: 0.08, b: 0.8, da: 10.95 },
+  { id: 'C4', file: 'C4_ctl_1.wav', a: 0.0, b: 4.48, da: 12.098 },
+  { id: 'C5', file: 'C5_cont_2.wav', a: 0.0, b: 3.468, da: 16.608 },
+  { id: 'C6', file: 'C6_cont_3.wav', a: 0.048, b: 1.76, da: 29.3 },
+];
+export const SOTTOTITOLI_G = [
+  {"t0": 0.32, "t1": 1.8, "testo": "La domenica sera siamo tutti", "righe": ["La domenica sera", "siamo tutti"], "chiave": ["domenica"]},
+  {"t0": 1.8, "t1": 3.92, "testo": "persone incredibilmente ottimiste.", "righe": ["persone", "incredibilmente ottimiste."], "chiave": ["ottimiste"]},
+  {"t0": 4.56, "t1": 6.04, "testo": "Domani mi sveglio presto,", "chiave": ["presto"]},
+  {"t0": 6.11, "t1": 7.4, "testo": "faccio tutto con calma,", "chiave": ["calma"]},
+  {"t0": 7.65, "t1": 8.54, "testo": "mangio bene...", "chiave": []},
+  {"t0": 11.01, "t1": 11.66, "testo": "Certo.", "chiave": []},
+  {"t0": 12.11, "t1": 13.86, "testo": "Il problema di organizzare il lunedì", "righe": ["Il problema di organizzare", "il lunedì"], "chiave": ["lunedì"]},
+  {"t0": 13.86, "t1": 16.62, "testo": "è che lo fai sempre quando sei ancora di domenica.", "righe": ["è che lo fai sempre quando", "sei ancora di domenica."], "chiave": ["domenica"]},
+  {"t0": 16.62, "t1": 17.87, "testo": "E il Luca della domenica", "chiave": ["domenica"]},
+  {"t0": 17.87, "t1": 20.06, "testo": "ha molta più energia del Luca del lunedì.", "righe": ["ha molta più energia", "del Luca del lunedì."], "chiave": ["lunedì"]},
+  {"t0": 29.36, "t1": 30.92, "testo": "Abbiamo imparato qualcosa.", "chiave": ["imparato"]},
+];

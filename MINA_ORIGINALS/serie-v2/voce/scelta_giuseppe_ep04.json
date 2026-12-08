@@ -1,0 +1,158 @@
+{
+ "A1": {
+  "presa": "A1_cont_1.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 16.86,
+  "id_ref": 0.949,
+  "candidate": [
+   [
+    "A1_cont_1.wav",
+    0.0,
+    0,
+    16.86
+   ],
+   [
+    "A1_cont_3.wav",
+    0.0,
+    0,
+    15.6
+   ],
+   [
+    "A1_cont_2.wav",
+    0.0,
+    0,
+    15.4
+   ],
+   [
+    "A1_ctl_2.wav",
+    0.0,
+    0,
+    14.11
+   ],
+   [
+    "A1_ctl_1.wav",
+    0.0,
+    0,
+    11.64
+   ]
+  ]
+ },
+ "A2": {
+  "presa": "A2_cont_2.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 16.36,
+  "id_ref": 0.984,
+  "candidate": [
+   [
+    "A2_cont_2.wav",
+    0.0,
+    0,
+    16.36
+   ],
+   [
+    "A2_cont_3.wav",
+    0.0,
+    0,
+    16.3
+   ],
+   [
+    "A2_cont_1.wav",
+    0.0,
+    0,
+    14.9
+   ],
+   [
+    "A2_ctl_2.wav",
+    0.0,
+    0,
+    14.58
+   ],
+   [
+    "A2_ctl_1.wav",
+    0.0,
+    0,
+    11.96
+   ]
+  ]
+ },
+ "A3": {
+  "presa": "A3_ctl_1.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 22.37,
+  "id_ref": 0.98,
+  "candidate": [
+   [
+    "A3_ctl_1.wav",
+    0.0,
+    0,
+    22.37
+   ],
+   [
+    "A3_cont_3.wav",
+    0.0,
+    0,
+    16.74
+   ],
+   [
+    "A3_ctl_2.wav",
+    0.0,
+    0,
+    13.95
+   ],
+   [
+    "A3_cont_1.wav",
+    0.0,
+    0,
+    13.28
+   ],
+   [
+    "A3_cont_2.wav",
+    0.0,
+    0,
+    10.35
+   ]
+  ]
+ },
+ "A4": {
+  "presa": "A4_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 17.16,
+  "id_ref": 0.975,
+  "candidate": [
+   [
+    "A4_cont_3.wav",
+    0.0,
+    0,
+    17.16
+   ],
+   [
+    "A4_ctl_2.wav",
+    0.0,
+    0,
+    16.93
+   ],
+   [
+    "A4_cont_2.wav",
+    0.0,
+    0,
+    16.2
+   ],
+   [
+    "A4_cont_1.wav",
+    0.0,
+    0,
+    15.51
+   ],
+   [
+    "A4_ctl_1.wav",
+    0.0,
+    0,
+    14.0
+   ]
+  ]
+ }
+}

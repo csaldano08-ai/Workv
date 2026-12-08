@@ -5,7 +5,7 @@
 3. Rumore: energia sopra 4 kHz; picco degli effetti fuori dagli eventi (silenzio vero tra un'azione e l'altra).
 4. Sincronia: inizio di ogni blocco di sottotitoli contro la prima parola riconosciuta nel mix.
 5. Voce sopra la musica: rapporto voce/(musica+effetti) nei tratti parlati, in dB (RMS su 0,4 s)."""
-import json, re, sys, unicodedata, difflib
+import json, os, re, sys, unicodedata, difflib
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
@@ -26,6 +26,11 @@ def load(name):
 
 
 src = open(TL, encoding="utf-8").read()
+# variante di voce (MINA_VOCE=giuseppe): solo la sezione VOCE_G / SOTTOTITOLI_G; altrimenti solo la V7
+if os.environ.get("MINA_VOCE"):
+    src = src[src.index("export const VOCE_G"):]
+elif "export const VOCE_G" in src:
+    src = src[:src.index("export const VOCE_G")]
 # istanti scritti come numeri (EP04) o come P('id', t) = t − a + da sulla presa (EP05 in poi)
 VO = {i: (float(a), float(da)) for i, a, da in re.findall(r"id: '(\w+)'[^}]*?a: ([0-9.]+)[^}]*?da: ([0-9.]+)", src)}
 
@@ -37,6 +42,7 @@ def _t(x):
 
 NUM = r"([0-9.]+|P\('\w+', [0-9.]+\))"
 sub = [(_t(a), _t(b), t) for a, b, t in re.findall(r"\{ t0: " + NUM + r", t1: " + NUM + r", testo: '([^']*)'", src)]
+sub += [(float(a), float(b), t) for a, b, t in re.findall(r'\{"t0": ([0-9.]+), "t1": ([0-9.]+), "testo": "([^"]*)"', src)]
 model = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 
 

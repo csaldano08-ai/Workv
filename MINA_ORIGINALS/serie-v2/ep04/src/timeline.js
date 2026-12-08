@@ -48,5 +48,20 @@ export const SOTTOTITOLI = [
 ];
 
 /** Variante di voce «giuseppe» (?voce=giuseppe, MINA_VOCE=giuseppe): da adattare con voce/tools/adatta_voce.py. */
-export const VOCE_G = [];
-export const SOTTOTITOLI_G = SOTTOTITOLI;
+export const VOCE_G = [
+  { id: 'A1', file: 'A1_cont_1.wav', a: 0.048, b: 3.168, da: 0.27 },
+  { id: 'A1', file: 'A1_cont_1.wav', a: 3.168, b: 4.16, da: 3.806 },
+  { id: 'A2', file: 'A2_cont_2.wav', a: 0.048, b: 4.48, da: 5.1 },
+  { id: 'A3', file: 'A3_ctl_1.wav', a: 0.0, b: 1.9, da: 17.038 },
+  { id: 'A4', file: 'A4_cont_3.wav', a: 0.048, b: 3.616, da: 27.62 },
+  { id: 'A4', file: 'A4_cont_3.wav', a: 3.616, b: 4.64, da: 31.672 },
+];
+export const SOTTOTITOLI_G = [
+  {"t0": 0.33, "t1": 3.29, "testo": "Oggi Luca ha deciso di fare una spesa intelligente.", "righe": ["Oggi Luca ha deciso di fare", "una spesa intelligente."], "chiave": ["intelligente"]},
+  {"t0": 4.01, "t1": 4.79, "testo": "Più o meno.", "chiave": []},
+  {"t0": 5.16, "t1": 7.47, "testo": "Il bello è che quando entri al supermercato", "righe": ["Il bello è che quando", "entri al supermercato"], "chiave": []},
+  {"t0": 7.47, "t1": 9.56, "testo": "hai sempre delle ottime intenzioni.", "righe": ["hai sempre delle", "ottime intenzioni."], "chiave": ["ottime", "intenzioni"]},
+  {"t0": 17.05, "t1": 18.92, "testo": "Poi incontri qualcosa che non era previsto.", "righe": ["Poi incontri qualcosa", "che non era previsto."], "chiave": ["previsto"]},
+  {"t0": 27.68, "t1": 31.18, "testo": "Comunque, organizzarsi non significa rinunciare a tutto.", "righe": ["Comunque, organizzarsi", "non significa rinunciare a tutto."], "chiave": ["rinunciare"]},
+  {"t0": 31.78, "t1": 32.69, "testo": "Per fortuna.", "chiave": []},
+];

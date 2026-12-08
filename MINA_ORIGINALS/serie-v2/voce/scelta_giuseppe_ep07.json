@@ -1,0 +1,212 @@
+{
+ "D1": {
+  "presa": "D1_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 16.96,
+  "id_ref": 0.945,
+  "candidate": [
+   [
+    "D1_cont_3.wav",
+    0.0,
+    0,
+    16.96
+   ],
+   [
+    "D1_cont_1.wav",
+    0.0,
+    0,
+    15.68
+   ],
+   [
+    "D1_ctl_1.wav",
+    0.0,
+    0,
+    15.41
+   ],
+   [
+    "D1_cont_2.wav",
+    0.0,
+    0,
+    12.7
+   ],
+   [
+    "D1_ctl_2.wav",
+    0.05,
+    0,
+    13.1
+   ]
+  ]
+ },
+ "D2": {
+  "presa": "D2_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 17.17,
+  "id_ref": 0.946,
+  "candidate": [
+   [
+    "D2_cont_3.wav",
+    0.0,
+    0,
+    17.17
+   ],
+   [
+    "D2_cont_2.wav",
+    0.0,
+    0,
+    15.66
+   ],
+   [
+    "D2_ctl_2.wav",
+    0.0,
+    0,
+    10.02
+   ],
+   [
+    "D2_cont_1.wav",
+    0.0,
+    1,
+    12.97
+   ],
+   [
+    "D2_ctl_1.wav",
+    0.11,
+    0,
+    17.18
+   ]
+  ]
+ },
+ "D3": {
+  "presa": "D3_cont_2.wav",
+  "sfora_s": 0.04,
+  "frasi_unite": 0,
+  "escursione_st": 15.14,
+  "id_ref": 0.967,
+  "candidate": [
+   [
+    "D3_cont_2.wav",
+    0.04,
+    0,
+    15.14
+   ]
+  ]
+ },
+ "D4": {
+  "presa": "D4_ctl_1.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 11.34,
+  "id_ref": 0.933,
+  "candidate": [
+   [
+    "D4_ctl_1.wav",
+    0.0,
+    0,
+    11.34
+   ],
+   [
+    "D4_ctl_2.wav",
+    0.0,
+    0,
+    11.21
+   ],
+   [
+    "D4_cont_3.wav",
+    0.09,
+    0,
+    15.32
+   ],
+   [
+    "D4_cont_1.wav",
+    0.16,
+    0,
+    15.43
+   ],
+   [
+    "D4_cont_2.wav",
+    0.35,
+    0,
+    10.8
+   ]
+  ]
+ },
+ "D5": {
+  "presa": "D5_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 15.9,
+  "id_ref": 0.972,
+  "candidate": [
+   [
+    "D5_cont_3.wav",
+    0.0,
+    0,
+    15.9
+   ],
+   [
+    "D5_cont_2.wav",
+    0.0,
+    0,
+    15.45
+   ],
+   [
+    "D5_cont_1.wav",
+    0.0,
+    0,
+    15.1
+   ],
+   [
+    "D5_ctl_2.wav",
+    0.0,
+    0,
+    12.2
+   ],
+   [
+    "D5_ctl_1.wav",
+    0.0,
+    0,
+    11.1
+   ]
+  ]
+ },
+ "D6": {
+  "presa": "D6_cont_2.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 15.85,
+  "id_ref": 0.952,
+  "candidate": [
+   [
+    "D6_cont_2.wav",
+    0.0,
+    0,
+    15.85
+   ],
+   [
+    "D6_cont_1.wav",
+    0.0,
+    0,
+    13.42
+   ],
+   [
+    "D6_cont_3.wav",
+    0.0,
+    0,
+    12.6
+   ],
+   [
+    "D6_ctl_2.wav",
+    0.0,
+    0,
+    12.25
+   ],
+   [
+    "D6_ctl_1.wav",
+    0.0,
+    0,
+    12.15
+   ]
+  ]
+ }
+}

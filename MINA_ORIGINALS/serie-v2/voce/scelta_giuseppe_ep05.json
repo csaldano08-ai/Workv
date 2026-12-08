@@ -1,0 +1,191 @@
+{
+ "B1": {
+  "presa": "B1_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 15.73,
+  "id_ref": 0.96,
+  "candidate": [
+   [
+    "B1_cont_3.wav",
+    0.0,
+    0,
+    15.73
+   ],
+   [
+    "B1_cont_2.wav",
+    0.0,
+    0,
+    15.46
+   ],
+   [
+    "B1_ctl_1.wav",
+    0.0,
+    0,
+    15.45
+   ],
+   [
+    "B1_cont_1.wav",
+    0.0,
+    0,
+    13.8
+   ],
+   [
+    "B1_ctl_2.wav",
+    0.0,
+    0,
+    6.8
+   ]
+  ]
+ },
+ "B2": {
+  "presa": "B2_cont_1.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 18.22,
+  "id_ref": 0.938,
+  "candidate": [
+   [
+    "B2_cont_1.wav",
+    0.0,
+    0,
+    18.22
+   ],
+   [
+    "B2_cont_2.wav",
+    0.0,
+    0,
+    17.7
+   ],
+   [
+    "B2_ctl_1.wav",
+    0.0,
+    0,
+    16.14
+   ],
+   [
+    "B2_ctl_2.wav",
+    0.0,
+    0,
+    15.9
+   ],
+   [
+    "B2_cont_3.wav",
+    0.0,
+    0,
+    15.41
+   ]
+  ]
+ },
+ "B3": {
+  "presa": "B3_cont_2.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 17.1,
+  "id_ref": 0.979,
+  "candidate": [
+   [
+    "B3_cont_2.wav",
+    0.0,
+    0,
+    17.1
+   ],
+   [
+    "B3_cont_3.wav",
+    0.0,
+    0,
+    14.85
+   ],
+   [
+    "B3_cont_1.wav",
+    0.0,
+    1,
+    15.66
+   ],
+   [
+    "B3_ctl_1.wav",
+    0.01,
+    0,
+    13.25
+   ],
+   [
+    "B3_ctl_2.wav",
+    0.2,
+    0,
+    15.7
+   ]
+  ]
+ },
+ "B4": {
+  "presa": "B4_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 15.97,
+  "id_ref": 0.953,
+  "candidate": [
+   [
+    "B4_cont_3.wav",
+    0.0,
+    0,
+    15.97
+   ],
+   [
+    "B4_cont_2.wav",
+    0.0,
+    0,
+    15.0
+   ],
+   [
+    "B4_cont_1.wav",
+    0.0,
+    0,
+    13.53
+   ],
+   [
+    "B4_ctl_2.wav",
+    0.0,
+    0,
+    8.1
+   ]
+  ]
+ },
+ "B5": {
+  "presa": "B5_cont_2.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 16.4,
+  "id_ref": 0.952,
+  "candidate": [
+   [
+    "B5_cont_2.wav",
+    0.0,
+    0,
+    16.4
+   ],
+   [
+    "B5_cont_3.wav",
+    0.0,
+    0,
+    15.8
+   ],
+   [
+    "B5_cont_1.wav",
+    0.0,
+    0,
+    14.36
+   ],
+   [
+    "B5_ctl_1.wav",
+    0.0,
+    0,
+    12.98
+   ],
+   [
+    "B5_ctl_2.wav",
+    0.0,
+    0,
+    12.43
+   ]
+  ]
+ }
+}

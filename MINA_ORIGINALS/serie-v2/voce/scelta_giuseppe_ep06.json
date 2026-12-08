@@ -1,0 +1,236 @@
+{
+ "C1": {
+  "presa": "C1_cont_1.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 14.93,
+  "id_ref": 0.977,
+  "candidate": [
+   [
+    "C1_cont_1.wav",
+    0.0,
+    0,
+    14.93
+   ],
+   [
+    "C1_cont_2.wav",
+    0.0,
+    0,
+    14.77
+   ],
+   [
+    "C1_cont_3.wav",
+    0.0,
+    0,
+    14.6
+   ],
+   [
+    "C1_ctl_2.wav",
+    0.0,
+    0,
+    13.21
+   ],
+   [
+    "C1_ctl_1.wav",
+    0.0,
+    0,
+    11.55
+   ]
+  ]
+ },
+ "C2": {
+  "presa": "C2_ctl_1.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 18.82,
+  "id_ref": 0.948,
+  "candidate": [
+   [
+    "C2_ctl_1.wav",
+    0.0,
+    0,
+    18.82
+   ],
+   [
+    "C2_ctl_2.wav",
+    0.0,
+    0,
+    14.6
+   ],
+   [
+    "C2_cont_3.wav",
+    0.0,
+    1,
+    12.67
+   ],
+   [
+    "C2_cont_2.wav",
+    0.0,
+    2,
+    14.53
+   ],
+   [
+    "C2_cont_1.wav",
+    0.05,
+    0,
+    16.2
+   ]
+  ]
+ },
+ "C3": {
+  "presa": "C3_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 19.65,
+  "id_ref": 0,
+  "candidate": [
+   [
+    "C3_cont_3.wav",
+    0.0,
+    0,
+    19.65
+   ],
+   [
+    "C3_cont_2.wav",
+    0.0,
+    0,
+    17.62
+   ],
+   [
+    "C3_ctl_1.wav",
+    0.0,
+    0,
+    15.4
+   ],
+   [
+    "C3_cont_1.wav",
+    0.0,
+    0,
+    4.63
+   ],
+   [
+    "C3_ctl_2.wav",
+    0.0,
+    0,
+    0.8
+   ]
+  ]
+ },
+ "C4": {
+  "presa": "C4_ctl_1.wav",
+  "sfora_s": 0.11,
+  "frasi_unite": 0,
+  "escursione_st": 14.2,
+  "id_ref": 0.959,
+  "candidate": [
+   [
+    "C4_ctl_1.wav",
+    0.11,
+    0,
+    14.2
+   ],
+   [
+    "C4_ctl_2.wav",
+    0.32,
+    0,
+    10.9
+   ],
+   [
+    "C4_cont_3.wav",
+    0.32,
+    0,
+    8.73
+   ],
+   [
+    "C4_cont_1.wav",
+    0.33,
+    0,
+    13.29
+   ],
+   [
+    "C4_cont_2.wav",
+    0.58,
+    0,
+    8.35
+   ]
+  ]
+ },
+ "C5": {
+  "presa": "C5_cont_2.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 15.7,
+  "id_ref": 0.954,
+  "candidate": [
+   [
+    "C5_cont_2.wav",
+    0.0,
+    0,
+    15.7
+   ],
+   [
+    "C5_ctl_2.wav",
+    0.0,
+    0,
+    13.24
+   ],
+   [
+    "C5_cont_1.wav",
+    0.0,
+    0,
+    10.04
+   ],
+   [
+    "C5_cont_3.wav",
+    0.0,
+    0,
+    10.02
+   ],
+   [
+    "C5_ctl_1.wav",
+    0.0,
+    0,
+    8.28
+   ]
+  ]
+ },
+ "C6": {
+  "presa": "C6_cont_3.wav",
+  "sfora_s": 0.0,
+  "frasi_unite": 0,
+  "escursione_st": 17.8,
+  "id_ref": 0.961,
+  "candidate": [
+   [
+    "C6_cont_3.wav",
+    0.0,
+    0,
+    17.8
+   ],
+   [
+    "C6_cont_2.wav",
+    0.0,
+    0,
+    16.8
+   ],
+   [
+    "C6_cont_1.wav",
+    0.0,
+    0,
+    13.59
+   ],
+   [
+    "C6_ctl_2.wav",
+    0.0,
+    0,
+    12.5
+   ],
+   [
+    "C6_ctl_1.wav",
+    0.01,
+    0,
+    12.8
+   ]
+  ]
+ }
+}

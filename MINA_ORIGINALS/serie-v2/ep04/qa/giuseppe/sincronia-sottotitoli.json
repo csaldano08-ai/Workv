@@ -1,0 +1,53 @@
+{
+ "blocchi": [
+  {
+   "blocco": "Oggi Luca ha deciso di fare una spesa intelligente.",
+   "sottotitolo_s": 0.33,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 0.35,
+   "scarto_s": -0.02
+  },
+  {
+   "blocco": "Più o meno.",
+   "sottotitolo_s": 4.01,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 4.02,
+   "scarto_s": -0.01
+  },
+  {
+   "blocco": "Il bello è che quando entri al supermercato",
+   "sottotitolo_s": 5.16,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 5.18,
+   "scarto_s": -0.02
+  },
+  {
+   "blocco": "hai sempre delle ottime intenzioni.",
+   "sottotitolo_s": 7.47,
+   "tipo": "a metà frase"
+  },
+  {
+   "blocco": "Poi incontri qualcosa che non era previsto.",
+   "sottotitolo_s": 17.05,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 17.05,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "Comunque, organizzarsi non significa rinunciare a tutto.",
+   "sottotitolo_s": 27.68,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 27.67,
+   "scarto_s": 0.01
+  },
+  {
+   "blocco": "Per fortuna.",
+   "sottotitolo_s": 31.78,
+   "tipo": "dopo una pausa",
+   "attacco_voce_s": 31.8,
+   "scarto_s": -0.02
+  }
+ ],
+ "dopo_pausa": 6,
+ "scarto_max_assoluto_s": 0.02
+}

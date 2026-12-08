@@ -1,0 +1,95 @@
+{
+ "whisper_mix": {
+  "parole_copione": 59,
+  "parole_riconosciute": 59,
+  "differenze": [],
+  "testo": "hai presente quando torni a casa e non vuoi piu prendere nemmeno una decisione durante il giorno rispondi a tutti decidi tutto ti ricordi mille cose e quando finalmente arrivi a casa devi ancora pensare alla cena ci sono giornate in cui non hai bisogno di fare qualcosa di straordinario ti basta mangiare qualcosa di buono e finalmente staccare"
+ },
+ "vad_secondi_di_voce": {
+  "voce": 24.32,
+  "musica": 0.0,
+  "effetti": 0.0
+ },
+ "energia_sopra_4kHz_percento": {
+  "musica": 0.081,
+  "effetti": 0.516,
+  "mix": 1.36
+ },
+ "effetti_fuori_eventi_picco_dbfs": -240.0,
+ "effetti_eventi": 72,
+ "sincronia_blocchi": [
+  {
+   "blocco": "Hai presente quando torni a casa",
+   "sottotitolo_s": 1.75,
+   "voce_whisper_s": 1.14,
+   "scarto_s": 0.61
+  },
+  {
+   "blocco": "e non vuoi più prendere nemmeno una decisione?",
+   "sottotitolo_s": 3.48,
+   "voce_whisper_s": 3.48,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "Durante il giorno rispondi a tutti.",
+   "sottotitolo_s": 7.05,
+   "voce_whisper_s": 6.74,
+   "scarto_s": 0.31
+  },
+  {
+   "blocco": "Decidi tutto.",
+   "sottotitolo_s": 9.36,
+   "voce_whisper_s": 9.48,
+   "scarto_s": -0.12
+  },
+  {
+   "blocco": "Ti ricordi mille cose.",
+   "sottotitolo_s": 10.81,
+   "voce_whisper_s": 10.78,
+   "scarto_s": 0.03
+  },
+  {
+   "blocco": "E quando finalmente arrivi a casa,",
+   "sottotitolo_s": 13.0,
+   "voce_whisper_s": 12.5,
+   "scarto_s": 0.5
+  },
+  {
+   "blocco": "devi ancora pensare alla cena.",
+   "sottotitolo_s": 15.29,
+   "voce_whisper_s": 15.0,
+   "scarto_s": 0.29
+  },
+  {
+   "blocco": "Ci sono giornate in cui non hai bisogno",
+   "sottotitolo_s": 22.2,
+   "voce_whisper_s": 21.54,
+   "scarto_s": 0.66
+  },
+  {
+   "blocco": "di fare qualcosa di straordinario.",
+   "sottotitolo_s": 24.12,
+   "voce_whisper_s": 24.12,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "Ti basta mangiare qualcosa di buono",
+   "sottotitolo_s": 29.9,
+   "voce_whisper_s": 29.22,
+   "scarto_s": 0.68
+  },
+  {
+   "blocco": "e finalmente staccare.",
+   "sottotitolo_s": 31.59,
+   "voce_whisper_s": 31.58,
+   "scarto_s": 0.01
+  }
+ ],
+ "blocchi_senza_ancora": [],
+ "voce_su_fondo_dB": {
+  "finestre": 99,
+  "mediana": 16.9,
+  "minimo": -6.6,
+  "p10": 4.3
+ }
+}

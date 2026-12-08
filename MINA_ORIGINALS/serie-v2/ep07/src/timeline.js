@@ -51,5 +51,27 @@ export const SOTTOTITOLI = [
 ];
 
 /** Variante di voce «giuseppe» (?voce=giuseppe, MINA_VOCE=giuseppe): da adattare con voce/tools/adatta_voce.py. */
-export const VOCE_G = [];
-export const SOTTOTITOLI_G = SOTTOTITOLI;
+export const VOCE_G = [
+  { id: 'D1', file: 'D1_cont_3.wav', a: 0.048, b: 3.66, da: 0.42 },
+  { id: 'D2', file: 'D2_cont_3.wav', a: 0.048, b: 0.608, da: 4.16 },
+  { id: 'D2', file: 'D2_cont_3.wav', a: 0.608, b: 2.24, da: 5.212 },
+  { id: 'D3', file: 'D3_cont_2.wav', a: 0.016, b: 0.608, da: 7.02 },
+  { id: 'D3', file: 'D3_cont_2.wav', a: 0.608, b: 3.04, da: 7.822 },
+  { id: 'D4', file: 'D4_ctl_1.wav', a: 0.0, b: 4.46, da: 10.278 },
+  { id: 'D5', file: 'D5_cont_3.wav', a: 0.144, b: 3.68, da: 15.19 },
+  { id: 'D6', file: 'D6_cont_2.wav', a: 0.0, b: 3.36, da: 19.196 },
+];
+export const SOTTOTITOLI_G = [
+  {"t0": 0.48, "t1": 1.69, "testo": "Tutti abbiamo quell'amico", "chiave": ["amico"]},
+  {"t0": 1.69, "t1": 4.01, "testo": "che sembra sapere sempre cosa cucinare.", "righe": ["che sembra sapere sempre", "cosa cucinare."], "chiave": ["cucinare"]},
+  {"t0": 4.22, "t1": 4.71, "testo": "No,", "chiave": []},
+  {"t0": 5.32, "t1": 6.94, "testo": "non è diventato uno chef.", "chiave": ["chef"]},
+  {"t0": 7.08, "t1": 7.6, "testo": "E no,", "chiave": []},
+  {"t0": 7.93, "t1": 10.29, "testo": "non passa la domenica a cercare ricette.", "righe": ["non passa la domenica", "a cercare ricette."], "chiave": ["ricette"]},
+  {"t0": 10.29, "t1": 12.08, "testo": "Ha semplicemente organizzato la settimana", "righe": ["Ha semplicemente organizzato", "la settimana"], "chiave": ["settimana"]},
+  {"t0": 12.08, "t1": 14.72, "testo": "prima di ritrovarsi ogni sera davanti al frigorifero.", "righe": ["prima di ritrovarsi ogni sera", "davanti al frigorifero."], "chiave": ["frigorifero"]},
+  {"t0": 15.25, "t1": 17.17, "testo": "Sa cosa cucinare e cosa gli serve", "righe": ["Sa cosa cucinare", "e cosa gli serve"], "chiave": ["cucinare", "serve"]},
+  {"t0": 17.17, "t1": 18.72, "testo": "quando va a fare la spesa.", "chiave": ["spesa"]},
+  {"t0": 19.24, "t1": 21.06, "testo": "Mi sa che abbiamo trovato qualcuno", "righe": ["Mi sa che abbiamo", "trovato qualcuno"], "chiave": ["qualcuno"]},
+  {"t0": 21.06, "t1": 22.58, "testo": "a cui potrebbe servire.", "chiave": ["servire"]},
+];

@@ -1,0 +1,290 @@
+[
+ {
+  "t": 0.55,
+  "effetto": "la porta che si chiude (serratura)"
+ },
+ {
+  "t": 0.62,
+  "effetto": "lo zaino a terra"
+ },
+ {
+  "t": 7.02,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 7.38,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 7.668,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 7.898,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 8.083,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 8.23,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 8.348,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 8.443,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 8.518,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 8.578,
+  "effetto": "vibrazione: messaggio"
+ },
+ {
+  "t": 9.62,
+  "effetto": "clic sul tasto della finestra"
+ },
+ {
+  "t": 9.94,
+  "effetto": "clic sul tasto della finestra"
+ },
+ {
+  "t": 10.22,
+  "effetto": "clic sul tasto della finestra"
+ },
+ {
+  "t": 10.67,
+  "effetto": "post-it"
+ },
+ {
+  "t": 10.87,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.03,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.158,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.26,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.342,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.408,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.46,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.502,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.536,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.566,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.596,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.626,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.656,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.686,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.716,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.746,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.776,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.806,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.836,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.866,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.896,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.926,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.956,
+  "effetto": "post-it"
+ },
+ {
+  "t": 11.986,
+  "effetto": "post-it"
+ },
+ {
+  "t": 12.016,
+  "effetto": "post-it"
+ },
+ {
+  "t": 12.046,
+  "effetto": "post-it"
+ },
+ {
+  "t": 12.076,
+  "effetto": "post-it"
+ },
+ {
+  "t": 12.106,
+  "effetto": "post-it"
+ },
+ {
+  "t": 12.136,
+  "effetto": "post-it"
+ },
+ {
+  "t": 13.42,
+  "effetto": "interruttore della cucina"
+ },
+ {
+  "t": 17.62,
+  "effetto": "la felpa sullo schienale"
+ },
+ {
+  "t": 18.75,
+  "effetto": "dito sullo schermo (si accende)"
+ },
+ {
+  "t": 20.25,
+  "effetto": "dito su «Cucina ora»"
+ },
+ {
+  "t": 22.6,
+  "effetto": "il sale nell'acqua"
+ },
+ {
+  "t": 21.95,
+  "effetto": "bolla"
+ },
+ {
+  "t": 22.2,
+  "effetto": "bolla"
+ },
+ {
+  "t": 22.42,
+  "effetto": "bolla"
+ },
+ {
+  "t": 22.7,
+  "effetto": "bolla"
+ },
+ {
+  "t": 23.05,
+  "effetto": "bolla"
+ },
+ {
+  "t": 23.3,
+  "effetto": "bolla"
+ },
+ {
+  "t": 23.5,
+  "effetto": "bolla"
+ },
+ {
+  "t": 23.75,
+  "effetto": "bolla"
+ },
+ {
+  "t": 24.33,
+  "effetto": "coltello sul tagliere"
+ },
+ {
+  "t": 24.65,
+  "effetto": "coltello sul tagliere"
+ },
+ {
+  "t": 24.97,
+  "effetto": "coltello sul tagliere"
+ },
+ {
+  "t": 25.29,
+  "effetto": "coltello sul tagliere"
+ },
+ {
+  "t": 25.61,
+  "effetto": "coltello sul tagliere"
+ },
+ {
+  "t": 25.93,
+  "effetto": "coltello sul tagliere"
+ },
+ {
+  "t": 26.25,
+  "effetto": "coltello sul tagliere"
+ },
+ {
+  "t": 27.1,
+  "effetto": "cucchiaio di legno sul bordo della padella"
+ },
+ {
+  "t": 28.25,
+  "effetto": "cucchiaio di legno sul bordo della padella"
+ },
+ {
+  "t": 29.7,
+  "effetto": "si siede"
+ },
+ {
+  "t": 30.4,
+  "effetto": "tasto del portatile (parte il video)"
+ },
+ {
+  "t": 31.35,
+  "effetto": "prende la forchetta"
+ },
+ {
+  "t": 31.72,
+  "effetto": "forchetta nel piatto"
+ },
+ {
+  "t": 35.2,
+  "effetto": "forchetta nel piatto"
+ }
+]
