@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Serie V2 · prova mani su Luca</title>
+<style>
+  @font-face { font-family: Nunito; src: url(../../luca-concepts/fonts/Nunito_800ExtraBold.ttf); font-weight: 800; }
+  html, body { margin: 0; background: #111; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { init, render } from './prova-luca.js';
+await document.fonts.load('800 20px Nunito');
+await init(document.getElementById('c'));
+window.DUR = 4; window.FPS = 30; window.render = render;
+render(parseFloat(new URLSearchParams(location.search).get('t') ?? '0'));
+window.READY = true;
+</script>

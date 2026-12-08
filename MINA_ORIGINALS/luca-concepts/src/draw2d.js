@@ -518,14 +518,18 @@ export function drawLuca(R, opts) {
     const zm = (wz(sh) + wz(el) + wz(wr)) / 3;
     const z = zm >= torsoZ - 5 ? zm + 3 : zm;
     const pocket = pose['pocket' + s];
-    add(z, () => {
+    // Aggancio facoltativo per mani e oggetti in mano (serie V2): senza `opts.hands` il disegno resta quello di sempre.
+    const hk = !pocket && opts.hands?.[s];
+    const hres = hk ? hk({ s, k, J, sh, el, wr, P, S, R, add, z, wz, torsoZ }) : null;
+    add(hres?.z ?? z, () => {
       const a = P.pt(sh, [0, 0, 0]);
       const b = P.pt(el, [0, 0, 0]);
       const c = P.pt(wr, [0, 4.4, 0]);
       const c1 = P.pt(wr, [0, 0.4, 0]);
       const hand = [P.ell(wr, [0, -4.6, 0.4], [3.9, 5.4, 2.9]), P.ell(wr, [k * -1.2, -3.2, 3.1], [1.9, 3.3, 1.9])];
-      const hasPhone = pose.prop === 'phone' && s === 'R';
-      if (!pocket && !hasPhone) G(hand, PAL.skin, { shadeColor: PAL.skinShade, lightColor: PAL.skinLight, shadeScale: 0.6 });
+      const hasPhone = !hres && pose.prop === 'phone' && s === 'R';
+      if (hres) hres.draw?.();
+      else if (!pocket && !hasPhone) G(hand, PAL.skin, { shadeColor: PAL.skinShade, lightColor: PAL.skinLight, shadeScale: 0.6 });
       if (hasPhone) {
         // Il telefono sta sul palmo: si disegna prima ciò che è più lontano dalla camera (mai sospeso in aria).
         const q = [
@@ -573,6 +577,7 @@ export function drawLuca(R, opts) {
       G([{ t: 'ell', x: a[0], y: a[1], rx: 6 * S, ry: 6 * S }, cap(a, 5.7, b, 5.1), cap(b, 5.1, c, 4.6), band(c, 4.6, c1, 4.5)], PAL.hoodie, { lightColor: PAL.hoodieLight });
       const c2 = P.pt(wr, [0, 3.4, 0]);
       G([band(c2, 4.85, c1, 4.75)], PAL.hoodieShade, { shadeScale: 0.5, contact: false });
+      hres?.after?.();
     });
   }
 

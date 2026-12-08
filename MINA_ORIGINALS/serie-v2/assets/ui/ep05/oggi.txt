@@ -1,0 +1,91 @@
+http://localhost:8199/
+
+
+Mar 15 dic
+Buonasera!
+Ecco la tua cena di oggi.
+
+
+Cena
+Pasta radicchio e gorgonzola
+
+20 min
+
+1 porzione
+Cucina ora
+
+Ingredienti
+Hai tutto in casa (stima)
+
+
+La tua settimana
+
+Lista della spesa
+
+La tua settimana
+
+15 – 21 dicembre
+Mar
+15
+Pasta radicchio e gorgonzola
+Cena · 20:00
+
+Mer
+16
+Verza stufata con cannellini
+Pranzo · 13:00
+
+Pasta e fagioli
+Cena · 20:00
+
+Gio
+17
+Risotto al pomodoro e basilico
+Pranzo · 13:00
+
+Chili di fagioli neri con riso
+Cena · 20:00
+
+Ven
+18
+Uova al pomodoro
+Pranzo · 13:00
+
+Grano saraceno con funghi e cipolla
+Cena · 20:00
+
+Sab
+19
+
+Chili con carne
+Pranzo · 13:00
+
+Merluzzo alla livornese
+Cena · 20:00
+
+
+Giorno di spesa
+10 prodotti
+
+Dom
+20
+Polenta con fagioli borlotti in umido
+Pranzo · 13:00
+
+Polenta con salsiccia al pomodoro
+Cena · 20:00
+
+Lun
+21
+Piadina con funghi trifolati e fontina
+Pranzo · 13:00
+
+Pasta al pomodoro e basilico
+Cena · 20:00
+
+Modifica piano
+Oggi
+Settimana
+Spesa
+Dispensa
+Ricette

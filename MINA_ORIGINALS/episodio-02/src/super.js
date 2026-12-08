@@ -559,7 +559,7 @@ export const CART = { handleY: 100, basketTop: 92, basketBot: 50, len: 86, lenBo
  * ruote = dist / raggio. `contents` = [{ kind, slot }]: i prodotti dentro, disegnati tra la rete posteriore e quella
  * anteriore. Le parti si disegnano in due tempi: `part: 'back'` (rete di fondo e prodotti) e `part: 'front'`.
  */
-export function drawCart(ctx, m, X, dir, dist, contents = [], part = 'all') {
+export function drawCart(ctx, m, X, dir, dist, contents = [], part = 'all', opts = {}) {
   const C = CART;
   const x = (dx) => m.x(X + dir * dx);
   const y = (Y) => m.y(Y);
@@ -632,6 +632,9 @@ export function drawCart(ctx, m, X, dir, dist, contents = [], part = 'all') {
   }
   if (front) {
     basketNet(ctx, x, y, S, 'rgba(206,202,196,0.95)', 1);
+  }
+  // serie V2: `opts.manico === false` lascia il manico a chi disegna le mani (presa a cinque dita attorno alla barra)
+  if (front && opts.manico !== false) {
     // manico
     ctx.strokeStyle = SUP.metalDark;
     ctx.lineWidth = 2.2 * S;

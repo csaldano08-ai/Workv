@@ -1,0 +1,308 @@
+http://localhost:8199/spesa
+La tua settimana
+
+12 – 18 dicembre
+Sab
+12
+
+Pasta con carciofi e limone
+Pranzo · 13:00
+
+Risotto al limone
+Cena · 20:00
+
+
+Giorno di spesa
+22 prodotti
+
+Dom
+13
+Polenta concia
+Pranzo · 13:00
+
+Tempeh alla piastra con cavolo nero saltato
+Cena · 20:00
+
+Lun
+14
+Uova alla fiorentina
+Pranzo · 13:00
+
+Bresaola con rucola e scaglie di parmigiano
+Cena · 20:00
+
+Mar
+15
+
+Piadina con salmone affumicato e formaggio fresco
+Pranzo · 13:00
+
+Pasta e ceci
+Cena · 20:00
+
+
+Giorno di spesa
+21 prodotti
+
+Mer
+16
+Crostoni con cavolo nero e cannellini
+Pranzo · 13:00
+
+Zuppa di scarola e fagioli
+Cena · 20:00
+
+Gio
+17
+Pasta funghi e salsiccia
+Pranzo · 13:00
+
+Curry di ceci al latte di cocco
+Cena · 20:00
+
+Ven
+18
+Omelette ai funghi champignon
+Pranzo · 13:00
+
+Patate dolci ripiene di spinaci e feta
+Cena · 20:00
+
+Modifica piano
+Lista della spesa
+
+Oggi
+
+Mar 15
+Da acquistare (18)
+Acquistati (4)
+Frutta e verdura
+6
+
+🧄
+Aglio
+q.b. · verifica di averlo
+
+Carciofi
+1,5 pz
+SERVE OGGI
+
+🍋
+Limone
+2 pz
+SERVE OGGI
+
+Prezzemolo
+5 g
+SERVE OGGI
+
+Rucola
+50 g
+
+Scalogno
+½ pz
+SERVE OGGI
+
+Pasta, riso e cereali
+2
+
+Farina per polenta istantanea
+1 × 500 g
+
+🍚
+Riso
+1 × 1 kg
+SERVE OGGI
+
+Legumi
+1
+
+Tempeh
+100 g
+
+Carne
+1
+
+Bresaola
+60 g
+
+Latticini e uova
+4
+
+🧈
+Burro
+1 × 125 g
+SERVE OGGI
+
+🧀
+Fontina
+50 g
+
+🧀
+Parmigiano Reggiano
+100 g
+SERVE OGGI
+
+🥚
+Uova
+1 × 6 pz
+
+Condimenti e spezie
+4
+
+Noce moscata
+q.b. · verifica di averlo
+
+Olio extravergine d'oliva
+q.b. · verifica di averlo
+
+Pepe nero
+q.b. · verifica di averlo
+
+🧂
+Sale
+q.b. · verifica di averlo
+
+
+Dettagli della spesa
+
+
+Aggiorna la lista
+
+Conferma acquisti (4)
+
+Dispensa
+La dispensa è vuota
+Quando confermi una spesa, i prodotti compaiono qui. Puoi anche aggiungere ciò che hai già.
+
+Aggiungi in dispensa
+Basi in casa
+Sale, olio, spezie e simili: segnali come presenti per non vederli in lista.
+
+Come funziona la dispensa
+
+Ricette
+
+
+
+Tutte
+Primi
+Secondi
+Veg
+
+Per te
+
+Dispensa
+
+15 min
+
+Preferite
+
+Unici
+
+Colazioni
+
+Spuntini
+409 ricette adatte a te
+
+Acquacotta
+
+60 min
+
+1
+
+Agnello al forno con patate
+
+90 min
+
+1
+
+Agnello cacio e uova
+
+60 min
+
+1
+
+Alici in tortiera gratinate
+
+35 min
+
+1
+
+Ananas fresco con menta e lime
+
+10 min
+
+1
+
+Anguria con menta e lime
+
+8 min
+
+1
+
+Arance a rondelle con datteri e cannella
+
+10 min
+
+1
+
+Baccalà e ceci al pomodoro
+
+35 min
+
+1
+
+Baccalà in umido con patate
+
+55 min
+
+1
+
+Bietole e patate all'aglio
+
+30 min
+
+1
+
+Biscotti da inzuppo al limone
+
+65 min
+
+1
+
+Biscotti di avena e banana
+
+30 min
+
+1
+
+Biscotti di avena e cocco
+
+35 min
+
+1
+
+Bocconcini di pollo con peperoni
+
+30 min
+
+1
+
+Bocconcini di tacchino ai funghi
+
+30 min
+
+1
+
+Bocconcini di tacchino con zucchine e zafferano
+
+30 min
+
+1
+Oggi
+Settimana
+22
+Spesa
+Dispensa
+Ricette

@@ -1,0 +1,78 @@
+http://localhost:8199/settimana
+La tua settimana
+
+13 – 19 dicembre
+Dom
+13
+
+Nessun pasto
+Giorno libero
+
+Spesa iniziale
+9 prodotti
+
+Lun
+14
+Crostoni con cavolo nero e cannellini
+Pranzo · 13:00
+
+Tempeh alla piastra con cavolo nero saltato
+Cena · 20:00
+
+Mar
+15
+
+Pasta con carciofi e limone
+Pranzo · 13:00
+
+Risotto al limone
+Cena · 20:00
+
+
+Giorno di spesa
+22 prodotti
+
+Mer
+16
+Polenta concia
+Pranzo · 13:00
+
+Scaloppine di vitello al limone
+Cena · 20:00
+
+Gio
+17
+Insalata tiepida di cannellini e gamberetti
+Pranzo · 13:00
+
+Pasta con gamberetti e pomodorini
+Cena · 20:00
+
+Ven
+18
+Zuppa di scarola e fagioli
+Pranzo · 13:00
+
+Uova al pomodoro
+Cena · 20:00
+
+Sab
+19
+
+Pasta funghi e salsiccia
+Pranzo · 13:00
+
+Carciofi e patate in padella
+Cena · 20:00
+
+
+Giorno di spesa
+4 prodotti
+
+Modifica piano
+Oggi
+Settimana
+9
+Spesa
+Dispensa
+Ricette

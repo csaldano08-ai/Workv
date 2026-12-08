@@ -1,0 +1,79 @@
+http://localhost:8199/settimana
+La tua settimana
+
+16 – 22 dicembre
+Mer
+16
+
+Tempeh alla piastra con cavolo nero saltato
+Cena · 20:00
+
+
+Spesa iniziale
+19 prodotti
+
+Gio
+17
+Pasta con carciofi e limone
+Pranzo · 13:00
+
+Crostoni con cavolo nero e cannellini
+Cena · 20:00
+
+Ven
+18
+Bresaola con rucola e scaglie di parmigiano
+Pranzo · 13:00
+
+Gamberetti e zucchine alla curcuma
+Cena · 20:00
+
+Sab
+19
+
+Couscous con gamberetti, zucchine e limone
+Pranzo · 13:00
+
+Risotto alla zucca
+Cena · 20:00
+
+
+Giorno di spesa
+25 prodotti
+
+Dom
+20
+Spaghetti di riso con tempeh e peperoni
+Pranzo · 13:00
+
+Zuppa di scarola e fagioli
+Cena · 20:00
+
+Lun
+21
+Uova in purgatorio con peperoni e paprika
+Pranzo · 13:00
+
+Pasta tonno, limone e capperi
+Cena · 20:00
+
+Mar
+22
+
+Tofu saltato con verdure
+Pranzo · 13:00
+
+Pasta con gamberetti e pomodorini
+Cena · 20:00
+
+
+Giorno di spesa
+2 prodotti
+
+Modifica piano
+Oggi
+Settimana
+19
+Spesa
+Dispensa
+Ricette
