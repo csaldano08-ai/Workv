@@ -1,0 +1,106 @@
+{
+ "whisper_mix": {
+  "parole_copione": 57,
+  "parole_riconosciute": 61,
+  "differenze": [
+   [
+    "insert",
+    [],
+    [
+     "tutti",
+     "abbiamo",
+     "quell",
+     "amico"
+    ]
+   ]
+  ],
+  "testo": "tutti abbiamo quell amico che sembra sapere sempre cosa cucinare no non e diventato uno chef e no non passa la domenica a cercare ricette ha semplicemente organizzato la settimana prima di ritrovarsi ogni sera davanti al frigorifero sa cosa cucinare e cosa gli serve quando va a fare la spesa mi sa che abbiamo trovato qualcuno a cui potrebbe servire"
+ },
+ "vad_secondi_di_voce": {
+  "voce": 22.27,
+  "musica": 0.0,
+  "effetti": 0.0
+ },
+ "energia_sopra_4kHz_percento": {
+  "musica": 0.236,
+  "effetti": 1.578,
+  "mix": 1.517
+ },
+ "effetti_fuori_eventi_picco_dbfs": -45.5,
+ "effetti_eventi": 11,
+ "sincronia_blocchi": [
+  {
+   "blocco": "che sembra sapere sempre cosa cucinare.",
+   "sottotitolo_s": 1.68,
+   "voce_whisper_s": 1.54,
+   "scarto_s": 0.14
+  },
+  {
+   "blocco": "No,",
+   "sottotitolo_s": 4.22,
+   "voce_whisper_s": 4.08,
+   "scarto_s": 0.14
+  },
+  {
+   "blocco": "non è diventato uno chef.",
+   "sottotitolo_s": 5.32,
+   "voce_whisper_s": 4.86,
+   "scarto_s": 0.46
+  },
+  {
+   "blocco": "E no,",
+   "sottotitolo_s": 7.08,
+   "voce_whisper_s": 6.84,
+   "scarto_s": 0.24
+  },
+  {
+   "blocco": "non passa la domenica a cercare ricette.",
+   "sottotitolo_s": 7.93,
+   "voce_whisper_s": 7.86,
+   "scarto_s": 0.07
+  },
+  {
+   "blocco": "Ha semplicemente organizzato la settimana",
+   "sottotitolo_s": 10.29,
+   "voce_whisper_s": 10.04,
+   "scarto_s": 0.25
+  },
+  {
+   "blocco": "prima di ritrovarsi ogni sera davanti al frigorifero.",
+   "sottotitolo_s": 12.47,
+   "voce_whisper_s": 12.22,
+   "scarto_s": 0.25
+  },
+  {
+   "blocco": "Sa cosa cucinare e cosa gli serve",
+   "sottotitolo_s": 15.25,
+   "voce_whisper_s": 15.2,
+   "scarto_s": 0.05
+  },
+  {
+   "blocco": "quando va a fare la spesa.",
+   "sottotitolo_s": 17.1,
+   "voce_whisper_s": 17.1,
+   "scarto_s": 0.0
+  },
+  {
+   "blocco": "Mi sa che abbiamo trovato qualcuno",
+   "sottotitolo_s": 19.24,
+   "voce_whisper_s": 18.92,
+   "scarto_s": 0.32
+  },
+  {
+   "blocco": "a cui potrebbe servire.",
+   "sottotitolo_s": 20.73,
+   "voce_whisper_s": 20.72,
+   "scarto_s": 0.01
+  }
+ ],
+ "blocchi_senza_ancora": [],
+ "voce_su_fondo_dB": {
+  "finestre": 95,
+  "mediana": 19.8,
+  "minimo": -2.2,
+  "p10": 11.7
+ }
+}

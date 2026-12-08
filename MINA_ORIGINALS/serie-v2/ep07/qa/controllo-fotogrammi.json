@@ -1,0 +1,79 @@
+{
+ "soglia_cm": 0.05,
+ "fotogrammi": 774,
+ "inquadrature": {
+  "pranzo": {
+   "fotogrammi": 117,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.371,
+     "f_pen_min": 46,
+     "oltre_soglia": 0,
+     "contatti_max": 0,
+     "misurati": 117
+    },
+    "manoA": {
+     "pen_min": 0.156,
+     "f_pen_min": 8,
+     "oltre_soglia": 0,
+     "contatti_max": 0,
+     "misurati": 117
+    }
+   }
+  },
+  "amico": {
+   "fotogrammi": 84,
+   "mani": {}
+  },
+  "luca": {
+   "fotogrammi": 96,
+   "mani": {}
+  },
+  "settimana": {
+   "fotogrammi": 150,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 312,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 150
+    }
+   }
+  },
+  "oggi_spesa": {
+   "fotogrammi": 120,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 453,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 120
+    }
+   }
+  },
+  "amico2": {
+   "fotogrammi": 51,
+   "mani": {}
+  },
+  "prende": {
+   "fotogrammi": 96,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 634,
+     "oltre_soglia": 0,
+     "contatti_max": 2,
+     "misurati": 96
+    }
+   }
+  },
+  "outro": {
+   "fotogrammi": 60,
+   "mani": {}
+  }
+ },
+ "sottotitoli_su_zone_vietate": 0,
+ "dettaglio_sovrapposizioni": []
+}

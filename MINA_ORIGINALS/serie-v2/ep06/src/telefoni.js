@@ -19,9 +19,9 @@ import { misure } from '../../ep05/src/ingresso.js';
 import { V, D, PAL, PAL_PIGIAMA, etichetta, piano, ombraPiano, PIANO } from './comune6.js';
 
 const L = {};
-const TEL = { forma: 'box', half: [3.6, 7.4, 0.42], round: 0.42 };
+export const TEL = { forma: 'box', half: [3.6, 7.4, 0.42], round: 0.42 };
 /** Punto dello schermo (punti dell'app 390×844) → coordinate locali del telefono (z sopra il vetro). */
-const schermo = (x, y, h = 0.02) => {
+export const schermo = (x, y, h = 0.02) => {
   const w = 6.64;
   const hh = w * (844 / 390);
   return V(-w / 2 + (x / 390) * w, hh / 2 - (y / 844) * hh, 0.42 + h);
@@ -29,7 +29,7 @@ const schermo = (x, y, h = 0.02) => {
 
 // ─────────────────────────────── piani d'appoggio ───────────────────────────────
 
-function legno(c, cols, venature = 0.18, larg = 190) {
+export function legno(c, cols, venature = 0.18, larg = 190) {
   c.fillStyle = vgrad(c, -260, H + 260, cols);
   c.fillRect(-260, -260, W + 520, H + 520);
   for (let i = 0; i < 9; i++) {
@@ -87,7 +87,7 @@ export function build(env) {
 const FONT = (w, px) => `${w} ${px}px Nunito, sans-serif`;
 const due = (n) => String(n).padStart(2, '0');
 
-function barraStato(c, ora, a = 1, col = '#FFFFFF') {
+export function barraStato(c, ora, a = 1, col = '#FFFFFF') {
   c.save();
   c.globalAlpha = a;
   c.fillStyle = col;
@@ -364,7 +364,7 @@ function piattoFinito(ctx, Pj, x, y) {
  * cfg = { fondo, S, cx, cy, Mph, scr(c,w,h), dito: { X, Y, Z } (tracce in punti dell'app e cm), rot, pal, scuro,
  *   oggetti(ctx, Pj), dopo(ctx, Pj) }
  */
-function scena(R, u, d, cfg) {
+export function scena(R, u, d, cfg) {
   const { ctx } = R;
   const k = EASE.io(clamp(u / d));
   drawLayer(ctx, cfg.fondo, { x0: 0, S0: 1, gy: H / 2, cy: H / 2 }, { dx: lerp(0, -20, k), dy: 0, z: lerp(1, 1.04, k) }, 1);

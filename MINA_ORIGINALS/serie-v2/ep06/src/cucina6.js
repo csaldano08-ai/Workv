@@ -64,7 +64,7 @@ export function build() {
 // ─────────────────────────────── vestiti piegati, calzini ───────────────────────────────
 
 /** Base della mano dall'alto: dita lungo `f` (sul piano), palmo in giù, punte inclinate di `beccheggio` gradi verso il piano, `rollio` attorno alle dita. */
-function baseDallAlto(f, beccheggio, rollio = 0) {
+export function baseDallAlto(f, beccheggio, rollio = 0) {
   const F = V(f[0], f[1], 0).normalize();
   const Z = V(0, 0, -1);
   const Y = F.clone().negate();
@@ -254,7 +254,7 @@ function dom_vestiti(R, u, d) {
 
 // la pinza (pollice sul polpastrello dell'indice), calcolata una volta
 let PINZA = null;
-function pinza() {
+export function pinza() {
   if (PINZA) return PINZA;
   const h = makeHand('R');
   place(h, new THREE.Matrix4());
