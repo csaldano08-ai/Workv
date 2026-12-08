@@ -178,5 +178,6 @@ for t0, x, _ in EFFETTI:
     put(fx, x, t0, pan=0.05)
 
 voce = s.traccia_voce(VOCE, os.path.join(HERE, "../../voce/prese"), DUR)
-r = s.mixa(mus, fx, voce, DUR, HERE, EFFETTI)
+# musica più bassa sotto la voce (misura voce/fondo della prima versione: mediana 9,5 dB, troppo poco)
+r = s.mixa(mus, fx, voce, DUR, HERE, EFFETTI, MUS_GAIN=0.15)
 print(r)

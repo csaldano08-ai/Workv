@@ -32,7 +32,7 @@ export const TL = makeTimeline([
 export const VOCE = [
   { id: 'A1', file: 'A1_cont_1.wav', a: 0.84, b: 5.25, da: 0.3 },
   { id: 'A2', file: 'A2_cont_1.wav', a: 0.71, b: 5.55, da: 5.1 },
-  { id: 'A3', file: 'A3_cont_1.wav', a: 0.42, b: 2.64, da: 16.95 },
+  { id: 'A3', file: 'A3_cont_4.wav', a: 0.33, b: 2.85, da: 16.95 },
   { id: 'A4', file: 'A4_cont_1.wav', a: 0.77, b: 5.71, da: 27.62 },
 ];
 
@@ -42,7 +42,7 @@ export const SOTTOTITOLI = [
   { t0: 4.01, t1: 4.85, testo: 'Più o meno.', chiave: [] },
   { t0: 5.16, t1: 7.86, testo: 'Il bello è che quando entri al supermercato', righe: ['Il bello è che quando', 'entri al supermercato'], chiave: [] },
   { t0: 7.86, t1: 10.05, testo: 'hai sempre delle ottime intenzioni.', righe: ['hai sempre delle', 'ottime intenzioni.'], chiave: ['ottime', 'intenzioni'] },
-  { t0: 17.01, t1: 19.35, testo: 'Poi incontri qualcosa che non era previsto.', righe: ['Poi incontri qualcosa', 'che non era previsto.'], chiave: ['previsto'] },
+  { t0: 17.05, t1: 19.47, testo: 'Poi incontri qualcosa che non era previsto.', righe: ['Poi incontri qualcosa', 'che non era previsto.'], chiave: ['previsto'] },
   { t0: 27.68, t1: 31.2, testo: 'Comunque, organizzarsi non significa rinunciare a tutto.', righe: ['Comunque, organizzarsi', 'non significa rinunciare a tutto.'], chiave: ['rinunciare'] },
   { t0: 31.78, t1: 32.75, testo: 'Per fortuna.', chiave: [] },
 ];

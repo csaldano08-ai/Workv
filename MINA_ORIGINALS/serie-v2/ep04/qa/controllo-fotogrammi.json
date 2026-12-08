@@ -1,0 +1,166 @@
+{
+ "soglia_cm": 0.05,
+ "fotogrammi": 1263,
+ "inquadrature": {
+  "confronto": {
+   "fotogrammi": 51,
+   "mani": {
+    "manoL": {
+     "pen_min": 0.02,
+     "f_pen_min": 0,
+     "oltre_soglia": 0,
+     "contatti_max": 12,
+     "misurati": 51
+    },
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 0,
+     "oltre_soglia": 0,
+     "contatti_max": 12,
+     "misurati": 51
+    }
+   }
+  },
+  "serio": {
+   "fotogrammi": 48,
+   "mani": {}
+  },
+  "snack": {
+   "fotogrammi": 48,
+   "mani": {}
+  },
+  "corsia": {
+   "fotogrammi": 78,
+   "mani": {}
+  },
+  "prezzi": {
+   "fotogrammi": 48,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.002,
+     "f_pen_min": 225,
+     "oltre_soglia": 0,
+     "contatti_max": 1,
+     "misurati": 48
+    }
+   }
+  },
+  "pasta": {
+   "fotogrammi": 51,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 285,
+     "oltre_soglia": 0,
+     "contatti_max": 12,
+     "misurati": 51
+    }
+   }
+  },
+  "verdure": {
+   "fotogrammi": 51,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 335,
+     "oltre_soglia": 0,
+     "contatti_max": 9,
+     "misurati": 51
+    }
+   }
+  },
+  "dolci": {
+   "fotogrammi": 129,
+   "mani": {}
+  },
+  "guarda": {
+   "fotogrammi": 48,
+   "mani": {}
+  },
+  "prende": {
+   "fotogrammi": 66,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 569,
+     "oltre_soglia": 0,
+     "contatti_max": 11,
+     "misurati": 66
+    }
+   }
+  },
+  "lista": {
+   "fotogrammi": 90,
+   "mani": {
+    "manoL": {
+     "pen_min": 0.02,
+     "f_pen_min": 618,
+     "oltre_soglia": 0,
+     "contatti_max": 9,
+     "misurati": 90
+    }
+   }
+  },
+  "completa": {
+   "fotogrammi": 72,
+   "mani": {
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 739,
+     "oltre_soglia": 0,
+     "contatti_max": 11,
+     "misurati": 28
+    }
+   }
+  },
+  "carrello": {
+   "fotogrammi": 42,
+   "mani": {}
+  },
+  "casa": {
+   "fotogrammi": 102,
+   "mani": {
+    "manoL": {
+     "pen_min": 0.02,
+     "f_pen_min": 830,
+     "oltre_soglia": 0,
+     "contatti_max": 11,
+     "misurati": 69
+    },
+    "manoR": {
+     "pen_min": 0.02,
+     "f_pen_min": 834,
+     "oltre_soglia": 0,
+     "contatti_max": 10,
+     "misurati": 102
+    }
+   }
+  },
+  "biscotto": {
+   "fotogrammi": 78,
+   "mani": {
+    "manoR": {
+     "pen_min": 0,
+     "f_pen_min": 947,
+     "oltre_soglia": 0,
+     "contatti_max": 3,
+     "misurati": 78
+    }
+   }
+  },
+  "morso": {
+   "fotogrammi": 72,
+   "mani": {}
+  },
+  "largo": {
+   "fotogrammi": 135,
+   "mani": {}
+  },
+  "outro": {
+   "fotogrammi": 54,
+   "mani": {}
+  }
+ },
+ "sottotitoli_su_zone_vietate": 0,
+ "dettaglio_sovrapposizioni": []
+}
